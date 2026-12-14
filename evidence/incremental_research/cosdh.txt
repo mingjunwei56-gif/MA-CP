@@ -1,0 +1,1058 @@
+
+=== PDF PAGE 1 ===
+CoSDH: Communication-Efficient Collaborative Perception via Supply-Demand
+Awareness and Intermediate-Late Hybridization
+Junhao Xu1*, Yanan Zhang2*, Zhi Cai1, Di Huang1†
+1State Key Laboratory of Complex and Critical Software Environment, Beihang University, Beijing, China
+2School of Computer Science and Information Engineering, Hefei University of Technology, Hefei, China
+junhaoxu@buaa.edu.cn, yananzhang@hfut.edu.cn, {caizhi97, dhuang}@buaa.edu.cn
+Abstract
+Multi-agent collaborative perception enhances perceptual
+capabilities by utilizing information from multiple agents
+and is considered a fundamental solution to the prob-
+lem of weak single-vehicle perception in autonomous driv-
+ing. However, existing collaborative perception meth-
+ods face a dilemma between communication efficiency
+and perception accuracy. To address this issue, we pro-
+pose a novel communication-efficient collaborative per-
+ception framework based on supply-demand awareness
+and intermediate-late hybridization, dubbed as CoSDH. By
+modeling the supply-demand relationship between agents,
+the framework refines the selection of collaboration re-
+gions, reducing unnecessary communication cost while
+maintaining accuracy. In addition, we innovatively in-
+troduce the intermediate-late hybrid collaboration mode,
+where late-stage collaboration compensates for the per-
+formance degradation in collaborative perception under
+low communication bandwidth. Extensive experiments on
+multiple datasets, including both simulated and real-world
+scenarios, demonstrate that CoSDH achieves state-of-
+the-art detection accuracy and optimal bandwidth trade-
+offs, delivering superior detection precision under real
+communication bandwidths, thus proving its effectiveness
+and practical applicability. The code will be released at
+https://github.com/Xu2729/CoSDH.
+1. Introduction
+Collaborative perception allows multiple agents to ex-
+change complementary perception information. It funda-
+mentally addresses the issues of limited perception range,
+sensor blind spots, and occlusion from obstacles inherent in
+single-agent perception, thereby improving both the range
+and accuracy of perception. Recent studies have demon-
+strated that collaborative perception can be applied to var-
+*Equal Contribution. †Corresponding Author.
+ious autonomous driving tasks, including 3D object detec-
+tion [3, 35, 36], semantic segmentation [20, 37], 3D occu-
+pancy prediction [31], and trajectory prediction [43], ex-
+hibiting enhanced performance and improved robustness to
+occlusions, thus making it a crucial approach for advancing
+autonomous driving systems.
+Communication efficiency is a key issue in collabora-
+tive perception. An early approach to improving com-
+munication efficiency was to use autoencoders to com-
+press the intermediate features that need to be transmit-
+ted [36]. Later, communication-efficient methods such as
+Where2comm [11] were proposed, which select important
+and sparse foreground regions for collaboration. However,
+these methods still lack sufficient precision in area selec-
+tion and require more bandwidth than the real-world con-
+straints1. As shown in Fig. 1a, when the bandwidth is
+limited to 27 Mbps, Where2comm [11] experiences a de-
+crease of about 1.5% in average precision (AP@0.7) on the
+OPV2V [36] dataset with an intersection-over-union (IoU)
+threshold of 0.7. When the bandwidth is further limited to 5
+Mbps and 1 Mbps, AP@0.7 drops by approximately 7.5%
+and 14.5%, respectively, even falling below the accuracy of
+late fusion methods at the result level. This makes it diffi-
+cult for existing collaborative perception methods to meet
+the demands of practical applications.
+In this paper, we first analyze the problem of select-
+ing collaboration areas and refine this selection based on
+the supply-demand relationship between agents. As shown
+in Fig. 1b, for Ego, low-foreground confidence areas can
+be divided into three types: Area 1 (low conficence due
+to absence of foreground), Area 2 (low conficence due to
+occlusion), and Area 3 (low conficence due to sparsity of
+the point cloud). Although all three areas appear as back-
+ground from the Ego’s perspective, Area 1 is well-observed
+and does not require collaboration, while Areas 2 and 3,
+1To the best of our knowledge, the common V2X communication ap-
+proach uses IEEE 802.11p-based DSRC (Dedicated Short-Range Commu-
+nications) technology [1, 24], which provides an information transmission
+rate of approximately 27 Mbps.
+6834
+2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+2575-7075/25/$31.00 ©2025 IEEE
+DOI 10.1109/CVPR52734.2025.00641
+2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) | 979-8-3315-4364-8/25/$31.00 ©2025 IEEE | DOI: 10.1109/CVPR52734.2025.00641
+Authorized licensed use limited to: Zhejiang University. Downloaded on September 29,2026 at 11:37:57 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 2 ===
+Late Fusion
+(~0.7 Mbps)
+(a) The 3D detection accuracy of Where2comm [11] and
+CoSDH on OPV2V dataset [36] with different bandwidth
+limit. Assume the number of collaborative agents is 4 and
+detection frequency is 10Hz.
+Area 1: Low confidence due 
+to the absence of foreground
+Area 2: Low confidence 
+due to occlusion
+Area 3: Low confidence 
+due to sparsity of the 
+point cloud
+Ego
+(b) Point cloud map and classification of areas with low foreground confidence. Although Area
+1 has low confidence due to the absence of foreground, it allows for good observation without
+collaboration. In contrast, Areas 2 and 3 exhibit poor observation and require collaboration, with
+Area 2 having low confidence due to occlusion and Area 3 due to sparsity of the point cloud.
+Figure 1. Issues of existing communication-efficient collaborative perception methods.
+with poorer observation, need collaboration. Additionally,
+to address the issue of significant accuracy degradation un-
+der real bandwidth constraints, we propose that compen-
+sating intermediate collaboration results with late fusion
+is a feasible solution. As shown in Fig. 1a, late fusion
+achieves much higher accuracy than Where2comm [11]
+even with a bandwidth of approximately 0.7 Mbps, com-
+pared to Where2comm’s accuracy with bandwidth less than
+5 Mbps. So the use of intermediate-late hybrid collabora-
+tion can greatly improve the accuracy lower bound under
+low-bandwidth conditions.
+Based on these insights, we propose CoSDH, a novel
+communication-efficient collaborative perception frame-
+work for 3D object detection. As shown in Fig. 2,
+CoSDH consists of three key components: i) Supply-
+demand-aware information selection, which chooses sparse
+yet crucial regions for collaboration; ii) Intermediate fea-
+ture transmission and fusion, which transmits and ef-
+fectively aggregates information from multiple agents in
+a communication-efficient manner; iii) Confidence-aware
+late fusion, which compensates for the intermediate fu-
+sion results at a minimal communication cost to im-
+prove accuracy. To evaluate CoSDH, we conducted exten-
+sive experiments on the simulation datasets OPV2V [36],
+V2XSim [20], and the real-world dataset DAIR-V2X [42].
+The experimental results show that i) In the baseline case,
+CoSDH uses less bandwidth while achieving satisfactory
+accuracy, demonstrating a better accuracy-bandwidth trade-
+off; ii) Under the simulated real-world communication con-
+dition with a total bandwidth limit of 27 Mbps, CoSDH ex-
+periences less accuracy degradation and outperforms other
+methods while using less bandwidth.
+In summary, our contributions are as follows:
+• We present CoSDH, an innovative communication-
+efficient collaborative perception framework with better
+accuracy-bandwidth trade-offs for 3D object detection.
+• We propose a novel supply-demand-aware information
+selection module, further refining the collaboration area
+selection to achieve more efficient communication.
+• We design a novel intermediate-late hybrid collaborative
+perception paradigm, where confidence-aware late fusion
+compensates for the intermediate fusion results to main-
+tain high accuracy under low-bandwidth conditions.
+• We conduct extensive experiments across multiple
+datasets with bandwidth constraints set closer to real-
+world conditions, and CoSDH achieves state-of-the-art
+detection accuracy along with optimal bandwidth trade-
+offs, demonstrating its feasibility in real-world collabora-
+tive perception scenarios.
+2. Related Work
+2.1. 3D Object Detection
+3D object detection, a key technology in autonomous driv-
+ing, identifies and localizes objects in 3D scenes using en-
+vironmental data from onboard sensors and can be catego-
+rized into image-based, point-cloud-based, and multimodal-
+fusion-based methods [26]. Image-based methods can be
+further classified into monocular [16, 33], stereo [6, 18],
+and multi-view [13, 44, 45] approaches based on the num-
+ber of onboard cameras. These methods leverage the rich
+color and texture information of image, along with its dense
+data representation, to achieve cost-effective 3D percep-
+tion for autonomous driving. However, image-based meth-
+ods are inherently limited by the lack of depth information,
+which restricts their performance. In contrast, point-cloud-
+based methods, which adopt voxel-based [7, 39, 48], raw
+point cloud [27, 28, 46], or point-voxel hybrid [5, 29, 30]
+representations, can fully leverage the precise 3D geomet-
+ric information provided by LiDAR, significantly improv-
+ing perception capabilities. Considering that point-cloud-
+based methods suffer from sparse characteristic and lack
+rich semantic information, multimodal-fusion-based meth-
+6835
+Authorized licensed use limited to: Zhejiang University. Downloaded on September 29,2026 at 11:37:57 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 3 ===
+ods [23, 41, 47] further enhance performance by leveraging
+the complementary advantages of different modalities.
+However, these single-agent-based 3D object detection
+methods are limited by sensor range and susceptible to oc-
+clusion, making them unable to detect objects that are fur-
+ther away or completely occluded. This paper focuses on
+collaborative-perception-based 3D object detection meth-
+ods, which improve detection performance by supplement-
+ing the limitations of single-agent detection with informa-
+tion from other agents.
+2.2. Collaborative Perception
+Collaborative perception can be categorized into early col-
+laboration, intermediate collaboration, and late collabo-
+ration based on the collaboration timing. Early collab-
+oration [2, 4, 42] shares raw perception data, providing
+good perception accuracy but with high bandwidth. Late
+collaboration [20, 36] shares perception results, signifi-
+cantly reducing bandwidth, but leads to a decline in per-
+ception accuracy. Intermediate collaboration operates at
+the feature level and can achieve a better trade-off be-
+tween accuracy and bandwidth by adjusting the interme-
+diate features transmitted [3, 10, 11, 19, 21, 22, 32, 35–
+37], which is why it has been widely studied. Some of
+this research has focused on improving perception accuracy.
+FCooper [3] and CoFF [10] used manual modeling to fuse
+multi-agent features. Who2com [22] and When2com [21]
+perform selective communication and use attention-based
+fusion. V2VNet [32] and DiscoNet [19] employ communi-
+cation graph-based fusion methods. However, these meth-
+ods typically transmit complete, uncompressed intermedi-
+ate BEV features, leading to enormous bandwidth require-
+ments, which makes them challenging to apply in practice.
+To address the large bandwidth demand in collabora-
+tive perception, AttFuse [36] was the first to use autoen-
+coders to compress intermediate features along the chan-
+nel dimension, which was later adopted by V2X-ViT [35],
+CoBEVT [37] and others. However, this method leads to
+significant accuracy degradation at high compression rates.
+Where2comm [11] reduces bandwidth requirements by se-
+lecting sparse but important foreground regions for collab-
+oration while maintaining perception accuracy. However,
+as bandwidth is further limited, perception accruacy still
+rapidly degrades, potentially even falling below the accu-
+racy of simple late collaboration methods. To address this
+issue, this paper proposes a hybrid collaborative method
+based on both intermediate and late collaboration, which ef-
+ficiently compensates for the intermediate collaborative re-
+sults using late collaboration under bandwidth constraints.
+Furthermore, we also adopt and improve methods based on
+auto-encoders and information selection to save bandwidth
+while maintaining accuracy.
+3. Method
+3.1. Problem Definition
+In this paper, we consider the problem of collaborative per-
+ception with N agents. Let Xi and yi represent the raw ob-
+servation and the corresponding ground truth supervision
+of the i-th agent, respectively, and let Pj→i be the message
+sent from agent j to agent i. In the collaborative perception,
+agent i aggregates its own observations and the messages
+{Pj→i}N j=1 sent from other agents to perform 3D object de-
+tection task. Our goal is to maximize the collaborative per-
+ception 3D object detection accuracy while ensuring that
+each agent has a communication budget B:
+ξΦ(B) = arg max
+θ
+N
+∑
+i=1
+g(Φθ (Xi, {Pj→i}N j=1), yi), (1)
+s.t.
+N
+∑
+j=1
+|Pj→i| ≤ B (2)
+where Φθ represents the collaborative perception 3D object
+detection model, θ denotes the model parameters, |Pj→i|
+represents the communication volume of the message sent
+from agent j to agent i, and g(·, ·) denotes the 3D object
+detection evaluation metric.
+3.2. Overall Architecture
+The overall architecture of the proposed CoSDH is shown in
+Fig. 2. Each agent first processes its locally observed point
+cloud Xi through a backbone network based on PointPil-
+lar [17] and a demand generator to obtain multi-scale BEV
+features {F (l) i }l=1,2,...,L and a demand mask Di, respectively.
+Considering the collaboration between Ego agent i and col-
+laborating agent j, agent j generates a supply mask S j from
+its multi-scale features {F (l) j }l=1,2,..,L via a supply genera-
+tor, and multiplies it element-wise with the received demand
+matrix to obtain the supply-demand mask Mj→i. Agent j
+then performs supply-demand-aware information selection
+by multiplying {F (l) j }l=1,2,..,L with Mj→i element-wise to
+obtain sparse spatial features {Z(l) j }l=1,2,..,L. Subsequently,
+agent j compresses the features through an autoencoder,
+sending the non-zero parts of the features along with their
+corresponding coordinates as the message Pj→i to agent i.
+Upon receiving Pj→i, agent i first decodes the features to
+restore their dimensions and then fuses them with its local
+features {F (l) i }l=1,2,...,L across multiple scales to obtain the
+fused features { ˜F (l) i }l=1,2,...,L, which are then passed to the
+detection head for intermediate collaborative detection re-
+sults ˜yi. Afterward, we apply confidence-aware late fusion:
+agent j filters and suppresses its own detection results y j
+based on confidence and sends them to agent i for late fu-
+sion, yielding the final hybrid collaborative perception de-
+tection results ˆyi.
+6836
+Authorized licensed use limited to: Zhejiang University. Downloaded on September 29,2026 at 11:37:57 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 4 ===
+𝑿𝒊
+{𝑭𝒋 (𝒍)} {𝒁𝒋→𝒊 (𝒍) }
+{෫𝑭𝒊 (𝒍)}{𝑭𝒊 (𝒍)}
+Supply-Demand-Aware Information Selection Message Compression
+Decoder
+Encoder
+𝑷𝒋→𝒊
+෥𝒚𝒊 ෝ𝒚𝒊
+Confidence-Aware Late Fusion
+Backbone
+Demand
+Generator
+Supply
+Generator
+𝑫𝒊
+𝑺𝒋
+Multi-scale 
+Fusion
+Detector
+Detector
+𝒚𝒋
+Late 
+Fusion
+𝑴𝒋→𝒊
+Observation
+Multi-scale features
+Supply mask
+Demand mask
+Selection mask
+𝑿𝒊
+𝑭𝒊 (𝒍)
+𝑺𝒋
+𝑫𝒊
+𝑴𝒋→𝒊
+Spare features
+Message
+Fused features
+Single detection results
+Fused detection results
+𝒁𝒊 (𝒍)
+𝑷𝒋→𝒊
+𝒚𝒋
+෥𝒚𝒊, ෝ𝒚𝒊
+෪𝑭𝒊 (𝒍)
+Ego agent
+Filter and Suppress 
+by Confidence
+Figure 2. The overall architecture of CoSDH. The Supply-Demand-Aware Information Selection module selects sparse but important
+information, which is then further compressed by the Message Compression module to achieve efficient communication. Confidence-
+Aware Late Fusion compensates for the intermediate fusion detection results to improve accuracy.
+3.3. Supply-Demand-Aware Information Selection
+Previous methods such as Where2comm [11] and
+How2comm [40] generally use symmetric supply-demand
+relationships to select sparse features for collaboration, be-
+lieving that areas with high foreground confidence in the
+collaborating agent’s view should be provided, and con-
+versely, areas with low foreground confidence in the Ego
+agent’s view need collaboration. However, we believe that
+areas with low foreground confidence from the Ego’s per-
+spective can be divided into areas that are hard to observe
+and those that can be observed but belong to the back-
+ground. The latter do not require collaboration. Based on
+this insight, we propose a novel supply-demand-aware in-
+formation selection method.
+The demand mask Di indicates where agent i needs in-
+formation from collaborating agents. Intuitively, the agent
+requires information from areas that are distant or occluded,
+which have the common characteristic of having low point
+cloud density or no point cloud at all. For agent i, we con-
+sider using the number of point clouds in each pillar to
+represent point cloud density, and we map it to the range
+[0, 1], i.e., Ai ∈ [0, 1]H×W , where H and W represent the
+number of Pillars along the height and width dimensions.
+We then select areas where the point cloud density is be-
+low a threshold εa to obtain the demand mask for agent
+i, Di = Ai < εa ∈ {0, 1}H×W . The demand mask indicates
+where agent i has poor perception and needs collaborative
+information from other agents. Filtering information from
+other agents using the demand mask not only helps save
+bandwidth but also avoids interference from other agents’
+information in well-perceived areas.
+For the object detection task, foreground information is
+more valuable. Providing sparse foreground features can
+effectively assist other agents in supplementing undetected
+Concat
+PFE
+Larger communication volume
+Det
+a. Single-scale Fusion
+Feature before fusion
+Feature after fusion
+Det
+Insufficient fusion
+PFE
+b. Multi-scale Fusion but 
+Single-scale Compression
+FuseCompress
+Conv
+Deconv
+c. Multi-scale Compression and Fusion (Ours)
+𝑯 × 𝑾 × 𝑪 𝑯 𝟐 × 𝑾 𝟐 × 𝑪
+𝑯
+𝟒 × 𝑾 𝟒 × 𝟐𝑪
+𝑯
+𝟖 × 𝑾 𝟖 × 𝟒𝑪
+𝑯
+𝟐 × 𝑾 𝟐 × 𝟐𝑪
+𝑯
+𝟐 × 𝑾 𝟐 × 𝟔𝑪 𝑯 𝟐 × 𝑾 𝟐 × 𝟒𝑪
+𝑯
+𝟐 × 𝑾 𝟐 × 𝟒𝑪
+𝑯 × 𝑾 × 𝑪
+Figure 3. Comparison of our multi-scale compression and fusion
+with other methods. It can achieve thorough fusion with smaller
+communication volume.
+and incomplete targets while using less bandwidth. Follow-
+ing previous work [11], we use the spatial confidence map
+Ci ∈ [0, 1]H×W output by the detection head to select po-
+tential foreground areas. We use a supply threshold εc to
+obtain the supply mask S(l) i = Ci > εc ∈ {0, 1}H×W . By ad-
+justing the threshold, we can dynamically adjust the band-
+width used for collaborative perception to adapt to varying
+communication conditions.
+During collaboration, agent j generates a binary supply-
+demand selection mask Mj→i = Di ⊙ S j ∈ {0, 1}H×W based
+on its supply mask S j and agent i’s demand mask Di,
+and samples it to multiply element-wise with multi-scale
+BEV features {F (l) j }l=1,2,...,L, obtaining sparse features
+{Z(l) j→i}l=1,2,...,L. During communication, only the non-zero
+parts and their corresponding coordinates need to be trans-
+mitted.
+6837
+Authorized licensed use limited to: Zhejiang University. Downloaded on September 29,2026 at 11:37:57 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 5 ===
+3.4. Message Compression and Fusion
+To further reduce communication bandwidth, we also use
+autoencoders to compress intermediate features along the
+channel dimension before communication, while making
+further improvements to existing compression and fusion
+schemes. As shown in Fig. 3, traditional single-scale fu-
+sion schemes [35, 36] only compress and fuse a single-layer
+BEV feature map before passing it to the detection head,
+resulting in insufficient fusion. CoAlign [25] proposed a
+solution that performs layer-wise fusion on multi-scale fea-
+tures, addressing the issue of insufficient fusion. However,
+it compresses large-scale single-layer features extracted af-
+ter Pillar Feature Extraction (PFE), which leads to higher
+bandwidth. Therefore, we propose a multi-scale compres-
+sion and fusion approach, where separate autoencoders are
+designed for each scale of features to perform compression,
+followed by layer-wise fusion. This approach enables more
+thorough fusion while using less bandwidth.
+For message fusion, we use Max fusion, which has two
+main advantages: i) it is computationally simple and effi-
+cient, with the complexity increasing linearly with the num-
+ber of agents; ii) max fusion selects the maximum value of
+features from multiple agents, achieving information com-
+plementarity. Considering the collaboration between Ego
+agent i and collaborating agent j, the process of message
+compression and fusion can be expressed as:
+Z
+′(l)
+j→i = f (l) encode(Z(l) j→i) ∈ R
+Cl
+c0 ×Hl ×Wl (3)
+F (l) j→i = f (l) decode(Z ′(l) j→i) ∈ RCl ×Hl ×Wl (4)
+F
+′(l)
+j→i = ftrans f orm(F (l) j→i, ξ j→i) ∈ RCl ×Hl ×Wl (5)
+˜F (l) i = max (F (l) i , {F ′(l) j→i} j̸=i) ∈ RCl ×Hl ×Wl (6)
+where Z(l) j→i ∈ RCl ×Hl ×Wl represents the sparse features
+selected based on supply-demand relationships from the
+previous stage, and Cl, Hl,Wl denote the channel, height,
+and width dimensions of the l-th layer feature map.
+f (l) encode, f (l) decode represent the encoder and decoder of the l-th
+layer autoencoder, c0 is the compression ratio in the channel
+dimension, and ftrans f orm represents coordinate transforma-
+tion. During communication, {Z
+′(l)
+j→i}l=1,2,..,L is first con-
+verted from float32 to float16, and then only the non-zero
+parts and corresponding coordinates are transmitted to save
+bandwidth. Upon receiving the message, agent i decodes
+the feature dimensions, then aligns the features to its own
+coordinate system using the coordinate transformation ma-
+trix ξ j→i to obtain F
+′(l)
+j→i, and finally fuses its own features
+with the collaborating agent’s features using max fusion to
+obtain the fused features ˜F (l) i .
+Figure 4. Our confidence-aware late fusion. It filters detection re-
+sults based on confidence and suppresses suboptimal results from
+collaborative agents, improving overall detection accuracy.
+3.5. Confidence-Aware Late Fusion
+Existing collaborative perception methods focus on the sin-
+gular intermediate collaboration architecture and neglect
+the advantages of late collaboration. As shown in Table 1,
+the experimental results indicate that late fusion can demon-
+strate acceptable perception accuracy with extremely low
+bandwidth on the OPV2V [36] and V2XSim [20] datasets.
+Therefore, late fusion can be used to compensate for the
+results of intermediate fusion, achieving a better accuracy-
+bandwidth trade-off.
+Naive late collaboration methods [20, 36] directly merge
+results from other agents and then apply NMS (Non-
+Maximum Suppression) to deduplicate and obtain final re-
+sults. This approach can effectively improve recall for col-
+laborative perception object detection; however, during the
+merging process, it may introduce some low-confidence
+false positives, and suboptimal detection results from col-
+laborating agents may override the Ego agent’s detection
+results, lowering precision and consequently decreasing fi-
+nal AP. The lower AP in the late fusion method in Table 1
+on the DAIR-V2X [42] dataset is due to this issue.
+To address this problem, we propose a new confidence-
+aware late fusion method. As shown in Fig. 4, during late
+fusion, we first filter based on the confidence of the target
+boxes, discarding target boxes from other agents with con-
+fidence lower than εl. Furthermore, considering that if both
+the Ego agent and other agents detect the same target, the
+detection result from the Ego agent, which has undergone
+intermediate fusion, is of higher quality. Therefore, we sup-
+press the detection results from other agents to prevent their
+lower-quality results from degrading the Ego agent’s bet-
+ter detection results. Specifically, before merging the de-
+tection results, we multiply the confidence of target boxes
+from other agents by a coefficient β ∈ (0, 1).
+6838
+Authorized licensed use limited to: Zhejiang University. Downloaded on September 29,2026 at 11:37:57 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 6 ===
+Setting Method OPV2V [36] V2XSim [20] DAIR-V2X [42] AP@0.5↑ AP@0.7↑ BD↓ AP@0.5↑ AP@0.7↑ BD↓ AP@0.5↑ AP@0.7↑ BD↓
+Basic
+No Fusion 79.78% 67.16% 0.0 Mbps 70.31% 58.55% 0.0 Mbps 66.51% 55.46% 0.0 Mbps
+Early Fusion 95.05% 88.98% 83.1 Mbps 95.68% 88.03% 55.5 Mbps 74.52% 59.22% 50.2 Mbps
+Late Fusion 94.70% 87.18% 0.2 Mbps 86.88% 78.13% 0.1 Mbps 67.86% 50.47% 0.2 Mbps
+No Limit
+When2com [21] 91.75% 81.77% 1,320.0 Mbps 72.65% 62.92% 250.0 Mbps 64.08% 49.14% 984.4 Mbps
+FCooper [3] 90.06% 74.03% 2,640.0 Mbps 72.96% 57.61% 500.0 Mbps 74.58% 56.47% 1,968.8 Mbps
+AttFuse [36] 94.31% 82.03% 2,640.0 Mbps 78.06% 64.84% 500.0 Mbps 73.80% 56.86% 1,968.8 Mbps
+V2VNet [32] 96.66% 92.44% 5,280.0 Mbps 88.97% 85.18% 1,000.0 Mbps 66.63% 47.39% 3,937.5 Mbps
+DiscoNet [19] 90.93% 78.90% 2,640.0 Mbps 77.34% 68.77% 500.0 Mbps 73.58% 58.45% 1,968.8 Mbps
+V2XViT [35] 95.87% 89.88% 2,640.0 Mbps 89.01% 80.26% 500.0 Mbps 76.68% 57.57% 1,920.0 Mbps
+Where2comm [11] 95.59% 91.39% 48.7 Mbps 88.18% 83.66% 27.5 Mbps 76.13% 60.16% 172.3 Mbps
+CoAlign [25] 96.63% 92.63% 2,640.0 Mbps 88.87% 85.23% 500.0 Mbps 78.06% 63.09% 1,968.8 Mbps
+CoSDH 96.83% 92.99% 13.4 Mbps 89.23% 86.31% 1.1 Mbps 76.75% 63.85% 7.1 Mbps
+BD ≤ 6.75 Mbps
+When2com [21] 79.97% 50.88% 5.2 Mbps 62.02% 43.37% 4.0 Mbps 62.37% 44.01% 3.8 Mbps
+FCooper [3] 90.37% 72.92% 5.2 Mbps 76.52% 61.83% 4.0 Mbps 67.71% 47.65% 3.8 Mbps
+AttFuse [36] 93.45% 80.02% 5.2 Mbps 84.58% 71.36% 4.0 Mbps 71.06% 49.57% 3.8 Mbps
+V2VNet [32] 95.71% 87.16% 5.2 Mbps 85.66% 73.72% 4.0 Mbps 66.49% 45.61% 3.8 Mbps
+DiscoNet [19] 90.00% 76.72% 5.2 Mbps 78.04% 68.18% 4.0 Mbps 70.83% 53.40% 3.8 Mbps
+V2XViT [35] 95.85% 87.13% 5.2 Mbps 88.94% 81.47% 4.0 Mbps 71.00% 52.78% 3.8 Mbps
+Where2comm [11] 94.91% 89.86% 5.4 Mbps 87.51% 82.12% 4.7 Mbps 74.98% 59.51% 5.3 Mbps
+CoAlign [25] 94.10% 85.99% 5.2 Mbps 88.01% 83.97% 4.0 Mbps 75.26% 60.19% 3.8 Mbps
+CoSDH 96.75% 92.92% 2.0 Mbps 89.23% 86.31% 1.1 Mbps 76.47% 63.76% 1.4 Mbps
+Table 1. Comparison of detection accuracy and bandwidth of different methods on OPV2V [36], V2XSim [20], and DAIR-V2X [42]
+datasets. “BD” represents the bandwidth required for each collaborative agent, assuming Ego agent collaborates with up to 4 agents and
+the detection frequency is 10Hz. “BD≤6.75 Mbps” is used to simulate real-world communication limits, assuming a total communication
+bandwidth of 27 Mbps, with each collaborating agent’s bandwidth consumption limited to less than 6.75 Mbps. For intermediate collabo-
+ration methods without information selection, we provide a compressed version using autoencoders to meet the bandwidth constraints. For
+intermediate collaboration methods with information selection, the selection ratio is adjusted to meet the bandwidth constraints.
+4. Experiments
+4.1. Datasets and Experimental Settings
+Datasets. We evaluate the proposed CoSDH against other
+methods on three different collaborative perception datasets
+(OPV2V [36], V2XSim [20], and DAIR-V2X [42]) for
+LiDAR-based 3D object detection. The datasets include
+both simulated and real-world scenarios, and cover two
+types of collaboration: V2V (Vehicle to Vehicle) and V2I
+(Vehicle to Infrastructure).
+Evaluation Metrics We use the average precision (AP)
+with intersection-over-union (IoU) thresholds of 0.5 and 0.7
+to evaluate the performance of different methods on 3D ob-
+ject detection. We assume the target detection frequency
+is 10Hz and calculate the communication bandwidth based
+on the average data transmitted by each collaborative agent
+to the Ego agent, in order to evaluate the communication
+cost of different methods. Specifically, we consider the
+bandwidth limitations in real-world collaborative percep-
+tion scenarios, setting the vehicle’s communication rate to
+27 Mbps [1, 24]. Considering the typical case where the
+Ego agent collaborates with up to 4 other agents [36], the
+bandwidth limit for each collaborative agent is 27/4 = 6.75
+Mbps.
+Implementation Our experiments are based on the
+OpenCOOD [36] framework, using PointPillar [17] as the
+encoder with a grid size of (0.4m, 0.4m), and a maximum of
+32 points per Pillar. For our method, we set the number of
+intermediate feature layers to L = 3, the demand threshold
+εa = 4/32 = 0.125, and the supply threshold εc = 0.01. For
+the OPV2V [36] and DAIR-V2X [42] datasets, the com-
+pression rate is c0 = 16, and for the V2XSim [20] dataset,
+the compression rate is c0 = 8 due to its smaller percep-
+tion range and lower inherent bandwidth requirement. The
+late fusion threshold is set to εl = 0.3, with a suppression
+coefficient β = 0.9 for OPV2V and V2XSim dataset and
+β = 0.8 for DAIR-V2X dataset because of its difficulty.
+In late fusion, the dense prediction results before NMS are
+transmitted, as this reduces the computational burden on the
+collaborating agents. The experiments use the Adam [14]
+optimizer, with an initial learning rate set between 0.0001
+and 0.002 based on the model’s testing complexity to en-
+sure proper training. The maximum number of collaborat-
+ing agents is set to 5. The number of training epochs is
+set to 40 to ensure model convergence. Other experimental
+parameters are kept consistent with the OpenCOOD frame-
+work. All methods are trained on four NVIDIA GeForce
+RTX 3090 GPUs.
+4.2. Quantitative Evaluation
+Benchmark Comparison. Table 1 presents the collabora-
+tive 3D object detection accuracy and required bandwidth
+of the proposed CoSDH compared to previous methods
+across different datasets. Experimental results show that,
+with the default uncompressed settings, CoSDH achieves
+the highest accuracy on the OPV2V [36] and V2XSim [20]
+datasets while requiring only about 1/100 to 1/1000 of the
+bandwidth compared to other non-communication-efficient
+6839
+Authorized licensed use limited to: Zhejiang University. Downloaded on September 29,2026 at 11:37:57 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 7 ===
+CoSDH
+Late Fusion
+Where2comm
+DiscoNet
+V2VNet
+V2X-ViT
+CoAlign
+Early Fusion
+DiscoNet
+CoAlign
+V2X-ViT
+V2VNet
+Early Fusion
+Where2comm
+Late Fusion
+CoSDH
+No Fusion
+No Fusion No Fusion
+No Fusion
+No Fusion
+No Fusion
+V2VNet
+V2VNet
+DiscoNet
+DiscoNet
+DiscoNet
+Early Fusion
+Early Fusion
+Early Fusion
+V2X-ViT
+V2VNet
+CoAlignCoSDH
+Late Fusion
+Where2comm
+Where2comm
+Where2comm
+Where2comm
+Late Fusion
+Late Fusion
+CoSDH
+CoSDH
+CoAlign
+CoAlign
+V2X-ViT
+V2X-ViT
+DiscoNet
+CoSDH CoAlign
+V2VNet
+Early Fusion
+Late Fusion
+Real-world limitation Real-world limitation Real-world limitation
+Real-world limitationReal-world limitationReal-world limitation
+V2X-ViT
+Figure 5. Comparison of the trade-off between detection accuracy and bandwidth of different methods on OPV2V [36], V2XSim [20] and
+DAIR-V2X [42] datasets, CoSDH achieves the best accuracy-bandwidth trade-off. The real-world limitation refers to the total bandwidth
+limit of 27 Mbps, which means that each collaborative agent does not exceed 6.75 Mbps.
+methods. Although the AP@0.5 of CoSDH on the DAIR-
+V2X [42] dataset is slightly lower than that of CoAlign [25],
+it achieves a higher AP@0.7 with only about 1/300 of the
+bandwidth. Both our CoSDH and Where2comm [11] are
+communication-efficient methods based on information se-
+lection, which enable dynamic accuracy-bandwidth trade-
+offs by adjusting the selection ratio. The table shows ac-
+curacy at a specific bandwidth, and a more detailed com-
+parison of the accuracy-bandwidth curves is provided in the
+“Accuracy-Bandwidth Trade-Off Comparison” part.
+Furthermore, we simulate real-world communication
+rate limitations. Result shows that CoSDH achieves
+improvements in AP@0.7 of 3.06%/2.34%/3.75% on
+OPV2V/V2XSim/DAIR-V2X compared to the previous
+best methods, while using less bandwidth. When compar-
+ing the scenarios with and without bandwidth limitations
+on the OPV2V and DAIR-V2X datasets, we found that
+CoSDH achieves less than a 0.3% decrease in AP under
+conditions where bandwidth is reduced by 80% to 85%,
+exhibiting less accuracy degradation than Where2comm.
+Most other methods also show varying degrees of accu-
+racy degradation under bandwidth constraints. Interest-
+ingly, under bandwidth limitations, some methods show an
+improvement in accuracy on certain datasets after using au-
+toencoders to compress intermediate features. For exam-
+ple, FCooper [3] shows improved accuracy on the V2XSim
+dataset, which may be due to the model’s initially poor per-
+formance. The compressed version, with the added autoen-
+coder, increases the model’s parameter count, thereby en-
+riching its expressive capability.
+Accuracy-Bandwidth Trade-Off Comparison. Fig. 5
+shows the accuracy-bandwidth trade-off of the proposed
+CoSDH and previous advanced methods across differ-
+ent datasets. When the bandwidth grater than 1 Mbps,
+Where2comm [11] demonstrates a good enough accuracy-
+bandwidth trade-off, maintaining high detection accuracy
+as bandwidth decreases. However, as bandwidth further de-
+creases, its accuracy quickly declines, even falling below
+that of late fusion method. CoSDH can leverage late fu-
+sion at low bandwidths to maintain high accuracy, achiev-
+ing a better performance-bandwidth trade-off. Notably, on
+the DAIR-V2X dataset, the late fusion method performs
+worse than the no-fusion case because the naive late fusion
+method unselectively merges detection results from other
+agents, introducing a large number of low-quality detec-
+tions. CoSDH uses a confidence-aware late fusion method
+to select higher-quality detection results, improving this sit-
+uation and enhancing perception accuracy. We also observe
+that the AP@0.7 of CoSDH on the V2XSim dataset ini-
+tially increases slightly as bandwidth decreases before sub-
+sequently declining, indicating that selecting key collabora-
+tion areas can help reduce interference from other regions to
+some extent, thereby slightly improving detection accuracy.
+6840
+Authorized licensed use limited to: Zhejiang University. Downloaded on September 29,2026 at 11:37:57 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 8 ===
+Figure 6. Visualization of detection results under real-world com-
+munication rate limitations on the DAIR-V2X [42] dataset. Green
+represents ground truth box, and red represents predicted box.
+4.3. Qualitative Evaluation
+Fig. 6 shows the visualization of detection results for our
+method compared to other methods under simulated real-
+world communication rate limitations on the DAIR-V2X
+dataset. A comparison of the detection results reveals that,
+while using less bandwidth, our method achieves the same
+recall rate as CoAlign [25] and Where2comm [11], with
+fewer false positive predictions and more accurate object
+localization, demonstrating that our method performs better
+under low-bandwidth conditions. Comparing the two im-
+ages at bottom, it can be seen that under low bandwidth con-
+ditions, late fusion effectively compensates for the results of
+intermediate fusion, improving the recall rate of objects.
+4.4. Ablation Studies
+Table 2 presents the results of the ablation study on vari-
+ous modules of the proposed method using the OPV2V [36]
+dataset. The results show that after using the autoencoder
+for compression, the bandwidth is reduced by a factor of
+c0, and there is no significant loss in perception accuracy,
+even with a slight improvement in AP@0.7. Converting
+intermediate features to float16 can nearly halve the band-
+width without significant loss, demonstrating the effective-
+ness of our proposed message compression module. After
+performing information selection based on the supply mask,
+perception accuracy slightly decreases, but the bandwidth
+is reduced by about 95%, which is a worthwhile trade-off.
+Further using the demand mask results in no significant de-
+crease in accuracy but reduces bandwidth by about 10%.
+This demonstrates that our supply-demand-aware informa-
+tion selection can reduce bandwidth while maintaining ac-
+curacy.
+After adding late fusion, accuracy improves at a rela-
+tively small bandwidth cost. However, since this phase uses
+more bandwidth, the improvement in accuracy is not signif-
+Compression Selection Late Fusion AP@0.5↑ AP@0.7↑ BD↓Autoencoder FP16 Supply Demand
+96.62% 92.62% 1,155.00 Mbps
+✓ 96.59% 92.99% 72.19 Mbps
+✓ ✓ 96.59% 92.99% 36.09 Mbps
+✓ ✓ ✓ 96.30% 92.62% 1.99 Mbps
+✓ ✓ ✓ ✓ 96.31% 92.60% 1.82 Mbps
+✓ ✓ ✓ ✓ ✓ 96.75% 92.92% 1.97 Mbps
+Table 2. Ablation study of the modules in CoSDH on the OPV2V
+dataset. “Autoencoder” refers to the use of autoencoders to com-
+press features along the channel dimension, with a compression
+ratio of c0 = 16. “FP16” refers to converting features from float32
+to float16 for transmission. “Supply” and “Demand” refer to us-
+ing supply and demand masks for information selection, and “Late
+Fusion” refers to applying confidence-aware late fusion.
+Late Fusion εc 0.01 0.02 0.03 0.05 0.07
+AP@0.5↑ 96.59% 96.31% 96.19% 95.18% 93.35%
+AP@0.7↑ 92.95% 92.60% 92.27% 90.67% 87.60%
+BD↓ 13.26 Mbps 1.82 Mbps 0.54 Mbps 0.12 Mbps 0.05 Mbps
+✓
+AP@0.5↑ 96.83% 96.75% 96.72% 96.54% 96.41%
+AP@0.7↑ 92.99% 92.92% 92.73% 92.23% 91.68%
+BD↓ 13.40 Mbps 1.97 Mbps 0.68 Mbps 0.26 Mbps 0.19 Mbps
+Table 3. Ablation study of confidence-aware late fusion under dif-
+ferent bandwidths on the OPV2V [36] dataset. The table shows
+the impact of late fusion on accuracy and bandwidth with different
+values of εc.
+icant. Table 3 shows the accuracy improvement due to late
+collaboration under different bandwidth conditions. It can
+be observed that late collaboration provides more accuracy
+improvements under lower bandwidth conditions. For ex-
+ample, when the bandwidth used for intermediate fusion is
+0.05 Mbps, late collaboration with a bandwidth cost of 0.14
+Mbps leads to a 3% improvement in AP@0.5 and a 4% im-
+provement in AP@0.7. This is one of the key reasons why
+our method achieves significantly higher detection accuracy
+under lower bandwidth compared to Where2comm [11].
+5. Conclusion
+In this paper, we propose CoSDH, a novel communication-
+efficient collaborative perception framework for 3D object
+detection. By finely modeling the supply-demand relation-
+ship between agents, it selects key and sparse regions for
+collaboration. Additionally, we innovatively incorporate
+confidence-aware late fusion on top of intermediate col-
+laboration to form an intermediate-late hybrid collaborative
+perception method. Experiments on multiple datasets show
+that our method offers a better accuracy-bandwidth trade-
+off, demonstrating outstanding accuracy under bandwidth
+constraints close to real-world communication limits, mak-
+ing it highly valuable for practical applications.
+Acknowledgment
+This work is supported by the National Key Research and
+Development Plan (2024YFB3309302).
+6841
+Authorized licensed use limited to: Zhejiang University. Downloaded on September 29,2026 at 11:37:57 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 9 ===
+References
+[1] Fabio Arena and Giovanni Pau. An overview of vehicular
+communications. Future internet, 11(2):27, 2019. 1, 6
+[2] Eduardo Arnold, Mehrdad Dianati, Robert de Temple, and
+Saber Fallah. Cooperative perception for 3d object detec-
+tion in driving scenarios using infrastructure sensors. IEEE
+Transactions on Intelligent Transportation Systems, 23(3):
+1852–1864, 2020. 3
+[3] Qi Chen, Xu Ma, Sihai Tang, Jingda Guo, Qing Yang, and
+Song Fu. F-cooper: Feature based cooperative perception for
+autonomous vehicle edge computing system using 3d point
+clouds. In Proceedings of the 4th ACM/IEEE Symposium on
+Edge Computing, pages 88–100, 2019. 1, 3, 6, 7, 2
+[4] Qi Chen, Sihai Tang, Qing Yang, and Song Fu. Cooper:
+Cooperative perception for connected autonomous vehicles
+based on 3d point clouds. In 2019 IEEE 39th International
+Conference on Distributed Computing Systems (ICDCS),
+pages 514–524. IEEE, 2019. 3
+[5] Yilun Chen, Shu Liu, Xiaoyong Shen, and Jiaya Jia. Fast
+point r-cnn. In Proceedings of the IEEE/CVF international
+conference on computer vision, pages 9775–9784, 2019. 2
+[6] Yilun Chen, Shu Liu, Xiaoyong Shen, and Jiaya Jia. Dsgn:
+Deep stereo geometry network for 3d object detection. In
+Proceedings of the IEEE/CVF conference on computer vi-
+sion and pattern recognition, pages 12536–12545, 2020. 2
+[7] Jiajun Deng, Shaoshuai Shi, Peiwei Li, Wengang Zhou,
+Yanyong Zhang, and Houqiang Li. Voxel r-cnn: Towards
+high performance voxel-based 3d object detection. In Pro-
+ceedings of the AAAI conference on artificial intelligence,
+pages 1201–1209, 2021. 2
+[8] Alexey Dosovitskiy, German Ros, Felipe Codevilla, Anto-
+nio Lopez, and Vladlen Koltun. Carla: An open urban driv-
+ing simulator. In Conference on robot learning, pages 1–16.
+PMLR, 2017. 1
+[9] Sebastian Gr¨afling, Petri M¨ah¨onen, and Janne Riihij¨arvi.
+Performance evaluation of ieee 1609 wave and ieee 802.11 p
+for vehicular communications. In 2010 second international
+conference on ubiquitous and future networks (ICUFN),
+pages 344–348. IEEE, 2010. 2
+[10] Jingda Guo, Dominic Carrillo, Sihai Tang, Qi Chen, Qing
+Yang, Song Fu, Xi Wang, Nannan Wang, and Paparao
+Palacharla. Coff: Cooperative spatial feature fusion for 3-
+d object detection on autonomous vehicles. IEEE Internet of
+Things Journal, 8(14):11078–11087, 2021. 3
+[11] Yue Hu, Shaoheng Fang, Zixing Lei, Yiqi Zhong, and Si-
+heng Chen. Where2comm: Communication-efficient collab-
+orative perception via spatial confidence maps. Advances
+in neural information processing systems, 35:4874–4886,
+2022. 1, 2, 3, 4, 6, 7, 8
+[12] Yue Hu, Juntong Peng, Sifei Liu, Junhao Ge, Si Liu, and Si-
+heng Chen. Communication-efficient collaborative percep-
+tion via information filling with codebook. In Proceedings
+of the IEEE/CVF Conference on Computer Vision and Pat-
+tern Recognition, pages 15481–15490, 2024. 2
+[13] Zheng Jiang, Jinqing Zhang, Yanan Zhang, Qingjie Liu,
+Zhenghui Hu, Baohui Wang, and Yunhong Wang. Fsd-bev:
+Foreground self-distillation for multi-view 3d object detec-
+tion. In European Conference on Computer Vision, pages
+110–126. Springer, 2024. 2
+[14] Diederik P Kingma. Adam: A method for stochastic opti-
+mization. arXiv preprint arXiv:1412.6980, 2014. 6
+[15] Daniel Krajzewicz, Jakob Erdmann, Michael Behrisch, and
+Laura Bieker. Recent development and applications of sumo-
+simulation of urban mobility. International journal on ad-
+vances in systems and measurements, 5(3&4), 2012. 1
+[16] Jason Ku, Alex D Pon, and Steven L Waslander. Monocular
+3d object detection leveraging accurate proposals and shape
+reconstruction. In Proceedings of the IEEE/CVF conference
+on computer vision and pattern recognition, pages 11867–
+11876, 2019. 2
+[17] Alex H Lang, Sourabh Vora, Holger Caesar, Lubing Zhou,
+Jiong Yang, and Oscar Beijbom. Pointpillars: Fast encoders
+for object detection from point clouds. In Proceedings of
+the IEEE/CVF conference on computer vision and pattern
+recognition, pages 12697–12705, 2019. 3, 6
+[18] Peiliang Li, Xiaozhi Chen, and Shaojie Shen. Stereo r-cnn
+based 3d object detection for autonomous driving. In Pro-
+ceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition, pages 7644–7652, 2019. 2
+[19] Yiming Li, Shunli Ren, Pengxiang Wu, Siheng Chen, Chen
+Feng, and Wenjun Zhang. Learning distilled collaboration
+graph for multi-agent perception. Advances in Neural Infor-
+mation Processing Systems, 34:29541–29552, 2021. 3, 6
+[20] Yiming Li, Dekun Ma, Ziyan An, Zixun Wang, Yiqi Zhong,
+Siheng Chen, and Chen Feng. V2x-sim: Multi-agent col-
+laborative perception dataset and benchmark for autonomous
+driving. IEEE Robotics and Automation Letters, 7(4):10914–
+10921, 2022. 1, 2, 3, 5, 6, 7
+[21] Yen-Cheng Liu, Junjiao Tian, Nathaniel Glaser, and Zsolt
+Kira. When2com: Multi-agent perception via communica-
+tion graph grouping. In Proceedings of the IEEE/CVF Con-
+ference on computer vision and pattern recognition, pages
+4106–4115, 2020. 3, 6
+[22] Yen-Cheng Liu, Junjiao Tian, Chih-Yao Ma, Nathan Glaser,
+Chia-Wen Kuo, and Zsolt Kira. Who2com: Collaborative
+perception via learnable handshake communication. In 2020
+IEEE International Conference on Robotics and Automation
+(ICRA), pages 6876–6883. IEEE, 2020. 3
+[23] Zhijian Liu, Haotian Tang, Alexander Amini, Xinyu Yang,
+Huizi Mao, Daniela L Rus, and Song Han. Bevfusion: Multi-
+task multi-sensor fusion with unified bird’s-eye view repre-
+sentation. In 2023 IEEE international conference on robotics
+and automation (ICRA), pages 2774–2781. IEEE, 2023. 3
+[24] Jose Manuel Lozano Dominguez and Tomas Jesus Ma-
+teo Sanguino. Review on v2x, i2x, and p2x communications
+and their applications: a comprehensive analysis over time.
+Sensors, 19(12):2756, 2019. 1, 6
+[25] Yifan Lu, Quanhao Li, Baoan Liu, Mehrdad Dianati, Chen
+Feng, Siheng Chen, and Yanfeng Wang. Robust collabora-
+tive 3d object detection in presence of pose errors. In 2023
+IEEE International Conference on Robotics and Automation
+(ICRA), pages 4812–4818. IEEE, 2023. 5, 6, 7, 8, 1, 2
+[26] Jiageng Mao, Shaoshuai Shi, Xiaogang Wang, and Hong-
+sheng Li. 3d object detection for autonomous driving: A
+6842
+Authorized licensed use limited to: Zhejiang University. Downloaded on September 29,2026 at 11:37:57 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 10 ===
+comprehensive survey. International Journal of Computer
+Vision, 131(8):1909–1963, 2023. 2
+[27] Xuran Pan, Zhuofan Xia, Shiji Song, Li Erran Li, and Gao
+Huang. 3d object detection with pointformer. In Proceedings
+of the IEEE/CVF conference on computer vision and pattern
+recognition, pages 7463–7472, 2021. 2
+[28] Shaoshuai Shi, Xiaogang Wang, and Hongsheng Li. Pointr-
+cnn: 3d object proposal generation and detection from point
+cloud. In Proceedings of the IEEE/CVF conference on com-
+puter vision and pattern recognition, pages 770–779, 2019.
+2
+[29] Shaoshuai Shi, Chaoxu Guo, Li Jiang, Zhe Wang, Jianping
+Shi, Xiaogang Wang, and Hongsheng Li. Pv-rcnn: Point-
+voxel feature set abstraction for 3d object detection. In Pro-
+ceedings of the IEEE/CVF conference on computer vision
+and pattern recognition, pages 10529–10538, 2020. 2
+[30] Shaoshuai Shi, Zhe Wang, Jianping Shi, Xiaogang Wang,
+and Hongsheng Li. From points to parts: 3d object detection
+from point cloud with part-aware and part-aggregation net-
+work. IEEE transactions on pattern analysis and machine
+intelligence, 43(8):2647–2664, 2020. 2
+[31] Rui Song, Chenwei Liang, Hu Cao, Zhiran Yan, Walter Zim-
+mer, Markus Gross, Andreas Festag, and Alois Knoll. Col-
+laborative semantic occupancy prediction with hybrid fea-
+ture fusion in connected automated vehicles. In Proceedings
+of the IEEE/CVF Conference on Computer Vision and Pat-
+tern Recognition, pages 17996–18006, 2024. 1
+[32] Tsun-Hsuan Wang, Sivabalan Manivasagam, Ming Liang,
+Bin Yang, Wenyuan Zeng, and Raquel Urtasun. V2vnet:
+Vehicle-to-vehicle communication for joint perception and
+prediction. In Computer Vision–ECCV 2020: 16th Euro-
+pean Conference, Glasgow, UK, August 23–28, 2020, Pro-
+ceedings, Part II 16, pages 605–621. Springer, 2020. 3, 6
+[33] Yan Wang, Wei-Lun Chao, Divyansh Garg, Bharath Hari-
+haran, Mark Campbell, and Kilian Q Weinberger. Pseudo-
+lidar from visual depth estimation: Bridging the gap in 3d
+object detection for autonomous driving. In Proceedings of
+the IEEE/CVF conference on computer vision and pattern
+recognition, pages 8445–8453, 2019. 2
+[34] Runsheng Xu, Yi Guo, Xu Han, Xin Xia, Hao Xiang, and
+Jiaqi Ma. Opencda: an open cooperative driving automa-
+tion framework integrated with co-simulation. In 2021 IEEE
+International Intelligent Transportation Systems Conference
+(ITSC), pages 1155–1162. IEEE, 2021. 1
+[35] Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming-
+Hsuan Yang, and Jiaqi Ma. V2x-vit: Vehicle-to-everything
+cooperative perception with vision transformer. In European
+conference on computer vision, pages 107–124. Springer,
+2022. 1, 3, 5, 6, 2
+[36] Runsheng Xu, Hao Xiang, Xin Xia, Xu Han, Jinlong Li, and
+Jiaqi Ma. Opv2v: An open benchmark dataset and fusion
+pipeline for perception with vehicle-to-vehicle communica-
+tion. In 2022 International Conference on Robotics and Au-
+tomation (ICRA), pages 2583–2589. IEEE, 2022. 1, 2, 3, 5,
+6, 7, 8
+[37] Runsheng Xu, Zhengzhong Tu, Hao Xiang, Wei Shao, Bolei
+Zhou, and Jiaqi Ma. Cobevt: Cooperative bird’s eye view
+semantic segmentation with sparse transformers. In Confer-
+ence on Robot Learning, pages 989–1000. PMLR, 2023. 1,
+3
+[38] Runsheng Xu, Xin Xia, Jinlong Li, Hanzhao Li, Shuo Zhang,
+Zhengzhong Tu, Zonglin Meng, Hao Xiang, Xiaoyu Dong,
+Rui Song, et al. V2v4real: A real-world large-scale dataset
+for vehicle-to-vehicle cooperative perception. In Proceed-
+ings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, pages 13712–13722, 2023. 1, 2
+[39] Yan Yan, Yuxing Mao, and Bo Li. Second: Sparsely embed-
+ded convolutional detection. Sensors, 18(10):3337, 2018. 2
+[40] Dingkang Yang, Kun Yang, Yuzheng Wang, Jing Liu, Zhi
+Xu, Rongbin Yin, Peng Zhai, and Lihua Zhang. How2comm:
+Communication-efficient and collaboration-pragmatic multi-
+agent perception. Advances in Neural Information Process-
+ing Systems, 36, 2024. 4
+[41] Junbo Yin, Jianbing Shen, Runnan Chen, Wei Li, Ruigang
+Yang, Pascal Frossard, and Wenguan Wang. Is-fusion:
+Instance-scene collaborative fusion for multimodal 3d ob-
+ject detection. In Proceedings of the IEEE/CVF Conference
+on Computer Vision and Pattern Recognition, pages 14905–
+14915, 2024. 3
+[42] Haibao Yu, Yizhen Luo, Mao Shu, Yiyi Huo, Zebang Yang,
+Yifeng Shi, Zhenglong Guo, Hanyu Li, Xing Hu, Jirui
+Yuan, et al. Dair-v2x: A large-scale dataset for vehicle-
+infrastructure cooperative 3d object detection. In Proceed-
+ings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, pages 21361–21370, 2022. 2, 3, 5, 6,
+7, 8, 1
+[43] Haibao Yu, Wenxian Yang, Hongzhi Ruan, Zhenwei Yang,
+Yingjuan Tang, Xu Gao, Xin Hao, Yifeng Shi, Yifeng Pan,
+Ning Sun, et al. V2x-seq: A large-scale sequential dataset for
+vehicle-infrastructure cooperative perception and forecast-
+ing. In Proceedings of the IEEE/CVF Conference on Com-
+puter Vision and Pattern Recognition, pages 5486–5495,
+2023. 1
+[44] Jinqing Zhang, Yanan Zhang, Qingjie Liu, and Yunhong
+Wang. Sa-bev: Generating semantic-aware bird’s-eye-view
+feature for multi-view 3d object detection. In Proceedings
+of the IEEE/CVF International Conference on Computer Vi-
+sion, pages 3348–3357, 2023. 2
+[45] Jinqing Zhang, Yanan Zhang, Yunlong Qi, Zehua Fu, Qingjie
+Liu, and Yunhong Wang. Geobev: Learning geometric bev
+representation for multi-view 3d object detection. arXiv
+preprint arXiv:2409.01816, 2024. 2
+[46] Yanan Zhang, Di Huang, and Yunhong Wang. Pc-rgnn: Point
+cloud completion and graph neural network for 3d object de-
+tection. In Proceedings of the AAAI conference on artificial
+intelligence, pages 3430–3437, 2021. 2
+[47] Yanan Zhang, Jiaxin Chen, and Di Huang. Cat-det: Con-
+trastively augmented transformer for multi-modal 3d object
+detection. In Proceedings of the IEEE/CVF Conference on
+Computer Vision and Pattern Recognition, pages 908–917,
+2022. 3
+[48] Chao Zhou, Yanan Zhang, Jiaxin Chen, and Di Huang. Octr:
+Octree-based transformer for 3d object detection. In Pro-
+ceedings of the IEEE/CVF conference on computer vision
+and pattern recognition, pages 5166–5175, 2023. 2
+6843
+Authorized licensed use limited to: Zhejiang University. Downloaded on September 29,2026 at 11:37:57 UTC from IEEE Xplore.  Restrictions apply. 

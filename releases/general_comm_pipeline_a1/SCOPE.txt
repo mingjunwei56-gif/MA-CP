@@ -1,0 +1,21 @@
+Step A integration: full message workflow -> event core -> actual localhost UDP.
+Parent releases and synchronized baseline remain immutable.
+
+Condition: unlimited logical service, zero loss/propagation/compute delay.
+No physical frame period is invented. Logical service time remains zero; frame
+IDs preserve dataset order. UDP wall time is recorded separately.
+
+Added dependency checks: pose exchange/session -> demand/alignment; demand and
+alignment -> feature; actually delivered prior base ACK -> delta; update ->
+ACK/NACK; NACK -> refresh; sender alignment -> receiver late postprocessing.
+Messages still use the same CIF1 envelope/precision as the verified UDP version.
+
+This bridge processes current logical instant only; it must not wait/advance to
+a future reception to satisfy exchange(). It is intentionally NOT sufficient for
+finite service budgets. No loss, deadline exclusion, queue cancellation, new
+compensation or new perception policy is introduced.
+
+Acceptance: 10 actual frames, reference predictions identical, all declared
+messages routed through events and UDP, dependency checks pass, application
+ledger and UDP totals identical to interface02_complete_udp_smoke.
+No finite-budget AP claim; PC5 remains paused.

@@ -1,0 +1,26 @@
+Complete DECLARED application-interface TB gate, isolated C20 derivative.
+All known kinds including pose/session/demand/confidence/alignment/control
+ACK/feature/feature ACK-NACK/late candidates pass identical conditional
+TB receipt logic. Undeclared kinds or missing route/frame budgets fail;
+there is no default ideal transport branch.
+Only complete TB/UF01 reassembly reaches original localhost UDP/callback.
+Existing causal control dependencies and retry timers are unchanged.
+If first receiver-pose message fails, dependent alignment/session/demand/
+features/late messages need not be generated. Do not expect182 transmitted
+messages in failure; no synthetic recorded downstream traffic is replayed.
+Terminal failed controls, pending timers at last deadline and feature
+enqueue rejections reported separately; no general failure count renamed
+as lost control packets. Full erasure asserts zero receipts and zero
+remote feature and late inputs; clean requires prediction equivalence.
+
+Still centralized model capture and receiver-only restored-input replay.
+Local ego path exact. Dataset supplies localization and original range
+links; fixed weights/anchors preprovisioned. Runtime route setup/security/
+clock synchronization/system overhead are not added or claimed complete.
+Conditional reciprocal flat reference TBLER/independent erasures; not
+calibrated PC5, correlated fading/SCI failure/HARQ/interference/MAC.
+Existing logical FIFO rate/period/deadline/retry retained, not PHY airtime
+inferred from TB resource allocation. PHY MAC bytes separate ledger.
+Ten-frame MCS20 LOS/NLOS are boundary integration checks, not robustness
+sweep/full-test AP or full-vs-incremental efficiency comparison.
+Local complete-flow test passed, remote GPU run pending. Originals intact.

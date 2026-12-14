@@ -1,0 +1,13 @@
+Step42: freeze one internally consistent simulator resource/power profile
+Release releases/resource_power_c14; runs/channel14_resource_power/profile.json.
+Two local unit tests passed (conservation, SNR cancellation, grant bounds).
+SCS30kHz selected explicitly, not inferred from devices. Pinned CTTC helper
+floor(20MHz/(12*30kHz)) gives55RB /19.8MHz, not a standards max-RB table.
+10RB/3.6MHz allocation uses10/55 of23dBm under uniform full-grid PSD:
+15.596373dBm. Same-bandwidth SNR cancels; versus prior20MHz reference
+only+0.043648dB from the grid bandwidth change. Does not solve earlier
+curve-boundary saturation and is not changed to make delivery succeed.
+Standards PDF retrieval unsuccessful (timeouts/403); no unverified51RB
+table claim made. Instead uses explicitly simulator-specific source,
+not compliant PC5 profile. Hardware work remains paused/isolated.
+No new delivery/AP result. Remote sync pending.

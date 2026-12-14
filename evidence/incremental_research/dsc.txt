@@ -1,0 +1,1198 @@
+
+=== PDF PAGE 1 ===
+1
+V2X-DSC: Multi-Agent Collaborative Perception
+with Distributed Source Coding Guided
+Communication
+Yuankun Zeng, Shaohui Li, Zhi Li, Shulan Ruan, Yu Liu, and You He
+Abstract—Collaborative perception improves 3D scene under-
+standing by fusing complementary observations from multiple
+connected agents. Despite impressive gains, intermediate-feature
+sharing remains difficult to deploy due to strict communication
+budgets: dense BEV feature maps are high-dimensional and
+saturate practical V2X links even after spatial selection. A key
+but under-exploited fact is that collaborators observe the same
+physical world and thus their intermediate features are strongly
+correlated. This suggests that a receiver should not require a
+full description of a collaborator feature; instead, it should only
+need the innovation that is not predictable from its own local
+representation. In this paper, we revisit collaborative perception
+from a distributed source coding perspective and propose V2X-
+DSC, a DSC-guided framework with a DSC-guided Conditional
+Codec (DCC) for bandwidth-constrained intermediate fusion.
+For each directed interaction, the sender encodes pruned BEV
+features into discrete symbols via vector quantization and packs
+them into a compact bitstream using rANS entropy coding. The
+receiver performs conditional reconstruction by exploiting its
+local BEV feature as side information, which provides rich scene
+context and semantic priors. This context allows the decoder to
+infer predictable content and allocate the transmitted bits mainly
+to complementary cues, yielding a high-fidelity representation op-
+timized for downstream fusion under tight bandwidth. Crucially,
+this conditional framework imposes a structural regularization
+on the learning process: the encoder is encouraged to represent
+incremental information beyond the receiver context, while the
+reconstruction is constrained by the side-information prior, re-
+sulting in lower-noise and more consistent features. Experiments
+on DAIR-V2X, OPV2V, and V2X-Real show that V2X-DSC
+achieves state-of-the-art accuracy–bandwidth trade-offs under
+KB-level per-link communication, and generalizes as a plug-and-
+play communication layer across multiple fusion backbones.
+Index Terms—Collaborative Perception, Multi-Agent System,
+Distributed Source Coding, 3D Object Detection
+I. INTRODUCTION
+Collaborative perception enables connected agents to over-
+come the inherent limitations of single-view sensing by ag-
+gregating complementary observations from multiple view-
+points [1], [2]. By fusing multi-agent cues, collaborative
+perception can mitigate occlusions, extend sensing range, and
+Yuankun Zeng, Zhi Li, and Shulan Ruan are with Shenzhen In-
+ternational Graduate School, Tsinghua University, Shenzhen 518055,
+China (e-mail: zengyk24@mails.tsinghua.edu.cn; zhilizl@sz.tsinghua.edu.cn;
+slruan@sz.tsinghua.edu.cn).
+Shaohui Li is with College of Information Science and Electronic En-
+gineering, Zhejiang University, Hangzhou 310007, China (e-mail: lishao-
+hui@zju.edu.cn).
+Yu Liu and You He are with Department of Electronic
+Engineering, Tsinghua University, Beijing 10084, China (e-mail:
+liuyu thu@mail.tsinghua.edu.cn; heyou@mail.tsinghua.edu.cn).
+enhance scene understanding in complex traffic scenarios.
+Among alternative collaboration mechanisms, intermediate
+feature fusion has emerged as a dominant design due to
+its favorable accuracy and modularity: each agent extracts a
+BEV feature map with a backbone network and exchanges
+intermediate representations for downstream fusion.
+Despite its effectiveness, intermediate fusion faces a funda-
+mental obstacle in practice: communication. BEV feature maps
+are spatially dense and high-dimensional, making frequent
+multi-agent exchange prohibitively expensive under realistic
+V2X bandwidth budgets. This bottleneck is further ampli-
+fied by multi-neighbor collaboration, where limited channel
+capacity must be shared among multiple links. As a result,
+practical deployment requires communication to be reduced to
+the kilobyte scale per directed exchange, without sacrificing
+task performance.
+To address this challenge, existing work primarily fol-
+lows two directions. The first performs critical information
+selection, transmitting only salient agents or spatial regions
+predicted to benefit perception [3]–[7]. The second develops
+compact feature representations via learned compression [8]–
+[10]. While successful, most approaches treat a collaborator
+feature as a standalone source to be conveyed, focusing on
+reducing the marginal complexity of what is transmitted.
+This overlooks a fundamental premise of collaborative per-
+ception: inter-agent correlation. Nearby agents observe the
+same physical world and encode it into an aligned latent
+space, inducing strong statistical dependence between their
+intermediate features. Consequently, transmitting a complete
+description of a collaborator feature is inherently redundant-
+the receiver’s local feature already provides a strong prior
+over the shared scene context, so bits are better spent on
+complementary cues.
+We have noticed that DPFC [11] also employs a DSC
+framework for compressing Lidar point cloud feature for
+autonomous driving, which has a insight similar to our
+work. We would like to clarify that these two studies are
+concurrent works and developed from different backbones.
+Thus, the detailed designs and experimental results are
+distinct.
+This paper leverages this overlooked opportunity through
+the lens of Distributed Source Coding (DSC). DSC theory es-
+tablishes that correlated sources can be compressed efficiently
+with separate encoders, provided the decoder can exploit
+correlation through jointly available context. In collaborative
+perception, the receiver’s local BEV feature naturally serves as
+arXiv:2602.00687v1  [cs.CV]  31 Jan 2026
+
+=== PDF PAGE 2 ===
+2
+such context. This perspective suggests an innovation-centric
+communication objective: a sender should transmit primarily
+the complementary information that is not predictable from
+the receiver-local representation, rather than a self-contained
+copy of its feature.
+Based on this insight, we propose V2X-DSC, a DSC-guided
+collaborative perception framework equipped with a DSC-
+guided Conditional Codec (DCC) for bandwidth-constrained
+intermediate fusion. For each directed interaction, the sender
+first prunes task-irrelevant BEV regions to avoid spending
+bandwidth on free space, then maps the remaining feature
+into discrete symbols via vector quantization and packs them
+into a compact bitstream using rANS entropy coding. At the
+receiver, the bitstream is decoded losslessly back to indices and
+dequantized. Crucially, reconstruction is performed condition-
+ally: the receiver utilizes a side-information network to extract
+context from its local BEV feature, providing rich geometric
+and semantic priors. This context allows the decoder to infer
+predictable content and allocate the transmitted bits mainly
+to complementary cues, yielding a high-fidelity representation
+optimized for downstream fusion under tight bandwidth. Fur-
+thermore, this conditional framework imposes a structural reg-
+ularization on learning: the encoder is encouraged to represent
+incremental information beyond the receiver context, while
+reconstruction is constrained by the side-information prior,
+resulting in lower-noise and more fusion-consistent features.
+We validate V2X-DSC on DAIR-V2X [12], OPV2V [2], and
+V2X-Real [13]. Experiments demonstrate that our approach
+achieves state-of-the-art accuracy–bandwidth trade-offs and
+serves as a plug-and-play communication layer across multiple
+fusion backbones. We further evaluate robustness under pose
+noise and communication delay, showing stable performance
+under common system imperfections.
+Our main contributions are summarized as follows:
+• We revisit bandwidth-constrained collaborative percep-
+tion through the lens of Distributed Source Coding
+(DSC). By identifying inter-agent feature correlation
+as a theoretical basis for compression, we propose an
+innovation-centric communication paradigm that elimi-
+nates the redundancy of transmitting shared context.
+• We propose V2X-DSC with a DSC-guided Conditional
+Codec (DCC) that follows an asymmetric design: the
+sender independently encodes its feature, while the re-
+ceiver performs conditional decoding jointly with its
+local feature. By exploiting inter-agent feature correla-
+tion, DCC reduces the required bandwidth and yields
+more fusion-consistent, lower-noise collaborator features
+in practice.
+• Extensive evaluations on OPV2V, DAIR-V2X, and V2X-
+Real demonstrate that our method establishes a new
+Pareto frontier, achieving kilobyte-level per-link commu-
+nication while matching or surpassing strong baselines.
+II. RELATED WORKS
+A. Collaborative Perception
+Perception capabilities constitute the cornerstone of au-
+tonomous agents. While single-agent systems face inherent
+physical limitations such as occlusion and long-range data
+sparsity, Multi-Agent Collaborative Perception mitigates these
+bottlenecks by facilitating information sharing among con-
+nected agents [1], [2], [14], [15].
+However, transitioning from ideal simulations to real-world
+deployment faces severe practical impediments. The effec-
+tiveness of collaboration is strictly bounded by communi-
+cation constraints, where limited bandwidth and packet loss
+necessitate highly efficient transmission strategies [1], [3],
+[5]. Furthermore, system imperfections such as asynchronous
+latency and localization noise inevitably degrade fusion align-
+ment [16]. To counteract these physical errors, methods such
+as SyncNet [16] and CoBEVFlow [17] introduced feature-
+level compensation and flow-based motion prediction, while
+CoDynTrust [18] and MRCNet [19] further advanced robust-
+ness by explicitly modeling uncertainty and motion dynamics.
+Beyond physical constraints, addressing the challenge of agent
+heterogeneity, frameworks like HEAL [20] and STAMP [21]
+were proposed to enable seamless collaboration across di-
+verse sensor configurations and model architectures without
+systemic retraining. Recognizing the vulnerability of open
+communication networks, recent works such as CP-Guard [22]
+and ROBOSAC [23] have focused on security, developing
+mechanisms to detect malicious agents and defend against
+adversarial attacks.
+B. Communication Efficient Collaborative Perception
+Among the myriad challenges facing real-world deploy-
+ment, communication-constraint stands as the most fundamen-
+tal bottleneck, serving as the physical bedrock upon which all
+collaborative mechanisms are built. Practical networks (e.g.,
+DSRC, C-V2X) operate under strict bandwidth budgets and
+latency limits. The direct transmission of high-dimensional
+sensory data or even dense intermediate features can rapidly
+saturate network capacity, inducing prohibitive delays that
+undermine safety.
+To reconcile high-bandwidth demands with limited network
+capacity, existing research has bifurcated into two dominant
+strategies: critical information selection and compact feature
+representation.
+The first stream focuses on information selection, premised
+on the insight that not all spatial regions or feature channels
+contribute equally to perception tasks. To eliminate redun-
+dancy, methods like Who2com [3] and When2com [4] employ
+handshake mechanisms with attention weights to selectively
+share information only when it offers a distinct gain. Building
+on this, Where2comm [5] utilizes spatial confidence maps
+to identify and transmit only perceptually critical regions.
+CoST [7] adopts a unified spatio-temporal perspective to avoid
+re-transmitting static background features, while CoSDH [6]
+introduces a supply-demand awareness mechanism, ensuring
+transmission occurs only when the sender’s high-confidence
+regions match the receiver’s blind spots.
+Complementary to selection, the second stream pursues
+compact feature representation through advanced compression
+techniques. These methods aim to encode the entire scene
+into a more efficient form. Early works like OPV2V [2]
+
+=== PDF PAGE 3 ===
+3
+utilized simple autoencoders, while V2X-ViT [24] employed
+1 × 1 convolutions for channel reduction. Recent research has
+moved towards discrete and sparse representations. Codefill-
+ing [8] discretizes continuous features into codebook indices,
+transforming transmission into a lookup task. CPPC [9] and
+SparseComm [10] abandon dense grids in favor of sparse
+vector sets or clustered points to represent objects.
+Despite these advances, existing approaches implicitly treat
+each agent’s feature as an independent source to be com-
+pressed or selected, overlooking the statistical correlation
+between collaborator and ego features. This inter-agent re-
+dundancy suggests that transmitting full feature content—even
+in compressed form—is inefficient; the sender should instead
+convey only the innovation beyond what the receiver can infer.
+C. Distributed Source Coding
+Distributed Source Coding (DSC) provides the information-
+theoretic foundation for compressing correlated sources that
+are encoded independently but decoded jointly. The theo-
+retical bounds were originally established by the Slepian-
+Wolf theorem [25] for lossless compression and extended to
+the lossy regime by the Wyner-Ziv theorem [26]. Practical
+implementations of DSC have historically relied on channel
+coding techniques, with prominent examples based on turbo
+codes [27] and LDPC codes [28]. These methods found
+success in distributed video coding, exemplified by the DIS-
+COVER codec [29].
+Recently, the field has begun to integrate deep learning to
+model complex, non-linear correlations that traditional channel
+codes struggle to capture. Emerging works have established
+Neural DSC frameworks [30] that approximate Wyner-Ziv
+limits using generative networks. Learning-based distributed
+image codecs have been proposed for multi-view [31], [32] and
+stereo [33], [34] settings. These ideas have also been applied
+to deep video compression [35].
+III. PROBLEM FORMULATION AND BACKGROUND
+In this section, we formulate bandwidth-constrained col-
+laborative perception and summarize the distributed source
+coding (DSC) principles that motivate our design.
+A. Collaborative Perception under Bandwidth Constraints
+We consider a collaborative perception system with N
+agents. At each time step, agent k ∈ {1, . . . , N } acquires sen-
+sor observations Ok and extracts an intermediate bird’s-eye-
+view (BEV) feature map Fk ∈ RC×H×W using a backbone
+network:
+Fk = Φ(Ok). (1)
+Collaboration aims to improve a downstream task, such as
+3D detection, by exchanging compact messages derived from
+these intermediate representations.
+Without loss of generality, we describe prediction from the
+perspective of an arbitrary agent i. Let N (i) denote the set
+of neighboring agents that send messages to i at the current
+time step. Each neighbor j ∈ N (i) transmits a message
+mj→i, which is decoded into a fusion-ready representation
+ˆFj→i. Agent i then fuses its local feature with the decoded
+representations and produces the task prediction:
+ˆyi = Head
+
+Fuse
+ 
+Fi, { ˆFj→i}j∈N (i)  . (2)
+We seek to optimize task performance under stringent commu-
+nication budgets. Let Θ denote the learnable parameters of the
+collaborative perception model. Our objective is to minimize
+the expected task loss subject to a per-message bandwidth
+budget:
+min
+Θ
+E
+
+Ltask(ˆyi, ygt i ) 
+s.t. |mj→i| ≤ B, ∀ j ∈ N (i),
+(3)
+where B is the bandwidth budget for each exchanged message.
+B. Communication Bottleneck Analysis
+Intermediate feature sharing provides strong performance in
+collaborative perception, but quickly becomes communication-
+prohibitive under realistic bandwidth constraints. Let F ∈
+RC×H×W denote a typical intermediate BEV feature map to
+be exchanged between agents. If transmitted in raw form with
+b bits per scalar, the per-frame payload is
+Rraw = C · H · W · b (bits/frame). (4)
+For representative BEV features (e.g., F ∈ R64×256×256 with
+b = 32), this corresponds to approximately 16 MB per frame.
+At a typical perception frequency of 10 Hz, the sustained
+data rate per agent exceeds 1 Gbps, i.e., orders of magnitude
+beyond the capacity of vehicular communication technologies
+such as DSRC (∼10 Mbps) or C-V2X sidelink (∼50–100
+Mbps shared among neighbors).
+Consequently, collaborative perception demands aggressive
+compression in practice, often requiring 100–1000× reduction
+to fit within kilobyte-scale budgets. Existing methods achieve
+this via spatial downsampling, channel reduction, or learned
+quantization. However, these approaches treat each agent’s
+feature as an independent source, compressing Fj without
+exploiting its statistical correlation with the receiver’s local
+observation Fi. Because collaborating agents observe spa-
+tially proximate or semantically related regions, their features
+exhibit substantial redundancy—information that independent
+coding fails to leverage.
+This observation motivates a shift toward conditional cod-
+ing, where compression exploits the fact that the decoder
+possesses correlated side information.
+C. Distributed Source Coding Theorem
+Distributed source coding studies how to compress corre-
+lated sources with separate encoders and a joint decoder that
+exploits their statistical dependence. Its key insight is that,
+for correlated sources, communication cost can be reduced by
+leveraging statistical dependence at the decoder rather than
+transmitting each source independently.
+
+=== PDF PAGE 4 ===
+4
+a) Slepian–Wolf theorem (lossless DSC).: Consider two
+correlated discrete memoryless sources (X, Y ). Even if X and
+Y are encoded independently, there exist coding schemes such
+that a joint decoder can recover both sources losslessly as long
+as the encoding rates satisfy the Slepian–Wolf region:
+RX ≥ H(X|Y ),
+RY ≥ H(Y |X),
+RX + RY ≥ H(X, Y ).
+(5)
+This result implies that separate encoding can theoretically
+achieve the efficiency of joint encoding. Crucially, if the de-
+coder already has access to Y as Side Information, the source
+X can be compressed to its conditional entropy H(X|Y ).
+Since H(X|Y ) = H(X) − I(X; Y ), the term I(X; Y ) repre-
+sents the theoretical bandwidth saving achievable by exploiting
+source correlations.
+b) Wyner–Ziv Coding (Lossy DSC with Side Informa-
+tion).: The Wyner–Ziv theorem extends DSC to the lossy
+regime, addressing the compression of a source X when
+correlated side information Y is available strictly at the
+decoder. The encoder maps X to a compressed representation,
+while the decoder leverages Y to produce a reconstruction ˆX
+satisfying an expected distortion constraint E[d(X, ˆX)] ≤ D.
+The operational rate–distortion function is characterized by:
+RW Z (D) = inf p(z|x) I(X; Z | Y ), (6)
+where Z is an auxiliary random variable forming a Markov
+chain Y ↔ X ↔ Z. This Markov structure mathemati-
+cally enforces the constraint that the encoding of X must
+be independent of Y . Crucially, the theorem proves that
+RW Z (D) ≤ RX (D), where RX (D) is the standard rate-
+distortion function without side information. This inequality
+provides the theoretical foundation for our framework: it
+implies that by exploiting the correlation structure at the
+decoder, the communication burden is no longer governed by
+the intrinsic complexity of X, but rather by the conditional
+innovation of X given Y .
+D. Inter-Agent Correlation: A DSC Perspective
+We now connect the DSC framework to bandwidth-
+constrained collaborative perception. Consider communication
+from a collaborating agent to a receiving agent. Let X denote
+the transmitted intermediate representation and Y denote the
+receiver’s locally available representation at decoding time. In
+our setting, we instantiate this correspondence as
+X ≜ Fj , Y ≜ Fi, (7)
+where Fj is the collaborator’s feature to be communicated and
+Fi is the receiving agent’s own feature extracted from its local
+observations.
+1) The Overlooked Opportunity: Inter-Agent Correlation:
+A fundamental yet underutilized property of collaborative
+perception is that intermediate representations across agents
+exhibit strong statistical dependence: nearby agents observe
+the same physical environment and employ similarly trained
+encoders. This dependence enables conditional communica-
+tion, when the receiver already possesses informative scene
+context, transmitting a complete description of the collabora-
+tor’s feature becomes redundant. We identify three principal
+sources of inter-agent correlation in collaborative perception
+scenarios:
+a) Overlapping spatial observations.: Agents operating
+in proximity frequently have partially overlapping sensor cov-
+erage, particularly in dense traffic or structured environments
+such as intersections. Co-visible objects and scene elements
+induce semantically and geometrically aligned cues across
+agents, resulting in correlated feature map activations.
+b) Shared scene context.: Even when observable regions
+differ, agents operate within a common scene and share
+contextual priors: road topology, lane structure, static infras-
+tructure, and traffic patterns. Such global scene structure is
+implicitly encoded in deep BEV representations, inducing
+correlation beyond direct field-of-view overlap.
+c) Aligned representation learning.: Deep perception
+backbones are trained to map heterogeneous sensor inputs into
+a task-optimized latent space. Through end-to-end learning,
+semantically similar entities produce consistent latent patterns
+across viewpoints, reducing representational discrepancy and
+enhancing cross-agent predictability.
+2) Implications and Challenges: From the DSC perspec-
+tive, the above correlations imply that the communication cost
+for transmitting the collaborator’s feature should be governed
+by its conditional information content given the receiver’s
+local representation, rather than its marginal complexity alone.
+This motivates designing codecs that convey primarily the
+complementary information in Fj beyond what is already
+captured by Fi.
+However, operationalizing DSC theory in collaborative
+perception is nontrivial. The sources are high-dimensional
+continuous feature maps; the objective is downstream task
+performance under strict bandwidth constraints; and practical
+systems require end-to-end trainable modules that integrate
+seamlessly with modern fusion architectures. In the next
+section, we present a DSC-guided neural codec framework
+that realizes this conditional communication principle for
+collaborative perception.
+IV. METHODS
+A. Modeling Collaborative Perception as Distributed Coding
+We model bandwidth-constrained collaboration as a dis-
+tributed coding problem in which the receiver can exploit
+locally available correlated context. Consider an arbitrary re-
+ceiving agent i and one of its neighbors j ∈ N (i). Both agents
+extract intermediate BEV feature maps Fi, Fj ∈ RC×H×W
+from their local observations. The goal of communication on
+the directed interaction j → i is to convey a compact de-
+scription of Fj that remains useful for fusion and downstream
+prediction at agent i under a strict bandwidth budget.
+a) Source–side information mapping.: We map collabo-
+rative perception variables to the standard DSC formulation:
+X ≜ Fj , Y ≜ Fi. (8)
+Due to inter-agent correlation induced by shared scene context
+and partially overlapping visibility, X and Y are statistically
+
+=== PDF PAGE 5 ===
+5
+Fig. 1. Overall pipeline of V2X-DSC with the proposed DSC-guided Conditional Codec (DCC). Each agent extracts a BEV feature map Fk = Φ(Ok )
+from its local observation. For a directed interaction j → i, the sender prunes task-irrelevant regions to obtain ˜Fj , encodes it into a compressed bitstream
+mj→i, and transmits it to the receiver. The receiver decodes mj→i and reconstructs a fusion-ready feature ˆFj→i conditioned on its local feature Fi (side
+information). Reconstructed features are fused with Fi to form Ffused i , which is fed to the task head to produce the final prediction ˆyi. Color coding: blue
+indicates sender-side processing and transmitted representations, while green indicates receiver-side processing that leverages locally available information.
+dependent under the data distribution. Consistent with the
+Wyner–Ziv setting, encoding is performed independently in
+the sense that the sender compresses X without access to the
+realization of Y . Decoding, however, can be context-aware: the
+receiver leverages its locally available representation Y when
+interpreting the received message and forming a reconstruction
+for fusion.
+b) Budget-constrained conditional reconstruction.: Let
+E and D denote the sender-side encoder and receiver-side
+decoder on link j → i. The sender forms a message
+mj→i = E(Fj ), (9)
+and the receiver reconstructs a fusion-ready representation by
+combining the message with its local feature:
+ˆFj→i = D(mj→i, Fi). (10)
+We seek to minimize downstream task loss subject to a per-
+message budget |mj→i| ≤ B. The DSC principle suggests
+that, when Y is informative, the message need not convey the
+full marginal content of X; instead, it should prioritize the
+information in X that is complementary to Y , corresponding
+to the residual uncertainty of X conditioned on Y .
+c) DSC-guided learning in high-dimensional feature
+spaces.: Classical DSC constructions rely on structured codes
+and explicit probabilistic modeling. In collaborative percep-
+tion, the variables are high-dimensional continuous feature
+maps, making explicit modeling of the joint distribution of
+(X, Y ) impractical. We therefore adopt a DSC-guided ap-
+proach that realizes conditional coding implicitly within a
+deep learning framework. Rather than constructing explicit
+binning schemes, we learn an end-to-end communication
+module whose discrete bottleneck and conditional decoding
+mechanism encourage the model to suppress information in
+Fj that is redundant given Fi, while preserving task-relevant
+complementary cues for fusion.
+B. Overall Pipeline
+Figure 1 illustrates the overall framework of V2X-DSC.
+We consider an intermediate-fusion collaborative perception
+pipeline in which agents exchange compact messages derived
+from BEV features under strict bandwidth constraints. Our key
+component is the proposed DSC-guided Conditional Codec
+(DCC), which compresses collaborator features into a bit-
+stream and enables conditional reconstruction at the receiver.
+a) BEV feature extraction.: At each time step, each agent
+k processes its local observation Ok using a BEV backbone
+Φ and obtains an intermediate feature map Fk = Φ(Ok) ∈
+RC×H×W . For a directed communication j → i, Fj denotes
+the sender feature and Fi denotes the receiver-local feature.
+b) Task-irrelevant pruning.: Not all spatial locations in
+the BEV feature map are equally informative for downstream
+tasks. Background regions often contribute marginally to de-
+tection yet consume bandwidth if transmitted [5]. We therefore
+apply a spatial pruning step before encoding. Sender j predicts
+an ROI score map Sj ∈ [0, 1]H×W , and derives a binary
+transmission mask Mj = 1(Sj > τ ), where τ controls the
+trade-off between coverage and bandwidth. The pruned feature
+is ˜Fj = Mj ⊙ Fj , which retains informative regions for
+subsequent encoding.
+c) DSC-guided communication.: For each directed in-
+teraction j → i, the sender encodes the pruned feature ˜Fj
+independently using the DCC encoder E. The encoder outputs
+discrete symbols via vector quantization, which are further
+
+=== PDF PAGE 6 ===
+6
+Fig. 2. Architecture of the DSC-guided Conditional Codec (DCC). Given the sender feature Fj , the source-information encoder maps it to a compact latent
+representation, which is discretized by codebook quantization (Q). The resulting discrete symbols are entropy-coded into a compressed bitstream via rANS
+encoding (RE) and transmitted over the communication channel. On the receiver side, rANS decoding (RD) and dequantization (DQ) recover the quantized
+latent. In parallel, the receiver-local feature Fi is processed by a side-information encoder to produce conditioning features. The conditional decoder then
+combines the decoded latent with the side-information branch and reconstructs a fusion-ready feature ˆFj→i.
+packed into a compact bitstream using rANS entropy cod-
+ing, yielding the transmitted message mj→i. At the receiver,
+rANS decoding and dequantization recover the discrete latents,
+and the DCC decoder D performs conditional reconstruction
+by leveraging the receiver-local feature Fi through a side-
+information encoder. This conditioning provides rich scene
+context, allowing the decoder to infer predictable content and
+devote the transmitted bits to complementary cues that are
+most useful for fusion under tight bandwidth.
+d) Multi-agent fusion and prediction.: After decoding,
+the receiver aggregates its local feature with reconstructed
+features from all neighbors j ∈ N (i):
+Ffused i = Fuse  Fi, { ˆFj→i}j∈N (i)  . (11)
+In our implementation, Fuse(·) adopts an FPN-style multi-
+scale aggregation [20], [36] with element-wise max fusion [14]
+to accommodate a varying number of neighbors. Finally, a task
+head produces the 3D detection output ˆyi = Head(Ffused i ).
+C. DSC-guided Conditional Codec
+Figure 2 details the proposed DCC module. We detail the
+proposed DSC-guided codec used on each directed interaction
+j → i. The codec follows an asymmetric design: the sender
+compresses its pruned feature without access to the receiver
+feature, while the receiver performs conditional reconstruction
+using its locally available feature. This realizes the DSC
+principle in a learnable manner and is compatible with end-
+to-end task training.
+a) Sender-side DSC encoder.: Given the pruned BEV
+feature ˜Fj , the sender applies a lightweight convolutional en-
+coder to produce a compact latent representation. The encoder
+is intentionally shallow and operates at the same spatial reso-
+lution as the BEV feature to preserve spatial correspondence.
+Following common residual design, we optionally add a skip
+connection from the input feature to stabilize optimization and
+retain low-level structure.
+b) Discrete bottleneck via codebook quantization.: To
+enable kilobyte-level communication, we impose a discrete
+information bottleneck using vector quantization. Specifically,
+the encoder output is mapped to a learned codebook and
+replaced by its nearest codeword, producing a discrete index
+map.
+c) Entropy coding with rANS.: The discrete indices
+exhibit significant redundancy because different codewords
+occur with different frequencies. We therefore apply lossless
+entropy coding to pack indices into a compact bitstream before
+transmission. We adopt range asymmetric numeral systems
+(rANS) [37], which approaches the Shannon limit in practice
+while remaining computationally efficient. At the receiver, en-
+tropy decoding recovers the index sequence exactly, ensuring
+that no information is lost beyond the quantization step.
+d) Receiver-side side-information network.: On the re-
+ceiver side, we exploit the availability of the local feature Fi
+by extracting a conditioning representation through a Side-
+Information Encoder. SIEncoder mirrors the lightweight de-
+sign of the sender encoder and produces conditioning features
+aligned in spatial resolution with the decoded latent. We
+similarly employ residual connections to preserve the original
+receiver feature content while allowing SIEncoder to learn
+task-adaptive conditioning signals.
+e) Conditional decoder and fusion-ready reconstruction.:
+Finally, the receiver reconstructs a fusion-ready collaborator
+representation using a conditional decoder. The decoder takes
+as input the decoded quantized latent from the sender and
+the conditioning feature from SIEncoder, concatenates them
+along the channel dimension, and applies a small stack of
+convolutional and residual blocks to produce ˆFj→i. This
+conditional reconstruction encourages the transmitted indices
+to capture information complementary to the receiver-local
+
+=== PDF PAGE 7 ===
+7
+TABLE I
+OVERALL PERFORMANCE AND COMMUNICATION COST. WE REPORT MAP AT IOU THRESHOLDS 0.3/0.5/0.7 ON DAIR-V2X, OPV2V, AND
+V2X-REAL. BD DENOTES THE AVERAGE PER-LINK PAYLOAD. FOR BASELINE+DCC, THE FIRST ROW IS THE ORIGINAL BASELINE, AND THE SECOND
+ROW (COLORED) REPORTS THE RESULT AFTER INSERTING OUR DCC MODULE WHILE KEEPING THE BACKBONE AND FUSION HEAD UNCHANGED. GREEN
+INDICATES AN IMPROVEMENT OVER THE BASELINE, WHILE RED INDICATES A DEGRADATION.
+Method DAIR-V2X OPV2V V2X-Real
+mAP@0.3 mAP@0.5 mAP@0.7 BD mAP@0.3 mAP@0.5 mAP@0.7 BD mAP@0.3 mAP@0.5 mAP@0.7 BD
+AttFuse
++DCC
+0.7132
+0.7734
+0.6520
+0.7288
+0.5077
+0.5759
+8.00 MB
+15.67 KB
+0.9298
+0.9394
+0.8986
+0.9327
+0.7706
+0.8228
+16.00 MB
+33.38 KB
+0.4756
+0.5116
+0.3907
+0.4058
+0.2348
+0.2445
+8.59 MB
+20.67 KB
+CoAlign
++DCC
+0.7779
+0.7847
+0.7322
+0.7437
+0.5802
+0.6012
+8.00 MB
+9.63 KB
+0.9498
+0.9551
+0.9442
+0.9503
+0.8989
+0.9044
+16.00 MB
+23.55 KB
+0.4849
+0.5006
+0.3964
+0.4124
+0.2355
+0.2659
+8.59 MB
+15.67 KB
+CoBEVT
++DCC
+0.7245
+0.7529
+0.6293
+0.6776
+0.3996
+0.4559
+8.00 MB
+10.96 KB
+0.9540
+0.9532
+0.9184
+0.9418
+0.7680
+0.8482
+16.00 MB
+17.20 KB
+0.4581
+0.4604
+0.3575
+0.3921
+0.1559
+0.2356
+8.59 MB
+16.32 KB
+Disco
++DCC
+0.7096
+0.7674
+0.6487
+0.7197
+0.5062
+0.5626
+8.00 MB
+16.49 KB
+0.9175
+0.9333
+0.8765
+0.9308
+0.7373
+0.8398
+16.00 MB
+24.68 KB
+0.4811
+0.4906
+0.3925
+0.4071
+0.2335
+0.2482
+8.59 MB
+20.89 KB
+F-Cooper
++DCC
+0.6731
+0.7807
+0.5666
+0.7366
+0.3877
+0.5859
+8.00 MB
+16.38 KB
+0.9126
+0.9447
+0.8253
+0.9378
+0.6180
+0.8585
+16.00 MB
+27.03 KB
+0.4365
+0.5147
+0.3238
+0.4203
+0.1312
+0.2527
+8.59 MB
+20.38 KB
+V2X-ViT
++DCC
+0.7527
+0.7668
+0.6859
+0.7011
+0.4996
+0.5059
+8.00 MB
+11.98 KB
+0.9517
+0.9613
+0.9300
+0.9471
+0.8180
+0.8424
+16.00 MB
+30.11 KB
+0.4960
+0.4837
+0.4002
+0.3958
+0.2405
+0.2494
+8.59 MB
+19.42 KB
+Where2comm 0.7933 0.7484 0.5829 8.00 MB 0.9597 0.9543 0.9167 16.00 MB 0.5159 0.4259 0.2447 8.59 MB
+Codefilling 0.7900 0.7455 0.5919 28.06 KB 0.9562 0.9523 0.9105 60.52 KB 0.5210 0.4375 0.2553 29.39 KB
+Ours 0.8004 0.7576 0.6028 10.04 KB 0.9720 0.9689 0.9322 27.44 KB 0.5404 0.4489 0.2905 18.02 KB
+feature, while allowing the decoder to fill in predictable
+content from side information. In this way, the codec is guided
+toward transmitting primarily the innovation beyond what is
+already available at the receiver, consistent with the DSC
+formulation.
+D. Training Objective
+We train the overall framework end-to-end using down-
+stream task supervision, augmented by a reconstruction ob-
+jective that stabilizes the learned codec. The overall loss is
+L = Ltask + λ Lrec, (12)
+where Ltask is the standard detection loss computed from the
+final prediction ˆyi.
+a) Reconstruction loss.: We regularize conditional com-
+munication by encouraging the reconstructed collaborator rep-
+resentation to match the transmitted feature:
+Lrec =
+ ˆFj→i − ˜Fj  2 2 . (13)
+In addition to the feature-level reconstruction term, Lrec also
+includes the standard vector-quantization regularizers (code-
+book update and commitment) returned by the quantizer,
+which empirically stabilizes learning of the discrete bottleneck.
+b) Straight-through estimator.: The discrete codeword
+assignment in vector quantization is non-differentiable. We
+therefore adopt a straight-through estimator [38]: in the for-
+ward pass, latent vectors are replaced by their assigned
+codewords, while in the backward pass, gradients are passed
+through the quantization operation as an identity mapping.
+c) Communication control.: We do not explicitly opti-
+mize a rate term with a learned entropy model. Instead, com-
+munication is primarily controlled by the discrete bottleneck
+configuration, and the realized payload is measured by the
+entropy-coded bitstream length in bytes.
+V. EXPERIMENTS
+A. Datasets and Experimental Settings
+We evaluate our method on three cooperative 3D detection
+benchmarks spanning both simulation and real-world deploy-
+ments: OPV2V [2], DAIR-V2X [12], and V2X-Real [13].
+Following standard practice, we report mean Average Pre-
+cision (mAP) under multiple IoU thresholds (0.3/0.5/0.7).
+Communication overhead is measured by the average per-link
+message payload, i.e., the realized byte length of mj→i.
+OPV2V [2] is a large-scale simulated benchmark dedicated
+to Vehicle-to-Vehicle (V2V) collaborative perception. Co-
+simulated using OpenCDA [39] and CARLA [40], it provides
+high-fidelity 3D LiDAR point clouds and camera data sourced
+from diverse traffic scenarios. DAIR-V2X [12] represents the
+first large-scale real-world dataset for V2X research, focusing
+on Vehicle-to-Infrastructure (V2I) scenarios. Data is captured
+from collaborating vehicles and roadside infrastructure units
+(RSUs) at various real urban intersections. V2X-Real [13]
+is another challenging real-world dataset, specifically tailored
+for comprehensive Vehicle-to-Everything (V2X) cooperative
+perception under complex urban environments.
+We use PointPillars [41] as the shared BEV backbone for
+all agents to ensure fair comparisons. We train the whole
+framework end-to-end with Adam for 30 epochs, with an
+initial learning rate of 2 × 10−3 and cosine annealing. Unless
+otherwise specified, the DCC module uses a VQ codebook
+size K = 64 with embedding dimension D = 64. All runs are
+conducted on NVIDIA RTX 4090 GPUs.
+We compare against representative intermediate-fusion
+collaborative perception methods, including strong
+communication-aware baselines such as Where2comm [5] and
+Codefilling [8], as well as commonly adopted fusion pipelines
+(AttFuse [2], CoAlign [42], CoBEVT [43], Disco [15],
+
+=== PDF PAGE 8 ===
+8
+5 10 15 20
+Communication Volume (log2 B)
+0.68
+0.70
+0.73
+0.75
+0.78
+0.80mAP@0.30
+5 10 15 20
+Communication Volume (log2 B)
+0.60
+0.65
+0.70
+0.75mAP@0.50
+5 10 15 20
+Communication Volume (log2 B)
+0.40
+0.45
+0.50
+0.55
+0.60mAP@0.70
+Ours Codefilling Where2comm AttFuse CoAlign CoBEVT Disco F-Cooper V2X-ViT
+(a) DAIR-V2X
+5 10 15 20 25
+Communication Volume (log2 B)
+0.85
+0.88
+0.90
+0.93
+0.95
+0.98mAP@0.30
+5 10 15 20 25
+Communication Volume (log2 B)
+0.83
+0.85
+0.88
+0.90
+0.93
+0.95
+0.98mAP@0.50
+5 10 15 20 25
+Communication Volume (log2 B)
+0.65
+0.70
+0.75
+0.80
+0.85
+0.90mAP@0.70
+Ours Codefilling Where2comm AttFuse CoAlign CoBEVT Disco F-Cooper V2X-ViT
+(b) OPV2V
+5 10 15 20
+Communication Volume (log2 B)
+0.44
+0.46
+0.48
+0.50
+0.52
+0.54mAP@0.30
+5 10 15 20
+Communication Volume (log2 B)
+0.32
+0.34
+0.36
+0.38
+0.40
+0.42
+0.44mAP@0.50
+5 10 15 20
+Communication Volume (log2 B)
+0.15
+0.20
+0.25mAP@0.70
+Ours Codefilling Where2comm AttFuse CoAlign CoBEVT Disco F-Cooper V2X-ViT
+(c) V2X-Real
+Fig. 3. Communication–performance curves under different bandwidth budgets. The x-axis shows the average per-link payload measured in bytes and
+plotted in log2 scale. We vary the effective communication rate by adjusting the pruning ratio, and report detection performance under the corresponding
+bandwidth. V2X-DSC achieves a favorable trade-off and remains on the Pareto frontier, particularly in the low-bandwidth regime.
+F-Cooper [14], and V2X-ViT [24]). To further examine
+generality, we also report non-specialized communication-
+efficient baseline+DCC variants by integrating our DCC
+module into these pipelines without modifying their
+backbones or fusion heads.
+B. Quantitative Results
+a) Main comparison.: Table I summarizes the detection
+accuracy and communication cost on DAIR-V2X, OPV2V, and
+V2X-Real. Overall, V2X-DSC consistently achieves a strong
+accuracy–bandwidth trade-off: it attains state-of-the-art mAP
+while operating under KB-level per-link payloads. Compared
+to MB-level intermediate feature sharing (e.g., Where2comm),
+our method reduces communication by orders of magnitude
+without sacrificing accuracy. Compared to compact discrete
+baselines (e.g., Codefilling), V2X-DSC achieves higher ac-
+curacy at lower bandwidth, demonstrating the advantage of
+conditional decoding that exploits receiver-local context.
+Our method achieves 0.8004/0.7576/0.6028 mAP at IoU
+0.3/0.5/0.7 on DAIR-V2X with only 10.04 KB per link. On
+OPV2V, V2X-DSC reaches 0.9720/0.9689/0.9322 with 27.44
+KB, improving over Codefilling while using substantially
+
+=== PDF PAGE 9 ===
+9
+0.0 0.2 0.4 0.6
+Noise Std (m & deg)
+0.75
+0.80
+0.85
+0.90
+0.95AP@0.30 Ours
+Codefilling
+Where2comm
+0.0 0.2 0.4 0.6
+Noise Std (m & deg)
+0.6
+0.7
+0.8
+0.9AP@0.50 Ours
+Codefilling
+Where2comm
+(a) Noise Comparison
+0 100 200 300 400
+Delay (ms)
+0.5
+0.6
+0.7
+0.8
+0.9AP@0.30 Ours
+Codefilling
+Where2comm
+0 100 200 300 400
+Delay (ms)
+0.4
+0.6
+0.8AP@0.50 Ours
+Codefilling
+Where2comm (b) Delay Comparison
+Fig. 4. Robustness analysis on the OPV2V dataset. (a) Impact of Localization Noise: We evaluate detection performance under increasing Gaussian noise
+added to relative poses. V2X-DSC exhibits relatively stable performance compared to baselines as noise intensity increases. (b) Impact of Communication
+Latency: Performance comparison under varying frame delays. Our method exhibits gradual performance degradation rather than a steep decline as latency
+increases.
+fewer bits. On V2X-Real, we obtain 0.5404/0.4489/0.2905
+with 18.02 KB, outperforming prior compact-feature baselines
+under complex real-world scenarios.
+b) Plug-and-play gains on diverse fusion backbones.:
+To further assess generality, we insert our DCC module into
+several representative collaborative perception frameworks and
+keep the backbone and fusion head unchanged. As shown
+in Table I (rows “Baseline+DCC”), DCC provides consistent
+bandwidth reduction and often improves accuracy across dif-
+ferent fusion baselines. These results indicate that the benefit
+of conditional reconstruction is not tied to a particular fusion
+design, and that DCC can serve as a drop-in communication
+layer for intermediate-fusion systems.
+c) Accuracy–bandwidth curves.: Figure 3 reports
+accuracy–bandwidth curves under varying bandwidth budgets.
+The x-axis shows the average per-link payload measured in
+bytes and plotted in log2 scale. Across datasets, V2X-DSC
+remains on the Pareto frontier, with the most pronounced
+advantage in the low-bandwidth regime where standard
+compression or tokenization typically collapses task-relevant
+information. This trend supports our central claim: by
+decoding with receiver-local context, DCC can preserve
+complementary cues even when the transmitted representation
+is extremely compact.
+C. Robustness to Pose Noise and Communication Delay
+Real-world V2X perception is inevitably affected by lo-
+calization errors and asynchronous communication. Figure 4
+evaluates robustness under increasing pose perturbations and
+communication delay. Overall, V2X-DSC maintains compet-
+itive performance as noise and delay increase, indicating
+that the reconstructed features remain fusion-friendly under
+imperfect system conditions.
+D. Mechanistic Discussion
+We provide a brief interpretation of why the proposed DSC-
+guided conditional codec is effective under tight bandwidth
+and why it can often improve detection accuracy in practice.
+From the DSC viewpoint, the receiver-local feature Fi encodes
+rich contextual information that is statistically correlated with
+the collaborator feature Fj . Therefore, transmitting a compact
+innovation code can be sufficient: predictable content can
+be recovered from local context, while transmitted bits are
+concentrated on complementary cues.
+Empirically, we observe that V2X-DSC can match or exceed
+baselines even at extremely low payloads. We hypothesize
+two contributing factors. First, the side-information branch
+provides a strong prior during reconstruction, which helps cor-
+rect quantization noise and suppress harmful inconsistencies
+introduced by aggressive compression. Second, the discrete
+bottleneck (vector quantization) acts as an implicit regularizer:
+it filters out unstable feature variations and encourages a more
+compact, fusion-consistent representation manifold, which can
+reduce overfitting to sender-specific noise patterns. These
+effects are particularly beneficial in low-bandwidth settings,
+where naive independent compression tends to discard geo-
+metrically critical information.
+VI. CONCLUSION
+In this paper, we revisited bandwidth-constrained multi-
+agent collaborative perception from the perspective of dis-
+tributed source coding. Motivated by the strong inter-agent
+correlation in intermediate BEV representations, we proposed
+V2X-DSC, an intermediate-fusion framework equipped with
+a DSC-guided Conditional Codec. The codec follows an
+asymmetric design: the sender independently encodes col-
+laborator features into compact messages, while the receiver
+performs side-information-conditioned reconstruction using its
+local BEV feature, enabling innovation-centric communication
+under tight bandwidth budgets.
+Extensive experiments on OPV2V, DAIR-V2X, and V2X-
+Real demonstrate that V2X-DSC achieves a strong accuracy–
+bandwidth trade-off, establishing a new Pareto frontier in the
+low-bandwidth regime and integrating seamlessly with multi-
+ple fusion backbones. We hope this work encourages further
+exploration of information-theoretic principles for practical
+communication design in collaborative perception.
+REFERENCES
+[1] T.-H. Wang, S. Manivasagam, M. Liang, B. Yang, W. Zeng, and R. Urta-
+sun, “V2vnet: Vehicle-to-vehicle communication for joint perception and
+prediction,” in Computer vision–ECCV 2020: 16th European conference,
+Glasgow, UK, August 23–28, 2020, proceedings, part II 16. Springer,
+2020, pp. 605–621.
+
+=== PDF PAGE 10 ===
+10
+[2] R. Xu, H. Xiang, X. Xia, X. Han, J. Li, and J. Ma, “Opv2v: An open
+benchmark dataset and fusion pipeline for perception with vehicle-to-
+vehicle communication,” in 2022 International Conference on Robotics
+and Automation (ICRA). IEEE, 2022, pp. 2583–2589.
+[3] Y.-C. Liu, J. Tian, C.-Y. Ma, N. Glaser, C.-W. Kuo, and Z. Kira,
+“Who2com: Collaborative perception via learnable handshake commu-
+nication,” in 2020 IEEE International Conference on Robotics and
+Automation (ICRA). IEEE, 2020, pp. 6876–6883.
+[4] Y.-C. Liu, J. Tian, N. Glaser, and Z. Kira, “When2com: Multi-agent
+perception via communication graph grouping,” in Proceedings of the
+IEEE/CVF Conference on computer vision and pattern recognition,
+2020, pp. 4106–4115.
+[5] Y. Hu, S. Fang, Z. Lei, Y. Zhong, and S. Chen, “Where2comm:
+Communication-efficient collaborative perception via spatial confidence
+maps,” Advances in neural information processing systems, vol. 35, pp.
+4874–4886, 2022.
+[6] J. Xu, Y. Zhang, Z. Cai, and D. Huang, “Cosdh: Communication-efficient
+collaborative perception via supply-demand awareness and intermediate-
+late hybridization,” in Proceedings of the Computer Vision and Pattern
+Recognition Conference, 2025, pp. 6834–6843.
+[7] Z. Tang, Y. Liu, Y. Sun, Y. Gao, J. Chen, R. Xu, and S. Liu, “Cost: Effi-
+cient collaborative perception from unified spatiotemporal perspective,”
+in Proceedings of the IEEE/CVF International Conference on Computer
+Vision, 2025, pp. 1120–1129.
+[8] Y. Hu, J. Peng, S. Liu, J. Ge, S. Liu, and S. Chen, “Communication-
+efficient collaborative perception via information filling with codebook,”
+in Proceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, 2024, pp. 15 481–15 490.
+[9] Z. Ding, J. Fu, S. Liu, H. Li, S. Chen, H. Li, S. Zhang, and X. Zhou,
+“Point cluster: A compact message unit for communication-efficient
+collaborative perception,” in The Thirteenth International Conference
+on Learning Representations, 2025.
+[10] H. Liu, H. Chu, J. Zhuo, B. Zou, J. Chen, and H. Ma, “Sparsecomm:
+An efficient sparse communication framework for vehicle-infrastructure
+cooperative 3d detection,” Pattern Recognition, vol. 158, p. 110961,
+2025.
+[11] B. Liu, X. Sheng, L. Li, D. Liu, and H. Li, “Distributed deep point cloud
+feature compression for vehicle-to-vehicle cooperative perception,” IEEE
+Transactions on Multimedia, pp. 1–12, 2026.
+[12] H. Yu, Y. Luo, M. Shu, Y. Huo, Z. Yang, Y. Shi, Z. Guo, H. Li,
+X. Hu, J. Yuan et al., “Dair-v2x: A large-scale dataset for vehicle-
+infrastructure cooperative 3d object detection,” in Proceedings of the
+IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+2022, pp. 21 361–21 370.
+[13] H. Xiang, Z. Zheng, X. Xia, R. Xu, L. Gao, Z. Zhou, X. Han,
+X. Ji, M. Li, Z. Meng et al., “V2x-real: a largs-scale dataset for
+vehicle-to-everything cooperative perception,” in European Conference
+on Computer Vision. Springer, 2024, pp. 455–470.
+[14] Q. Chen, X. Ma, S. Tang, J. Guo, Q. Yang, and S. Fu, “F-cooper: Feature
+based cooperative perception for autonomous vehicle edge computing
+system using 3d point clouds,” in Proceedings of the 4th ACM/IEEE
+Symposium on Edge Computing, 2019, pp. 88–100.
+[15] Y. Li, S. Ren, P. Wu, S. Chen, C. Feng, and W. Zhang, “Learning distilled
+collaboration graph for multi-agent perception,” Advances in Neural
+Information Processing Systems, vol. 34, pp. 29 541–29 552, 2021.
+[16] Z. Lei, S. Ren, Y. Hu, W. Zhang, and S. Chen, “Latency-aware
+collaborative perception,” in European Conference on Computer Vision.
+Springer, 2022, pp. 316–332.
+[17] S. Wei, Y. Wei, Y. Hu, Y. Lu, Y. Zhong, S. Chen, and Y. Zhang,
+“Asynchrony-robust collaborative perception via bird’s eye view flow,”
+Advances in Neural Information Processing Systems, vol. 36, pp.
+28 462–28 477, 2023.
+[18] Y. Xu, L. Li, J. Wang, B. Yang, Z. Wu, X. Chen, and J. Wang,
+“Codyntrust: Robust asynchronous collaborative perception via dynamic
+feature trust modulus,” arXiv preprint arXiv:2502.08169, 2025.
+[19] S. Hong, Y. Liu, Z. Li, S. Li, and Y. He, “Multi-agent collaborative
+perception via motion-aware robust communication network,” in Pro-
+ceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, 2024, pp. 15 301–15 310.
+[20] Y. Lu, Y. Hu, Y. Zhong, D. Wang, S. Chen, and Y. Wang, “An extensible
+framework for open heterogeneous collaborative perception,” in The
+Twelfth International Conference on Learning Representations, 2024.
+[21] X. Gao, R. Xu, J. Li, Z. Wang, Z. Fan, and Z. Tu, “Stamp: Scalable
+task-and model-agnostic collaborative perception,” in The Thirteenth
+International Conference on Learning Representations.
+[22] S. Hu, Y. Tao, G. Xu, Y. Deng, X. Chen, Y. Fang, and S. Kwong, “Cp-
+guard: Malicious agent detection and defense in collaborative bird’s eye
+view perception,” in Proceedings of the AAAI Conference on Artificial
+Intelligence, vol. 39, no. 22, 2025, pp. 23 203–23 211.
+[23] Y. Li, Q. Fang, J. Bai, S. Chen, F. Juefei-Xu, and C. Feng, “Among
+us: Adversarially robust collaborative perception by consensus,” in
+Proceedings of the IEEE/CVF International Conference on Computer
+Vision, 2023, pp. 186–195.
+[24] R. Xu, H. Xiang, Z. Tu, X. Xia, M.-H. Yang, and J. Ma, “V2x-vit:
+Vehicle-to-everything cooperative perception with vision transformer,”
+in European conference on computer vision. Springer, 2022, pp. 107–
+124.
+[25] D. Slepian and J. Wolf, “Noiseless coding of correlated information
+sources,” IEEE Transactions on information Theory, vol. 19, no. 4, pp.
+471–480, 2003.
+[26] A. Wyner and J. Ziv, “The rate-distortion function for source coding
+with side information at the decoder,” IEEE Transactions on information
+Theory, vol. 22, no. 1, pp. 1–10, 2003.
+[27] A. Aaron and B. Girod, “Compression with side information using
+turbo codes,” in Proceedings DCC 2002. Data Compression Conference.
+IEEE, 2002, pp. 252–261.
+[28] A. D. Liveris, Z. Xiong, and C. N. Georghiades, “Compression of binary
+sources with side information using low-density parity-check codes,” in
+Global Telecommunications Conference, 2002. GLOBECOM’02. IEEE,
+vol. 2. IEEE, 2002, pp. 1300–1304.
+[29] X. Artigas, J. Ascenso, M. Dalai, S. Klomp, D. Kubasov, M. Ouaret
+et al., “The discover codec: architecture, techniques and evaluation,” in
+Picture coding symposium, vol. 17, no. 9. Lisboa, Portugal, 2007, pp.
+1103–1120.
+[30] J. Whang, A. Nagle, A. Acharya, H. Kim, and A. G. Dimakis, “Neural
+distributed source coding,” IEEE Journal on Selected Areas in Informa-
+tion Theory, vol. 5, pp. 493–508, 2024.
+[31] X. Zhang, J. Shao, and J. Zhang, “Ldmic: Learning-based distributed
+multi-view image coding,” in The Eleventh International Conference on
+Learning Representations.
+[32] Y. Huang, B. Chen, S. Qin, J. Li, Y. Wang, T. Dai, and S.-T. Xia,
+“Learned distributed image compression with multi-scale patch matching
+in feature domain,” in Proceedings of the AAAI Conference on Artificial
+Intelligence, vol. 37, no. 4, 2023, pp. 4322–4329.
+[33] S. Ayzik and S. Avidan, “Deep image compression using decoder side
+information,” in European Conference on Computer Vision. Springer,
+2020, pp. 699–714.
+[34] Y. Xia, Y. Huang, B. Chen, G. Wang, H. Wang, and Y. Wang, “Fca-net:
+Accelerating stereo image compression through cascade alignment of
+side information,” Pattern Recognition, p. 111799, 2025.
+[35] X. Zhang, J. Shao, and J. Zhang, “Low-complexity deep video compres-
+sion with a distributed coding architecture,” in 2023 IEEE International
+Conference on Multimedia and Expo (ICME). IEEE, 2023, pp. 2537–
+2542.
+[36] T.-Y. Lin, P. Doll´ar, R. Girshick, K. He, B. Hariharan, and S. Belongie,
+“Feature pyramid networks for object detection,” in Proceedings of the
+IEEE conference on computer vision and pattern recognition, 2017, pp.
+2117–2125.
+[37] J. Duda, “Asymmetric numeral systems: entropy coding combining
+speed of huffman coding with compression rate of arithmetic coding,”
+2014. [Online]. Available: https://arxiv.org/abs/1311.2540
+[38] A. Van Den Oord, O. Vinyals et al., “Neural discrete representation
+learning,” Advances in neural information processing systems, vol. 30,
+2017.
+[39] R. Xu, Y. Guo, X. Han, X. Xia, H. Xiang, and J. Ma, “Opencda:
+an open cooperative driving automation framework integrated with
+co-simulation,” in 2021 IEEE International Intelligent Transportation
+Systems Conference (ITSC). IEEE, 2021, pp. 1155–1162.
+[40] A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun, “Carla:
+An open urban driving simulator,” in Conference on robot learning.
+PMLR, 2017, pp. 1–16.
+[41] A. H. Lang, S. Vora, H. Caesar, L. Zhou, J. Yang, and O. Beijbom,
+“Pointpillars: Fast encoders for object detection from point clouds,”
+in Proceedings of the IEEE/CVF conference on computer vision and
+pattern recognition, 2019, pp. 12 697–12 705.
+[42] Y. Lu, Q. Li, B. Liu, M. Dianati, C. Feng, S. Chen, and Y. Wang,
+“Robust collaborative 3d object detection in presence of pose errors,”
+in 2023 IEEE International Conference on Robotics and Automation
+(ICRA). IEEE, 2023, pp. 4812–4818.
+[43] R. Xu, Z. Tu, H. Xiang, W. Shao, B. Zhou, and J. Ma, “Cobevt: Cooper-
+ative bird’s eye view semantic segmentation with sparse transformers,”
+in Conference on Robot Learning. PMLR, 2023, pp. 989–1000.

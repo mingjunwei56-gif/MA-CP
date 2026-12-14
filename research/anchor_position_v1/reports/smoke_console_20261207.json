@@ -1,0 +1,28 @@
+{
+  "schema": "user-reported-anchor-position-ablation-v1",
+  "recorded_date": "2026-12-07",
+  "evidence_source": "User-pasted server console; full comparison/correspondence/support evidence not yet downloaded or independently checked locally",
+  "reported_status": "ANCHOR_POSITION_ABLATION_COMPLETED",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/anchor_position_v1/runs/smoke_20261207_034327",
+  "frames_per_condition": 10,
+  "seed": 303,
+  "precision": "Reported metrics retain console rounding; both residual statistics are medians across agent-frame statistics, not pooled per-point errors",
+  "results": {
+    "bev_reference": {
+      "clean_age0": {"accepted": 7, "checked": 10, "xy_before_m": 0.0, "xy_after_m": 0.188782, "yaw_before_deg": 0.0, "yaw_after_deg": 0.153625, "true_inlier_rmse_m": 0.472634, "true_nearest_m": 1.509311, "mean_local_anchor_count": 128.0, "mean_added_application_bytes": 3571.5},
+      "noisy_age0": {"accepted": 9, "checked": 10, "xy_before_m": 0.306581, "xy_after_m": 0.212729, "yaw_before_deg": 0.487745, "yaw_after_deg": 0.218437, "true_inlier_rmse_m": 0.469035, "true_nearest_m": 1.509311, "mean_local_anchor_count": 128.0, "mean_added_application_bytes": 3571.5}
+    },
+    "bev_supported": {
+      "clean_age0": {"accepted": 5, "checked": 10, "xy_before_m": 0.0, "xy_after_m": 0.089955, "yaw_before_deg": 0.0, "yaw_after_deg": 0.040062, "true_inlier_rmse_m": 0.427375, "true_nearest_m": 4.707583, "mean_local_anchor_count": 60.0, "mean_added_application_bytes": 1697.9},
+      "noisy_age0": {"accepted": 9, "checked": 10, "xy_before_m": 0.306581, "xy_after_m": 0.154819, "yaw_before_deg": 0.487745, "yaw_after_deg": 0.142405, "true_inlier_rmse_m": 0.405220, "true_nearest_m": 4.707583, "mean_local_anchor_count": 60.0, "mean_added_application_bytes": 1697.9}
+    },
+    "geometry_position": {
+      "clean_age0": {"accepted": 8, "checked": 10, "xy_before_m": 0.0, "xy_after_m": 0.203355, "yaw_before_deg": 0.0, "yaw_after_deg": 0.046011, "true_inlier_rmse_m": 0.372174, "true_nearest_m": 4.683946, "mean_local_anchor_count": 60.0, "mean_added_application_bytes": 1697.9},
+      "noisy_age0": {"accepted": 10, "checked": 10, "xy_before_m": 0.306581, "xy_after_m": 0.199173, "yaw_before_deg": 0.487745, "yaw_after_deg": 0.059374, "true_inlier_rmse_m": 0.372174, "true_nearest_m": 4.683946, "mean_local_anchor_count": 60.0, "mean_added_application_bytes": 1697.9}
+    }
+  },
+  "server_reported_identity_counts": {"original_sync_agent_frames": 20, "supported_subset_local_agent_frames": 40},
+  "interpretation": "Position grounding produces a translation/yaw tradeoff against its same-subset control; no overall superiority. Supported-subset changes coverage/count as well as the retained set versus full v1. Lower selected-inlier RMSE does not imply lower pose error.",
+  "scope": "Synchronous10-frame geometry ablation only, same frozen CoSDH. No AP or net semantic compression saving claim; no temporal compensation or calibrated physical-landmark guarantee.",
+  "decision": "Keep all methods/results and parameters. No immediate highest-point-rule or acceptance-gate change. Inspect existing per-frame support and correspondence evidence before new method changes."
+}

@@ -1,0 +1,39 @@
+{
+  "status": "Reference-backed scenario draft; NOT runnable and NOT standards-conformant simulation",
+  "radio": "LTE-V2X PC5, single 20 MHz carrier",
+  "verified_references": [
+    {
+      "document": "3GPP TS 36.101 V17.12.0",
+      "clause": "5.6G, Table 5.6G.1-1",
+      "finding": "Band 47 supports 10 and 20 MHz V2X channel bandwidths. This is radio support, not a deployment mandate or throughput guarantee.",
+      "url": "https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/17.12.00_60/ts_136101v171200p.pdf"
+    },
+    {
+      "document": "3GPP TS 36.101 V14.16.0",
+      "clause": "Table 5.6-1",
+      "finding": "20 MHz E-UTRA channel corresponds to 100 resource blocks. Not all are payload resources, nor are they reserved to one vehicle.",
+      "url": "https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/14.16.00_60/ts_136101v141600p.pdf"
+    },
+    {
+      "document": "3GPP TR 37.885 V15.3.0",
+      "clause": "6.1.1 Table 6.1.1-1; 6.1.5; 6.2",
+      "finding": "Reference system-level evaluation includes 10/20 MHz sidelink baselines, 6 GHz evaluation carrier, 23 dBm vehicle UE transmit power and 9 dB UE noise figure, plus LOS/NLOS/NLOSv channel states. These are evaluation assumptions, not universal deployment values. Traffic model 1 uses 100 ms arrivals/deadlines for 190/300-byte traffic; it does not directly specify BEV feature traffic.",
+      "url": "https://atisorg.s3.amazonaws.com/archive/3gpp-documents/Rel15/ATIS.3GPP.37.885.V1530.pdf"
+    },
+    {
+      "document": "3GPP TS 36.213 V14.11.0",
+      "clause": "14.1.1.6",
+      "finding": "Specifies sensing-based resource candidate selection procedures for sidelink transmission mode 4. The current shared FIFO implementation does not implement this procedure.",
+      "url": "https://www.etsi.org/deliver/etsi_ts/136200_136299/136213/14.11.00_60/ts_136213v141100p.pdf"
+    }
+  ],
+  "unresolved_before_physical_claims": [
+    "Select consistent release, operating carrier, vehicle environment and background traffic.",
+    "Specify sidelink resource pool, subchannels, control/reference overhead and scheduling implementation.",
+    "Select MCS and use valid sidelink transport-block sizing; no fixed Mbps follows from 20 MHz alone.",
+    "Use validated link-error mapping and interference model; do not arbitrarily set packet loss independently while claiming radio-derived reliability.",
+    "Resolve actual CoSDH sender-side compressed payload mapping before making airtime claims for receiver-grid FP32 features.",
+    "Define application deadlines separately from traffic generation intervals."
+  ],
+  "current_platform_gaps": "No radio resource grid, mode-4 sensing/collisions, TBS scheduler, interference-based SINR or calibrated BLER. Existing results are controlled sensitivity tests."
+}

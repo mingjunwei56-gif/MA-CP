@@ -1,0 +1,88 @@
+{
+  "schema": "user-reported-original-cosdh-joint-smoke-v1",
+  "recorded_date": "2026-12-06",
+  "evidence_source": "User-pasted server console; full remote artifacts not independently downloaded or verified",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/experiments/joint_spatiotemporal_v1/runs/smoke_20261206_205409",
+  "status": "JOINT_SPATIOTEMPORAL_SMOKE_OK",
+  "frames_per_case": 10,
+  "cases_completed": 10,
+  "seed": 303,
+  "results": [
+    {
+      "name": "clean",
+      "ap50": 0.999156,
+      "ap70": 0.9494,
+      "change_vs_clean_pp_from_rounded_console": 0,
+      "change_vs_ego_pp_from_rounded_console": 12.790000000000001
+    },
+    {
+      "name": "ego",
+      "ap50": 0.94188,
+      "ap70": 0.8215,
+      "change_vs_clean_pp_from_rounded_console": -12.790000000000001,
+      "change_vs_ego_pp_from_rounded_console": 0
+    },
+    {
+      "name": "zero",
+      "ap50": 0.999156,
+      "ap70": 0.9494,
+      "change_vs_clean_pp_from_rounded_console": 0,
+      "change_vs_ego_pp_from_rounded_console": 12.790000000000001
+    },
+    {
+      "name": "age0_xy0_yaw0.5",
+      "ap50": 0.972023,
+      "ap70": 0.856226,
+      "change_vs_clean_pp_from_rounded_console": -9.317399999999997,
+      "change_vs_ego_pp_from_rounded_console": 3.4726000000000035
+    },
+    {
+      "name": "age0_xy0.2_yaw0",
+      "ap50": 0.989043,
+      "ap70": 0.871447,
+      "change_vs_clean_pp_from_rounded_console": -7.795300000000005,
+      "change_vs_ego_pp_from_rounded_console": 4.994699999999996
+    },
+    {
+      "name": "age0_xy0.2_yaw0.5",
+      "ap50": 0.958759,
+      "ap70": 0.771028,
+      "change_vs_clean_pp_from_rounded_console": -17.837199999999996,
+      "change_vs_ego_pp_from_rounded_console": -5.047199999999997
+    },
+    {
+      "name": "age1_xy0_yaw0",
+      "ap50": 0.946428,
+      "ap70": 0.851823,
+      "change_vs_clean_pp_from_rounded_console": -9.757700000000003,
+      "change_vs_ego_pp_from_rounded_console": 3.032299999999999
+    },
+    {
+      "name": "age1_xy0_yaw0.5",
+      "ap50": 0.931845,
+      "ap70": 0.685955,
+      "change_vs_clean_pp_from_rounded_console": -26.344500000000004,
+      "change_vs_ego_pp_from_rounded_console": -13.554500000000003
+    },
+    {
+      "name": "age1_xy0.2_yaw0",
+      "ap50": 0.958498,
+      "ap70": 0.690838,
+      "change_vs_clean_pp_from_rounded_console": -25.85620000000001,
+      "change_vs_ego_pp_from_rounded_console": -13.066200000000006
+    },
+    {
+      "name": "age1_xy0.2_yaw0.5",
+      "ap50": 0.942518,
+      "ap70": 0.664571,
+      "change_vs_clean_pp_from_rounded_console": -28.4829,
+      "change_vs_ego_pp_from_rounded_console": -15.692899999999998
+    }
+  ],
+  "zero_bitwise_verified_frames": 10,
+  "prior_age_reference": "SKIPPED_SMOKE",
+  "scope": "Functional smoke, original fixed CoSDH. Current ego/GT; delayed remote intermediate/supply/late observations followed by noisy pose alignment. Preserves original mixed-time range gating; pose error alone does not change links.",
+  "interpretation": "In these10 frames, each tested single-factor AP70 exceeds ego, but combined translation+yaw, age+yaw, age+translation and all-three combinations fall below ego. Not a full-dataset or statistically established failure boundary.",
+  "precision": "AP metrics preserve six-decimal console precision. Changes computed from rounded metrics.",
+  "next_step": "Unchanged10-case full2090-frame evaluation via launch_full.py; no training or parameter changes."
+}

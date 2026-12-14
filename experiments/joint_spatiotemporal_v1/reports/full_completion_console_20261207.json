@@ -1,0 +1,33 @@
+{
+  "schema": "user-reported-original-cosdh-joint-full-completion-v1",
+  "recorded_date": "2026-12-07",
+  "evidence_source": "User-pasted final case and suite console only. Full summaries and per-frame artifacts not independently downloaded or checked.",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/experiments/joint_spatiotemporal_v1/runs/full_20261206_212103",
+  "suite_status": "JOINT_SPATIOTEMPORAL_FULL_OK",
+  "zero_bitwise_verified_frames": 2090,
+  "prior_age_reference": "MATCHED",
+  "confirmed_case": {
+    "name": "age1_xy0.2_yaw0.5",
+    "status": "ORIGINAL_COSDH_JOINT_CASE_OK",
+    "completed_frames": 2090,
+    "age_frames": 1,
+    "xy_std_m_per_axis": 0.2,
+    "yaw_std_deg": 0.5,
+    "seed": 303,
+    "ap50": 0.777754,
+    "ap70": 0.456350
+  },
+  "previous_age_console_references": {
+    "basis": "Earlier user-pasted 2090-frame age scan; current suite reports that this reference matched. Exact current values await downloaded JSON.",
+    "clean_ap70": 0.919592,
+    "ego_ap70": 0.762125,
+    "age1_ap70": 0.597196
+  },
+  "derived_changes_pp_from_rounded_console": {
+    "joint_vs_clean": -46.3242,
+    "joint_vs_ego": -30.5775,
+    "joint_vs_age1_only": -14.0846
+  },
+  "scope": "Original fixed CoSDH controlled age+remote pose-error baseline. Current ego/GT; historical remote intermediate/supply and late paths. No new codec or correction. Preserves mixed-time range selection, while pose noise alone cannot change links. Single seed; below ego means loss of AP70 cooperative benefit, not a safety certification conclusion.",
+  "remaining_work": "Download suite_result.json, partial_results.json, plan.json, conclusions.txt and main log. Recompute the complete10-case comparisons before interpreting factorial contrasts or selecting a correction design. No new experiments or parameter changes launched."
+}

@@ -1,0 +1,29 @@
+C1 source geometry and conditional standard pathloss, isolated from CoSDH
+
+Primary source: 3GPP TR37.885 V15.3.0 (2019-06),section6.2 and table6.2.1-1.
+Official organizational copy:
+https://atisorg.s3.amazonaws.com/archive/3gpp-documents/Rel15/ATIS.3GPP.37.885.V1530.pdf
+The document states its text is identical to that 3GPP version. Version pinned
+for reproducibility; no claim it is the latest model or measured OPV2V channel.
+
+pathloss.py implements conditional urban/highway LOS and urban NLOS large-scale
+formula. Explicit metres/GHz,scenario and condition required. NLOSv rejected:
+additional blockage needs antenna/blocker height inputs. No random state guess,
+shadowing,fast fading,noise/interference,BLER,MCS,MAC,capacity or PER mapping.
+Three formula/unit/unknown-state tests passed locally. Formula reference checks
+at1m/1GHz test arithmetic only,not scenario validity or deployment recommendation.
+
+export_geometry.py reads original source LiDAR poses for first10 manifest frames
+on CPU. Outputs sensor-origin separation,source SHA256 and explicit unknowns:
+antenna positions,LOS/NLOS state and physical time not inferred. All manifest
+co-timestamp pairs exported,not the exact maxCAV/range-selected model graph.
+No weights/GPU/data alterations. Existing manifest confirms sampling interval
+unknown; numeric timestamp-key steps cannot establish physical seconds.
+
+Next required evidence before radio-to-packet delivery: documented radio scenario
+and antenna geometry; LOS/blocker source or explicitly labeled condition-only
+comparisons; tx power,gain,bandwidth,noise/interference; validated PHY decoding
+error mapping and resource allocation assumptions,or compatible measured trace.
+Do not use Shannon capacity or a chosen received-power threshold as measured
+payload throughput/PER. PC5 hardware/device-specific work remains paused/backedup.
+This is channel-input preparation,NOT a completed physical-channel simulation.

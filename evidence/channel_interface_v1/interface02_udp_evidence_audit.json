@@ -1,0 +1,31 @@
+{
+  "status": "INTERFACE_1B_EVIDENCE_AUDIT_PASSED",
+  "checks": {
+    "completed_and_prediction_verified": true,
+    "all_121_messages_actual_udp": true,
+    "kind_coverage": true,
+    "sum_application_bytes": true,
+    "sum_udp_datagrams": true,
+    "sum_udp_payload_bytes": true,
+    "sum_udp_fragment_header_bytes": true,
+    "per_message_fragment_bytes": true,
+    "reverse_ack_over_udp": true,
+    "same_1A_application_total": true,
+    "expected_UDP_total": true,
+    "source_sha256": true,
+    "parent_source_sha256": true,
+    "imported_platform_sha256": true,
+    "pasted_result_matches_download": true
+  },
+  "run": "cosdh_platform\\runs\\interface02_complete_udp_smoke",
+  "files_sha256": {
+    "eval_interface_udp_v1.yaml": "fbb1bc6dc409a483b5a3290d82a8f9bacc7fb6f28f22a1f9ce70a4802f8a879b",
+    "feature_messages.jsonl": "97f4948d7019614c6a6a0470ef8c32ffc2d43fe8e8b133f60e1f0119427505f4",
+    "messages.jsonl": "73b4fcc044f1dc54401bceff824f541c303634b98a82ce8299511e78f1ce27b7",
+    "result.json": "669f6c21b204ce00e0457c2acf6a720bd955eb0db1cdbc97d75e8f1811396db5"
+  },
+  "application_bytes": 6430439,
+  "udp_payload_bytes": 6585979,
+  "udp_datagrams": 5555,
+  "scope": "Local audit of downloaded artifacts and reported runtime source hashes; no direct fresh SSH verification. All declared kinds covered; localhost sockets, not physical wireless validation."
+}

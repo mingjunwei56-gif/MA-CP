@@ -1,0 +1,35 @@
+B9 bounded feature recovery core; no model-interface integration yet
+
+Reuse unchanged reliable_incremental.Sender/ReceiverEndpoint and CI01 codec.
+Data and ACK/NACK are actual separate network jobs. Sender retries same bytes
+after explicit logical timeout, never reads receiver cache. ACK validates route,
+version and checksum before advancing sender base. Duplicate payload returns ACK
+without reapplying decoder; retain64 recent successful payload digests for late
+duplicates. Receiver base mismatch NACK invokes original Sender full refresh.
+
+max_attempts bounds all attempts including full refresh. Exhaustion puts route
+into explicit failed state; further enqueue rejected, no hidden success. New
+session must be explicitly created to recover a terminal failed route. Snapshot
+queue has explicit max_queue; overflow raises instead of dropping silently.
+No automatic hardware/network session negotiation is implemented.
+
+All attempts and feedback scheduled/charged as network jobs; actual delivered
+UDP carrier bytes separate from logically erased workload. Loss fixture erases
+firstN matching whole-message kinds after service. No physical datagram-loss,
+radio, random erasure calibration, compute delay or source security claim.
+
+Seven tests pass locally including actual localhost UDP ACK-loss recovery,
+data loss, duplicate ACK regeneration, bounded failure/queue, receiver reset and
+NACK full refresh, retries already queued before confirmation, clean success.
+Short-timeout test initially found float boundary precision in seconds/ms;
+fixed by waiting next representable clock tick, not retrying early. UDP test
+initial import dependency fixed. No old source files changed.
+
+IMPORTANT: component currently handles feature-route data/ACK/NACK only.
+CompleteMessageFlow and CoSDH model have NOT switched to it. Pose/demand/config/
+confidence/late control-message reliability, cross-process restart/session epoch,
+historical duplicate beyond64entries and adversarial traffic remain outside this
+step. Old B8 no-retry results preserved. Do not report full interface recovery
+complete or ask for another AP run before integration. Timeout100ms/max3 in tests
+are explicit fixtures, not deployment recommendations. Next: integrate bounded
+recovery and explicit control timeout/fallback in an isolated interface version.

@@ -1,0 +1,36 @@
+Planar ICP pose-compensation baseline -- 2026-11-22
+
+Completed: standalone numerical registration core and five local CPU tests.
+Not completed: real OPV2V registration, integration with feature/late transforms,
+additional point-message serialization/accounting, or AP evaluation.
+
+Inputs: source and target XY points, with source already coarsely transformed
+using the available erroneous relative pose. No GT pose, injected-error value,
+target annotation or target identity is accepted by the registration function.
+Output: a LEFT planar residual correction Delta. Future integration must use
+T_corrected = lift_to_4x4(Delta) @ T_estimated for sender -> ego alignment.
+Corrections must consistently update feature pairwise transforms and late-box
+transforms; current ego/GT and original link selection must remain fixed.
+
+Algorithm: nearest-neighbor point correspondences within an explicit distance
+gate; SVD rigid least squares; iterate while clipped all-source distance cost
+improves. Require explicit minimum correspondence support and overlap, reject
+rank-deficient geometry, reject corrections beyond explicit algorithm limits.
+Rejected cases return identity residual (keep original erroneous pose).
+Exact alignment returns exact identity residual.
+
+Limits: point-to-point ICP can converge to a wrong local optimum. Lower internal
+fit error does not prove accurate pose. XY projection ignores height and can mix
+objects at different elevations. Dynamic objects, ground dominance, occlusion,
+viewpoint changes and low overlap remain untested. Synthetic known-offset tests
+validate geometry and composition direction, not real-world effectiveness.
+
+No constants here are claimed as deployment measurements or standard requirements.
+Test correspondence .8m / minimum 30 pairs / overlap .6 / correction limits
+1m and 3deg are explicitly synthetic algorithm test settings only.
+
+Communication: this baseline requires access to remote point coordinates beyond
+CoSDH's ordinary feature/box messages. Do not claim unchanged communication cost.
+Future input extraction must use each vehicle's OWN points only; existing merged
+origin_lidar tensors must not be used as if they were ego-only observations.
+All source files remain in cosdh_platform; upstream CoSDH unchanged.

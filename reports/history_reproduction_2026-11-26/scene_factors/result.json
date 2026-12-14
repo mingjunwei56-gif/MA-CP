@@ -1,0 +1,198 @@
+{
+  "status": "RAW_SCENE_FACTORS_DIAGNOSTIC",
+  "archive": "E:\\MA-SemCom\\downloads\\test-012.zip",
+  "archive_bytes": 21146700611,
+  "frames": 2170,
+  "point_sample_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    60,
+    118,
+    177,
+    179,
+    211,
+    243,
+    275,
+    277,
+    325,
+    374,
+    422,
+    424,
+    479,
+    534,
+    589,
+    591,
+    641,
+    690,
+    740,
+    742,
+    765,
+    788,
+    811,
+    813,
+    847,
+    881,
+    915,
+    917,
+    972,
+    1027,
+    1082,
+    1084,
+    1128,
+    1172,
+    1216,
+    1218,
+    1251,
+    1285,
+    1318,
+    1320,
+    1366,
+    1413,
+    1459,
+    1461,
+    1486,
+    1511,
+    1536,
+    1538,
+    1582,
+    1627,
+    1671,
+    1673,
+    1707,
+    1741,
+    1775,
+    1777,
+    1850,
+    1922,
+    1995,
+    1997,
+    2054,
+    2112,
+    2169
+  ],
+  "point_sample_rule": "4 evenly spaced nonwarmup frames per scene + first9; selected without looking at outcomes",
+  "annotation_mapping": {
+    "matched_current_annotation": 32244
+  },
+  "groups": [
+    {
+      "factor": "distance",
+      "group": "70m+",
+      "sync_tp70": 2611,
+      "lost": 1210,
+      "lost_fraction": 0.46342397548831865
+    },
+    {
+      "factor": "motion",
+      "group": "0.3-0.6m",
+      "sync_tp70": 6105,
+      "lost": 459,
+      "lost_fraction": 0.07518427518427519
+    },
+    {
+      "factor": "ego_points",
+      "group": "0",
+      "sync_tp70": 60,
+      "lost": 21,
+      "lost_fraction": 0.35
+    },
+    {
+      "factor": "sparse_ego_remote_support",
+      "group": "remote>=5",
+      "sync_tp70": 155,
+      "lost": 52,
+      "lost_fraction": 0.33548387096774196
+    },
+    {
+      "factor": "ego_points",
+      "group": "1-4",
+      "sync_tp70": 112,
+      "lost": 37,
+      "lost_fraction": 0.33035714285714285
+    },
+    {
+      "factor": "distance",
+      "group": "0-20m",
+      "sync_tp70": 9280,
+      "lost": 817,
+      "lost_fraction": 0.08803879310344828
+    },
+    {
+      "factor": "ego_points",
+      "group": "20+",
+      "sync_tp70": 755,
+      "lost": 117,
+      "lost_fraction": 0.15496688741721854
+    },
+    {
+      "factor": "distance",
+      "group": "20-40m",
+      "sync_tp70": 10139,
+      "lost": 2927,
+      "lost_fraction": 0.2886872472630437
+    },
+    {
+      "factor": "motion",
+      "group": "<0.1m",
+      "sync_tp70": 3433,
+      "lost": 57,
+      "lost_fraction": 0.016603553743081853
+    },
+    {
+      "factor": "ego_points",
+      "group": "5-19",
+      "sync_tp70": 189,
+      "lost": 55,
+      "lost_fraction": 0.291005291005291
+    },
+    {
+      "factor": "distance",
+      "group": "40-70m",
+      "sync_tp70": 7946,
+      "lost": 3214,
+      "lost_fraction": 0.4044802416310093
+    },
+    {
+      "factor": "motion",
+      "group": "0.6-1.0m",
+      "sync_tp70": 11645,
+      "lost": 4357,
+      "lost_fraction": 0.3741519965650494
+    },
+    {
+      "factor": "motion",
+      "group": "0.1-0.3m",
+      "sync_tp70": 1885,
+      "lost": 42,
+      "lost_fraction": 0.022281167108753316
+    },
+    {
+      "factor": "motion",
+      "group": "1.0m+",
+      "sync_tp70": 6898,
+      "lost": 3249,
+      "lost_fraction": 0.4710060887213685
+    },
+    {
+      "factor": "sparse_ego_remote_support",
+      "group": "remote<5",
+      "sync_tp70": 17,
+      "lost": 6,
+      "lost_fraction": 0.35294117647058826
+    }
+  ],
+  "limitations": [
+    "Factors are observational, confounded by scene/distance/motion; not causal AP contribution.",
+    "Box point count is observation support, not a verified occlusion label. Raw current clouds, not necessarily preprocessed voxel availability.",
+    "Motion is adjacent raw annotation world-center displacement, not speed; physical sampling interval unknown.",
+    "Point support sampled; motion and target distances span all frames. Warmup excluded from loss rates.",
+    "Only baseline-correct IoU0.7 target observations form denominators; repeated objects across frames are not independent samples."
+  ]
+}

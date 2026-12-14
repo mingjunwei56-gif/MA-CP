@@ -1,0 +1,1543 @@
+
+=== PAGE 1 ===
+UC Riverside
+UC Riverside Electronic Theses and Dissertations
+Title
+Bridging Cooperative Perception and C-V2X Direct Communication: Measurement, Design, 
+and Evaluation
+Permalink
+https://escholarship.org/uc/item/9g58p6xq
+ISBN
+9798173719034
+Author
+Mo, Ruoshen
+Publication Date
+2026-08-01
+Copyright Information
+This work is made available under the terms of a Creative Commons Attribution-
+NonCommercial-NoDerivatives License, available at 
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+ 
+Peer reviewed|Thesis/dissertation
+eScholarship.org Powered by the California Digital Library
+University of California
+
+=== PAGE 2 ===
+UNIVERSITY OF CALIFORNIA
+RIVERSIDE
+Bridging Cooperative Perception and C-V2X Direct Communication:
+Measurement, Design, and Evaluation
+A Thesis submitted in partial satisfaction
+of the requirements for the degree of
+Master of Science
+in
+Computer Science
+by
+Ruoshen Mo
+September 2026
+Thesis Committee:
+Dr. Zhaowei Tan, Chairperson
+Dr. Hang Qiu
+Dr. Srikanth V. Krishnamurthy
+
+=== PAGE 3 ===
+Copyright by
+Ruoshen Mo
+2026
+
+=== PAGE 4 ===
+The Thesis of Ruoshen Mo is approved:
+Committee Chairperson
+University of California, Riverside
+
+=== PAGE 5 ===
+ABSTRACT OF THE THESIS
+Bridging Cooperative Perception and C-V2X Direct Communication: Measurement,
+Design, and Evaluation
+by
+Ruoshen Mo
+Master of Science, Graduate Program in Computer Science
+University of California, Riverside, September 2026
+Dr. Zhaowei Tan, Chairperson
+Cooperative perception allows connected and autonomous vehicles to overcome line-
+of-sight limitations by sharing sensor information through Vehicle-to-Everything (V2X)
+communication. However, existing cooperative perception systems require far more band-
+width than practical Cellular V2X (C-V2X) direct communication can provide. Our mea-
+surements show that existing methods achieve only 0.34%–9.08% perception gain over
+commercial C-V2X, while packet loss can exceed 90%. These limitations arise from re-
+dundant perception data, transmission collisions, and poor channel utilization.
+This thesis presents R’CV2X, a network-application co-designed system for bandwidth-
+efficient cooperative perception over C-V2X. R’CV2X uses a content-aware scheduler to
+determine what data should be shared, which participant should transmit it, and when the
+transmission should occur. By jointly coordinating perception-data selection and wireless-
+resource allocation, the system reduces redundant transmissions, avoids collisions, and
+prioritizes the most informative features.
+We implement R’CV2X as a full-stack prototype using commercial C-V2X radios.
+Evaluation results show that it reduces bandwidth demand to 0.16 Mbps, a 67–461× reduc-
+iv
+
+=== PAGE 6 ===
+tion over state-of-the-art methods, while improving perception gain by 35.21%–43.95%. It
+also reduces packet loss from 25.5% to 8.4%, adds only 2 ms of scheduling overhead, and
+achieves an average end-to-end latency of 67.3 ms.
+v
+
+=== PAGE 7 ===
+TABLE OF CONTENTS
+Abstract iv
+1 Introduction 1
+1.1 From Individual to Cooperative Autonomy . . . . . . . . . . . . . . . . . . 1
+1.2 The Accompanying C-V2X Network . . . . . . . . . . . . . . . . . . . . . 2
+1.3 Research Questions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.4 Contributinos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.5 Thesis Organization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+2 Background 4
+2.1 Cooperative Perception . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.2 C-V2X Communication . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3 Motivation 9
+3.1 Characterizing Real World C-V2X Performance . . . . . . . . . . . . . . . 9
+3.2 Hardware-in-the-loop Evaluation . . . . . . . . . . . . . . . . . . . . . . . 12
+3.3 Observation 1: Under-utilized Channel . . . . . . . . . . . . . . . . . . . . 14
+3.4 Observation 2: Data Redundancy . . . . . . . . . . . . . . . . . . . . . . . 16
+3.5 Summary and Design Implications . . . . . . . . . . . . . . . . . . . . . . 18
+4 System Design 19
+4.1 Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+4.2 Object Visibility and Metadata . . . . . . . . . . . . . . . . . . . . . . . . 21
+4.3 Data-Network Joint Scheduler . . . . . . . . . . . . . . . . . . . . . . . . 23
+4.4 The Perception Stack . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+5 Implementation & Evaluation 32
+5.1 Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+5.2 End-to-end Performance . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+5.3 Benefits of Joint Scheduler . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+5.4 Sensitivity Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+5.5 End-to-end Latency and Overhead . . . . . . . . . . . . . . . . . . . . . . 41
+6 Conclusion 43
+vi
+
+=== PAGE 8 ===
+LIST OF FIGURES
+2.1 Cooperative perception illustration . . . . . . . . . . . . . . . . . . . . . . 5
+2.2 Overview of the C-V2X network . . . . . . . . . . . . . . . . . . . . . . . 6
+2.3 Illustration of C-V2X PC5 SPS and Event-flow . . . . . . . . . . . . . . . 7
+3.1 Silence period . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+3.2 Tput and PLR comparison of Unisense . . . . . . . . . . . . . . . . . . . . 17
+4.1 R’CV2X system diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+4.2 Information representation . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+4.3 Perception stack overview . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+5.1 Hardware in-the-loop Testbed . . . . . . . . . . . . . . . . . . . . . . . . 33
+5.2 AP Gain under different throughput budgets . . . . . . . . . . . . . . . . . 34
+5.3 AP gain, throughput in C-V2X/unlimited network . . . . . . . . . . . . . . 35
+5.4 Average AP gain . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+5.5 Average PLR . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+5.6 Channel status comparison . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+5.7 AP gain under different number of vehicles. . . . . . . . . . . . . . . . . . 40
+5.8 AP gain under different helper distances. . . . . . . . . . . . . . . . . . . . 40
+5.9 AP gain with various spatial padding . . . . . . . . . . . . . . . . . . . . . 41
+5.10 PLR with various spatial padding . . . . . . . . . . . . . . . . . . . . . . . 41
+5.11 Latency breakdown of R’CV2X . . . . . . . . . . . . . . . . . . . . . . . 42
+vii
+
+=== PAGE 9 ===
+LIST OF TABLES
+3.1 Preliminary evaluation result . . . . . . . . . . . . . . . . . . . . . . . . . 15
+5.1 Channel occupancy and average PLR . . . . . . . . . . . . . . . . . . . . . 38
+viii
+
+=== PAGE 10 ===
+Chapter 1
+Introduction
+1.1 From Individual to Cooperative Autonomy
+Autonomous vehicles rely on onboard sensors, such as cameras, LiDARs, and radars, to
+perceive their surroundings and support driving decisions. Advances in sensing and ma-
+chine learning have significantly improved their ability to detect objects, understand traffic
+scenes, and predict the movements of nearby road users. Nevertheless, conventional au-
+tonomous driving systems still operate largely as individual agents: each vehicle observes
+the environment from its own viewpoint and makes decisions based on locally available
+information.
+These types of systems are fundamentally limited by the physical constraints of on-
+board sensors. A vehicle can only observe objects within its sensing range and line of sight.
+Buildings, parked vehicles, large trucks, and other obstacles may block pedestrians or ap-
+proaching vehicles from view. Even with high-resolution sensors and accurate perception
+models, an individual vehicle cannot recover information that is completely absent from its
+observations. These limitations are particularly important in complex environments such
+as intersections, lane merges, and dense urban traffic.
+Cooperative perception [1] extends individual vision by allowing different participants
+such as vehicles, pedestrians or roadside infrastructures to exchange perception informa-
+tion. By combining observations collected from multiple viewpoints, a vehicle can detect
+objects that are occluded, outside its sensing range, or otherwise unavailable from its local
+observations. In this way, cooperative perception enables an individual vehicle to gain a
+broader and more complete view of the environment.
+1
+
+=== PAGE 11 ===
+1.2 The Accompanying C-V2X Network
+Cooperative perception requires participants to exchange information over a wireless net-
+work. Vehicle-to-Everything communication (V2X) enables direct information exchange
+among vehicles, infrastructure, pedestrians, and other road users. Among the available
+V2X technologies, Cellular Vehicle-to-Everything (C-V2X) [2, 3] has emerged as a major
+technology for connected transportation and is widely considered an enabling network for
+cooperative perception [4, 5].
+C-V2X supports both cellular communication and direct communication. In particular,
+the C-V2X direct communication, commonly referred to as PC5, allows nearby devices
+to communicate without routing packets through a cellular base station and core network.
+By avoiding this base station dependent path, PC5 can provide the low communication
+latency required by time sensitive vehicular applications. Existing requirements specify an
+end-to-end latency budget of approximately 100 ms for cooperative perception [2, 6].
+1.3 Research Questions
+Recent state-of-the-art cooperative perception systems have achieved substantial improve-
+ments in perception accuracy [7, 8, 9, 10] thanks to the public datasets and benchmarks [11,
+12, 13, 14]. Nevertheless, most existing systems are evaluated under idealized or simpli-
+fied communication assumptions, such as unlimited bandwidth, complete packet delivery,
+or fixed network capacity.
+These assumptions overlook an important deployment challenge. Cooperative percep-
+tion is one of the most demanding V2X workloads because it requires a large amount of
+perception data to be exchanged within a strict latency budget. It remains unclear whether
+existing methods can preserve their performance over real world deployment.
+2
+
+=== PAGE 12 ===
+This thesis therefore investigates the following questions: How well do existing coop-
+erative perception systems perform in real-world deployments using commercial C-V2X
+radios, and if their performance is insufficient, how can it be improved?
+1.4 Contributinos
+This thesis address above questions through a measurement study of state-of-the-art coop-
+erative perception systems and the design of R’CV2X, a cooperative perception system
+developed with the consideration of the unique C-V2X protocol behaviors. The main con-
+tributions of this thesis are summarized as follows:
+• Identifies unique C-V2X behaviors that are incompatible with the demands of mod-
+ern cooperative perception systems, raising awareness of critical barriers towards
+real-world deployment.
+• Proposes a content-aware joint scheduler designed to mitigate channel under-utilization
+and data redundancy.
+• Presents the first deployable cooperative perception system that achieves SoTA per-
+ception accuracy by using commercial-off-the-shelf C-V2X direct communication.
+1.5 Thesis Organization
+The remainder of this thesis is organized as follows. Chapter 2 reviews the background
+of cooperative perception and C-V2X communication. Chapter 3 presents the motivation
+study, including the measurement methodology and the evaluation of existing cooperative
+perception systems over commercial C-V2X radios. Chapter 4 describes the design of
+R’CV2X. Chapter 5 presents the prototype implementation and evaluation result. Finally,
+Chapter 6 summarizes the key results of this thesis.
+3
+
+=== PAGE 13 ===
+Chapter 2
+Background
+2.1 Cooperative Perception
+Cooperative perception addresses the inherent Line-of-Sight (LoS) limitations of onboard
+sensors (e.g., LiDAR, cameras), which fail to detect objects in occluded regions from the
+perspective of individual vehicles [1]. One of the most fatal situations caused by these
+occlusions is around traffic intersections. In a mockup scenario shown in Fig. 2.1, CAV
+A cannot see vehicle C, and CAV B cannot see vehicle D due to blockages around the
+corner, resulting in potential safety risks. By leveraging V2X communication, CAVs can
+exchange sensor data, fuse the complementary views to acquire a complete understanding
+of the intersection, thus eliminating these blind spots and mitigating potential safety risks.
+Based on the type of data shared, there are three primary types of cooperative perception
+methods. Late fusion [17] shares processed perception results, such as 3D bounding boxes
+or Sensor Data Sharing Messages (SDSM, SAE J3224 [18]). Early fusion [19, 20, 21]
+shares raw sensor data, which has the least information loss. Intermediate fusion [22,
+11, 23, 24] shares representative features extracted from raw data. Existing literature [1]
+shows that intermediate fusion achieves a better tradeoff between perception accuracy and
+bandwidth usage, while early fusion exchanges a prohibitively large volume of data, and
+late fusion cannot always fully leverage cooperative vantage points at the perception stage.
+Nevertheless, recent research [5] shows that, even with intermediate fusion, there is still a
+huge gap between the bandwidth demand and the available communication capacity.
+4
+
+=== PAGE 14 ===
+Collisions
+No Coordination Coordination
+t
+f
+t
+ft
+f
+t
+f
+Selected RBs Coordinated Collisions-free Transmission
+Figure 2.1: Commercial C-V2X direct communication (Mode 4, out-of-coverage [15, 16]) is prone
+to Resource Block (RB) collisions, which degrade channel utilization. R’CV2X intro-
+duces a lightweight coordinator that can be hosted by any C-V2X-capable node (e.g.,
+vehicle, traffic light) to eliminate collisions and maximize bandwidth utilization.
+2.2 C-V2X Communication
+V2X technology enables vehicles to wirelessly communicate with other vehicles, pedestri-
+ans, the infrastructure, and the Internet. After the retirement of the DSRC [25], the C-V2X
+has become the mainstream technology for V2X communication [4]. C-V2X serves as the
+foundational connectivity layer for intelligent transportation, evolving through 4G LTE and
+5G NR releases to provide the low-latency reliability required for safety-critical vehicular
+applications. Fig. 2.2 shows an overview of the C-V2X network. It supports two different
+communication interfaces: Uu and PC5. Similar to the cellular network, the Uu interface
+leverages the LTE/5G protocol stack and architecture for Internet connection. It involves 1)
+User Equipments (UE), including Onboard Units (OBUs) equipped on the vehicles or held
+by pedestrians, or Road Side Units (RSUs) mounted on the infrastructure, 2) Base Stations
+(BS) that provide wireless connectivity to UEs within their coverage areas, and 3) Core Net-
+work for Internet access. On the contrary, PC5 interface is specifically optimized for direct
+short-range communication among UEs without involving the BS, making PC5 particularly
+5
+
+=== PAGE 15 ===
+V2V
+(PC5)V2N (
+Uu
+) V2N (Uu) V2N (Uu )
+V2I (PC5)
+V2N (
+Uu
+)
+Vehicle A
+Vehicle B
+Vehicle C RSU
+Base Station Base StationCore Network
+V2P (PC5)
+Pedestrian
+Figure 2.2: Overview of the C-V2X network
+well-suited for latency-sensitive and safety-critical vehicular applications. Skipping the BS
+and the core network, communication over PC5 interface eliminates significant routing la-
+tency, and avoids handover interruptions and system overhead. For vehicular applications
+based on cooperative perception, such as automated intersection crossing, cooperative lane
+merging, 5GAA [6] specifies very tight latency requirements to leave reaction time for re-
+cipients. The short latency and the direct communication nature of the PC5 interface make
+it the most feasible solution to meet that requirement.
+Direct (PC5) Communication. As shown in Fig. 2.2, PC5 is designed to support direct
+links between vehicles (V2V), infrastructure (V2I), and pedestrians (V2P). Operating on
+the 5.9 GHz ITS band, PC5 introduces sidelink, a new channel in addition to uplink and
+downlink (Uu). In addition, new physical layer structures, resource allocation algorithms,
+etc., are specified in the 3GPP standards [2, 15, 26, 27, 28] to handle the high mobility
+and the ad-hoc nature of short-range direct communication [29]. In particular, the resource
+scheduling for these cooperative yet mobile agents in dynamic scenes is challenging.
+Resources Scheduling for PC5. Inherited from cellular, C-V2X uses Orthogonal Frequency-
+Division Multiple Access (OFDMA). The channel resources can be represented as a time-
+6
+
+=== PAGE 16 ===
+Selected RBsFree RBs Data
+SPS: RBs reused periodically, data is stale
+Event-flow: RBs used on demand, data is fresh
+Figure 2.3: Illustration of C-V2X PC5 SPS and Event-flow
+frequency grid. The minimal unit of allocation is a Resource Block (RB), defined as a com-
+bination of 12 subcarriers in the frequency domain spanning a 1 ms subframe in the time
+domain. These RBs are grouped into larger units called subchannels, where a subchannel
+comprises 10 contiguous RBs within the same 1 ms subframe.
+To avoid interference, it is important to use different RBs for different UEs. However,
+unlike the cellular settings, the PC5 interface of commercial radios does not have a BS
+to schedule each UE (Mode 4, out of coverage) when to transmit data in which subchan-
+nel. Instead, PC5 has two distributed transmission choices: Sensing-Based Semi-Persistent
+Scheduling (SPS) and Event-Flow (Fig. 2.3).
+• SPS: A UE using SPS first senses the channel and acquires a list of the most likely
+unused resource blocks whose Reference Signal Received Power (RSRP) is lower than a
+pre-configured threshold, which indicates it is idle. In addition, UE will exclude resources
+that are already reserved by other UEs by checking the Sidelink Control Information (SCI);
+a message used to reserve RBs in an ad-hoc fashion. Among the remaining candidate
+resources, the UE selects randomly and reserves it, sending SCI to notify the neighbors.
+Because of the exclusiveness, SPS works well for periodic, fixed-size, and small-volume
+7
+
+=== PAGE 17 ===
+data transmission. One typical usage of SPS is periodic heartbeat messages such as the
+basic safety messages (BSMs) [30], which carry the vehicles’ position, speed in several
+hundreds of bytes, broadcasted every 100 ms. However, it is ill-suited for large data payload
+demand in cooperative perception, since the UE must wait for its next reserved resources,
+rendering the channel idle most of the time, as shown in Fig. 2.3. The delay also makes
+the data stale and outdated, degrading perception accuracy and misleading downstream
+planning tasks.
+• Event-Flow: Meanwhile, the event-flow option is designed for burst traffic transmis-
+sion. Similar to SPS, a UE in event-flow will first sense the channel and get the available
+resource blocks. However, instead of reserving channel resources, it uses the RBs right
+away whenever data is available. While with a higher risk of collision, event-flow is more
+suitable for latency-sensitive, large-volume data exchange in cooperative perception.
+8
+
+=== PAGE 18 ===
+Chapter 3
+Motivation
+3.1 Characterizing Real World C-V2X Performance
+Before evaluating existing cooperative perception systems, we first examine the practical
+performance of commercial C-V2X direct communication. Although C-V2X is widely
+assumed to support emerging vehicular applications, its real world behavior is often sim-
+plified as a fixed bandwidth and low latency communication channel. Such an assumption
+overlooks the interaction between application traffic, resources selection, and vehicle mo-
+bility. To better understand these interactions, we construct SEE-V2X [5], an application-
+centric, cross layer C-V2X dataset collected using commercial, standard compliant radios.
+The goal of SEE-V2X is to characterize how practical C-V2X PC5 links handle traffic pat-
+terns ranging from lightweight safety messages to bandwidth intensive application traffic
+such as cooperative perception data.
+Measurement Platform. We use Cohda MK6 C-V2X radios [31] as independent network
+participants, including onboard units mounted on vehicles and a roadside unit located on
+the traffic box of a busy intersection. The radios provide application layer transmission
+and reception logs, from which we calculate throughput, latency, and packet loss. Because
+the commercial radio interface provides limited visibility into lower layer, we additionally
+deploy a USRP B210 software defined radio [32] to capture over-the-air signals. The cap-
+tured traces include MAC layer packets and Sidelink Control Information (SCI), allowing
+us to analyze how the radios reserve and occupy time-frequency resources.
+The measurements cover both controlled indoor experiments and outdoor driving sce-
+narios. The indoor experiments allow us to systematically vary traffic and radio param-
+9
+
+=== PAGE 19 ===
+eters under stable channel conditions. The outdoor experiments include vehicles moving
+through a parking lot and a real intersection, introducing mobility, changing communica-
+tion distances, and environmental obstacles.
+Traffic Configurations and Dataset. We emulate traffic patterns from both existing and
+emerging C-V2X applications. Basic Safety Message traffic uses relatively small packets
+and long transmission intervals, whereas cooperative perception traffic uses larger packets
+and more frequent transmissions.
+The experiments vary packet size, transmission interval, resource reservation period,
+traffic priority, and the number of transmitting participants. We consider packet sizes from
+100 to 8,140 bytes, transmission intervals from 10 to 100 ms, reservation periods of 20,
+50, and 100 ms, and scenarios with up to three OBUs and one RSU transmitting simulta-
+neously.
+In total, SEE-V2X contains approximately 52 GB of traces, including 4,482 transmitter
+logs, 6,946 receiver logs, 1,776 MAC layer traces, and 1,776 SCI logs. The combination
+of application and MAC layer information allows us to connect observed network perfor-
+mance with the underlying C-V2X resource-selection behavior.
+Limited and Variable Throughput. Our first observation is that the achievable application-
+layer throughput is considerably lower than the bandwidth commonly assumed by data-
+intensive vehicular applications. In the single transmitter indoor experiments, the maxi-
+mum average throughput is approximately 1.60 Mbps. The outdoor experiments exhibit a
+similar trend, but the maximum average throughput decreases to approximately 1.12 Mbps
+due to mobility and changing channel condition.
+Increasing packet size initially improves throughput because more data is carried in
+each transmission. However, when the packet size exceeds approximately 4,000 bytes,
+packet loss increases a lot and the effective throughput begins to decrease. The outdoor
+10
+
+=== PAGE 20 ===
+traces also show that throughput changes over time as vehicles move apart and approach
+each other. Therefore, C-V2X capacity is both limited and dynamic.
+Configuration Dependent Latency and Jitter. The measurements further show that ap-
+plication layer timing interacts closely with C-V2X resource reservation. When the appli-
+cation transmission interval aligns with the resource reservation period, packets arrive near
+their reserved transmission opportunities and the latency remains relatively stable.
+When the two intervals are misaligned, a packet may arrive immediately after a reserved
+opportunity has passed. The radio must then wait for a later opportunity, causing the packet
+delay to vary substantially. This behavior introduces significant jitter even when the average
+traffic demand remains unchanged. Traffic priority can reduce latency, particularly for large
+packets that require segmentation, but it cannot fully eliminate timing related variation.
+Contention among Multiple Participants. C-V2X PC5 performs resource selection inde-
+pendently at each participant rather than relying on a central base station scheduler. Under
+light traffic, different radios can share the channel relatively evenly. As packet sizes and
+transmission rates increase, however, participants begin competing for the same limited
+resources.
+This competition leads to unbalanced channel usage, increased packet loss, and reduced
+effective throughput. The problem becomes more severe as additional transmitters join
+the network. This behavior is particularly concerning for cooperative perception, where
+multiple vehicles may generate large data bursts at approximately the same time.
+Implications for Cooperative Perception. The SEE-V2X measurements demonstrate that
+commercial C-V2X direct communication cannot be modeled as a fixed rate network. Its
+performance depends jointly on application traffic, radio configuration, participant count,
+and vehicle mobility. In particular, large and frequent transmissions can trigger packet loss,
+jitter, and resource contention.
+11
+
+=== PAGE 21 ===
+However, SEE-V2X emulates application traffic using synthetic payloads and therefore
+does not directly quantify how these network limitations affect perception accuracy. To
+close this gap, the following section executes complete state-of-the-art cooperative percep-
+tion systems over commercial C-V2X radios using a hardware-in-the-loop testbed.
+3.2 Hardware-in-the-loop Evaluation
+Our study is motivated by a core question: Can current C-V2X direct communication sup-
+port cooperative perception? To answer this, we construct a hardware-in-the-loop testbed
+to evaluate state-of-the-art cooperative perception systems over real-world C-V2X network.
+Hardware Setup. We use four commercial off-the-shelf C-V2X radios (Cohda MK6 [31])
+to serve as independent network nodes to emulate the communication stack of a partic-
+ipant connected vehicle. We put these radios on the best-suited PC5 interface using the
+event-flow option. Fed with pre-recorded sensor traces from public cooperative perception
+datasets, the vehicle nodes then run the state-of-the-art cooperative perception systems (see
+below) to extract and exchange data via C-V2X communication. Meanwhile, we also de-
+ploy a software-defined radio (SDR), USRP B210 [32], to monitor the channel occupancy
+status.
+Cooperative Perception Systems. We evaluate three state-of-the-art cooperative percep-
+tion systems against NoFusion and Naive fusion baselines, detailed as follows:
+• NoFusion: Single-vehicle perception relying solely on its own sensors without col-
+laboration with others.
+• Naive: Periodically broadcasts full LiDAR point cloud data at its frame rate (e.g.,
+10 Hz).
+• EMP [20]: An edge-assisted system using Voronoi partitioning to share LiDAR data
+12
+
+=== PAGE 22 ===
+of non-overlapping regions.
+• Autocast [21]: A distributed system sharing only the LiDAR points surrounding
+“objects of interest”.
+• UniSense [24]: An intermediate fusion system sharing high-certainty features to
+replace uncertain local features.
+We implemented these methods with C-V2X radio hardware-in-the-loop to evaluate their
+real-world performance.
+Dataset. We utilize the OPV2V dataset [11], a large-scale cooperative perception dataset
+featuring diverse scenarios with 2 to 4 connected vehicles. OPV2V provides synchronized
+LiDAR point clouds, 3D bounding box labels, and global positions. We prioritize this
+synthetic dataset because existing real-world datasets [13, 14, 12] have only two vehicles.
+Metrics. We define metrics to evaluate cooperative perception performance, network effi-
+ciency and resiliency.
+• Normalized Average Perception Gain (AP Gain): Average Precision (AP) summa-
+rizes the precision-recall trade-off by averaging the precision across confidence lev-
+els, reflecting overall detection accuracy. Intersection-over-union (IoU) is defined
+as the ratio between the intersection and the union of a predicted bounding box and
+its ground-truth labels, indicating how well the prediction matches the ground truth.
+Unless otherwise specified, we treat detections with IoU ≥ 50% as true positives,
+and report the resulting metric as AP. To explicitly quantify how much of the achiev-
+able cooperative perception gain is realized under a given communication setting, we
+report AP gain as:
+AP Gain = AP − APNoFusion
+APOracle − APNoFusion
+× 100%,
+13
+
+=== PAGE 23 ===
+where APNoFusion is the single-vehicle baseline without collaboration, while APOracle
+represents the ideal cooperative setting in which each vehicle receives unlimited par-
+ticipants’ views without bandwidth or packet-loss constraints. Therefore, AP gain
+measures the fraction of the ideal cooperative perception gain achieved by a system.
+• Throughput (Tput): Standard network metric measuring total data exchange per unit
+time.
+• Packet Loss Rate (PLR): Standard network metric measuring packet loss ratio.
+• Channel Utilization: Channel utilization measures the non-idle time, defined as the
+ratio between occupied RBs and the total available RBs during a cooperative session.
+Preliminary Results. Table 3.1 summarizes the preliminary results. Under an unlimited
+network, all cooperative perception approaches yield AP gains, ranging from 36.39% to
+76.47%. However, when put under the real C-V2X network, they only achieve a minor
+performance gain of 0.34%-9.08%. Further log analysis reveals two key observations that
+explain the degraded performance: one lies in the unique C-V2X PC5 network character-
+istic, the other lies in the application layer.
+3.3 Observation 1: Under-utilized Channel
+Most notably, the preliminary results indicate an unexpectedly low throughput (∼1 Mbps),
+falling an order of magnitude below the demand of current cooperative perception systems.
+While existing theoretical analysis [33] suggests that the analytical data rate can achieve up
+to 25.77 Mbps, empirically, however, the maximum throughput is only ∼ 1.6 Mbps [5]. The
+reduced throughput is attributed to a “silence period” phenomenon caused by the resource
+scheduling constraints, and packet losses caused by collisions.
+14
+
+=== PAGE 24 ===
+Table 3.1: Cooperative perception performance and network throughput under Unlimited and C-
+V2X (PC5)
+Method Unlimited C-V2X (PC5)
+Throughput AP Gain (%) Throughput AP Gain (%)
+NoFusion 0 (−) 0 (−)
+Naive 248 Mbps ↑ 100.00 1.04 Mbps −
+EMP [20] 28.59 Mbps ↑ 36.39 1.07 Mbps ↑ 0.34
+Autocast [21] 18.41 Mbps ↑ 50.92 1.10 Mbps ↑ 5.71
+UniSense [24] 73.9 Mbps ↑ 76.47 1.02 Mbps ↑ 9.08
+Silence Period. Under two vehicle settings, where one vehicle is transmitting, and the other
+vehicle is only receiving, we identified a “silence period” where the radio stops transmit-
+ting after an initial burst. This phenomenon is monitored and logged by the eavesdropping
+USRP as shown in Fig. 3.1. As explained in the standard (SAE J3161 [16]), C-V2X radios
+select resources periodically (e.g., every 100 ms, termed selection window). Since the event
+flow does not reserve the RBs for periodic reuse like SPS, to avoid potential collisions, the
+radio excludes resources it has recently used from its next selection. This exclusion typi-
+cally expires after a fixed temporal period (e.g., up to 1 second, termed sensing window).
+Consequently, the silence period leaves time for sensing (half-duplex radios cannot sense
+and transmit at the same time), and enhances the fairness of channel usage for other partic-
+ipants.
+Fig. 3.1 validates this behavior. When the application attempts to transmit a large pay-
+load (e.g., intermediate features), the radio rapidly consumes and subsequently “excludes”
+all available resources within the first 100 ms. Then, the radio is forced into a silence period
+of the remaining hundreds of millisecond, dropping all subsequent packets, even though the
+channel is available.
+Packet Loss due to Collision. In the event-flow option, each transmitter selects resources
+based solely on local channel sensing results. With high mobility, these sensing results
+15
+
+=== PAGE 25 ===
+Silence Period
+Channel is free,
+Transmitter is idle!
+Figure 3.1: Channel status after an initial burst transmission. Radio enters a silence period, conser-
+vatively excluding recently used resources to prevent collisions.
+could be inconsistent among transmitters. Even with consistent sensing results, transmit-
+ters can choose the same idle RBs in the next selection window. This leads to frequent
+transmission collisions, particularly when multiple vehicles broadcast large payloads si-
+multaneously. Taking UniSense as an example, as shown in Fig. 3.2, when the number of
+vehicles increases, the packet loss rate increases, causing effective throughput to collapse.
+Note that even with the single-vehicle scenario, it already exhibits a 96.73% packet loss
+rate because of the silence period and the mismatch between the bandwidth demand and
+the effective C-V2X throughput. Nevertheless, the packet loss rate continues to rise as the
+number of vehicles increases, demonstrating the impact of transmission collision.
+3.4 Observation 2: Data Redundancy
+Consistent with an over 90% packet loss rate, the feasible C-V2X throughput, as shown
+in Table 3.1, is only 1% to 9% of the existing methods’ demand. Although these systems
+attempt to reduce the data size needed to be transmitted, they remain inefficient due to per-
+sistent data redundancy. EMP [20] spatially partitions point clouds to avoid overlapping
+regions transmissions, but it fails to filter out irrelevant static elements, such as static trees
+and roadways. Autocast [21] advances this by limiting sharing to regions surrounding “ob-
+16
+
+=== PAGE 26 ===
+1 2 3 4
+Number of Vehicles
+0.00
+0.25
+0.50
+0.75
+1.00Throughput (Mbps)
+1.02
+0.85 0.76
+0.64
+(a) Throughput.
+1 2 3 4
+Number of Vehicles
+90
+95
+100Packet Loss Rate (%)
+96.73 97.08 97.24 97.94 (b) Packet loss rate.
+Figure 3.2: Throughput and PLR under different numbers of vehicles, using UniSense with C-V2X
+radios.
+jects of interest." However, the raw 3D point cloud and early-fusion nature is not efficient.
+UniSense [24] adopts intermediate fusion, converting dense 3D point clouds (3.1 MB per
+data frame) into feature maps (0.9 MB per data frame). It achieves a 70% data size reduc-
+tion, while preserving the most useful information, yielding the highest AP gain among the
+baselines. However, sharing the entire feature map, instead of those for objects of interest,
+still demands 73.9 Mbps, far exceeding current C-V2X capabilities.
+Moreover, redundancy is not limited to the useless data shared by each individual ve-
+hicle; it also comes from sharing without coordination among all participating vehicles.
+For example, multiple vehicles sending data of the same object/area is redundant. Shar-
+ing an object/area where the receiver already has good visibility is also redundant. These
+redundant transmissions consume limited network resources without providing additional
+perception gains. However, eliminating this redundancy is challenging because of the lack
+of coordination; individual vehicles do not have a global view and cannot determine which
+data is useful, whether it is already shared or to be shared.
+17
+
+=== PAGE 27 ===
+3.5 Summary and Design Implications
+In summary, our observations reveal a dual failure across the cooperative perception stack:
+1) at the application layer, vehicles exhaust critical network resources by redundantly trans-
+mitting overlapping or irrelevant data without coordination; 2) at the network layer, these
+uncoordinated data bursts lead to frequent transmission collisions and silence periods,
+severely underutilizing capacity. These challenges necessitate a centralized, cross-layer
+scheduling approach. Rather than forcing isolated vehicles to estimate information utility,
+a centralized scheduler can assess collective sensing requirements and explicitly allocate
+transmissions to eliminate application-layer redundancy. Simultaneously, this scheduler
+can orchestrate network resources to prevent collisions and ensure no single vehicle is over-
+saturated to the point of entering a silence period. Ultimately, only by jointly coordinating
+application data and network resources from a centralized perspective can a system bridge
+the gap between the high demands of cooperative perception and the inherent constraints
+of C-V2X capacity.
+18
+
+=== PAGE 28 ===
+Chapter 4
+System Design
+4.1 Overview
+We propose R’CV2X, a network-application co-design for cooperative perception to be
+feasible under C-V2X direct communication. R’CV2X uses a logical coordinator that
+jointly selects informative data and schedules its transmission. At the application layer, the
+selection eliminates redundant transmissions. At the network layer, the scheduler orches-
+trates C-V2X channel resources to avoid transmission collisions and silence periods.
+Fig. 4.1 shows the system diagram. At the core of R’CV2X is the data-network joint
+scheduler (§4.3). Instead of applying conventional network resource scheduling (e.g., 5G
+base stations MAC scheduling), R’CV2X scheduler aims to intelligently schedule net-
+work resources under limitations by jointly considering how each data contributes to the
+perception application. Specifically, the scheduler receives metadata from participated co-
+operative vehicles. These metadata describe the pose of each vehicle and a map of visible
+and occluded areas from the vehicle’s perspective. Upon analyzing and synthesizing the
+visibility map from all participants, the data scheduler determines which participant should
+share what perception data based on a global visibility map. The data scheduling result
+is forwarded to the network scheduler. Based on the amount of data to be transmitted per
+vehicle, the network scheduler allocates corresponding C-V2X channel resources to avoid
+transmission collisions and silence periods.
+This data and network schedule has to be a joint decision, as the data to be transmitted
+per vehicle determines RBs allocation for that particular radio. From the lessons learned in
+our preliminary results (§3.3), it is understood that overwhelming a particular transmitter
+19
+
+=== PAGE 29 ===
+Visibility
+Analyzer
+Coordinator
+Data Sched.
+Network Sched.
+Visibility Sched.OBU A
+Perception
+Stack
+GNSS
+OBU B
+OBU C
+t
+f
+Coordinated Sharing
+t
+f
+OBU A
+t
+f
+OBU B
+t
+f
+OBU C
+Metadata Visibility Map
+Scheduled Grids
+Scheduled RBsDecisions
+Figure 4.1: R’CV2X system architecture. The scheduler aggregates metadata from OBUs to exe-
+cute joint data and network scheduling. In the coordinated sharing phase, colors illus-
+trate how the scheduler assigns specific, non-redundant spatial grids and disjoint RBs
+to individual OBUs to ensure collision-free transmission.
+will trigger its silence period, which significantly reduces channel utilization. Hence, for
+cooperative perception to be feasible in C-V2X direct communication, it needs to happen
+cooperatively at the network level as well.
+The coordination results are broadcasted to all participants so each is aware of and can
+follow the global schedule. R’CV2X incorporates a cooperative perception stack support-
+ing grid-level perception data sharing (§4.4). This perception stack is able to 1) process
+raw sensor data into grid-level intermediate features, 2) generate visibility information, 3)
+perform feature fusion upon receiving shared features from others, and 4) perform object
+detection based on the fused features. The perception stack is not limited to vehicles; it is
+generic to be deployed at any C-V2X capable node if the node has sensing capability. For
+example, in the case of a roadside unit (RSU), the perception stack behaves as if it were
+on an OBU, and produces an infrastructure version of the visibility map to the visibility
+analyzer.
+20
+
+=== PAGE 30 ===
+4.2 Object Visibility and Metadata
+The key information used in R’CV2X’s coordination is each vehicle’s visibility into sur-
+rounding objects. In this section, we describe how this information is extracted and com-
+municated to the coordinator as part of the metadata exchange.
+Object-relevant Features and Visibility Map. As shown in our preliminary study (Ta-
+ble 3.1 and §3.4), existing cooperation methods demand an order of magnitude higher
+bandwidth than C-V2X direct communication capacity. To fundamentally close this band-
+width gap, we need even more bandwidth-efficient cooperation schemes. What if, in in-
+termediate fusion, we only share features useful for the perception model, such as those
+features relevant to objects of interest? In a separate experiment, we attempt to quantify
+the ratio of such features using OPV2V dataset and a popular perception model backbone,
+PointPillar [34]. Here, we define the features to be object-relevant only when their class
+confidence scores exceed the detection threshold used by the perception model. The re-
+sults show that merely <1% features across all frames in the whole dataset are relevant
+to labeled objects. Further, if vehicles transmit only these object-relevant features, the
+throughput requirement drops to < 1.5 Mbps, which is finally within the feasible ballpark
+of C-V2X-direct.
+Following this intuition, we design the perception stack (§4.4) to segment LiDAR point
+clouds into a map of Bird’s-Eye-View (BEV) grids (Fig. 4.2(a)). Based on this segmenta-
+tion, the object detection model extracts intermediate features per grid into a feature map
+(Fig. 4.2(b)), where each pixel in the feature map corresponds to a grid in the BEV map.
+Finally, the feature map is converted into a binary visibility map (Fig. 4.2(c)), in which a
+particular pixel is “visible” only when its feature is object-relevant as defined above, hence
+deemed highly descriptive and informative to cooperative perception. We provide more
+detailed reasoning later in Section §4.4. The dimensions of the BEV, feature map, and
+21
+
+=== PAGE 31 ===
+BEV
+Grids
+Figure 4.2: From left to right: (a) BEV map, (b) Feature map and (c) Visibility map.
+visibility map are identical, defined by the LiDAR’s effective sensing range. Both the fea-
+ture map and the visibility map are updated every 100 ms in accordance with the LiDAR’s
+refresh rate.
+Metadata Exchange. To inform the scheduler of a global perspective, each participant
+should report their visibility to the scheduler. To this end, we encapsulate individual vis-
+ibility maps into lightweight metadata. Together with the visibility, the metadata also
+includes each participant’s geometric information, including location and orientation, to
+facilitate the perspective transformation into the global coordinates. These poses can be
+easily obtained from a GNSS receiver with an IMU, both of which are common sensors
+widely deployed on modern vehicles. The total size of the metadata is kept at tens of bytes,
+much smaller than standardized BSMs [30]. To avoid any delay, participants should report
+the metadata as soon as the visibility map is generated or updated. The metadata can be
+transmitted as a standalone packet or embedded in the headers of feature-sharing messages
+(§4.4). In the case of standalone transmission, given that C-V2X direct communication
+can support 50 vehicles broadcasting BSMs simultaneously with a negligible packet error
+ratio [35], the delivery of lighter-weight metadata should achieve at least equally high re-
+liability. In the case of embedding in feature message headers, metadata delivery is also
+reliable because feature transmissions are already scheduled to avoid collisions.
+Visibility Analyzer. The visibility analyzer collects metadata reported by all participants,
+22
+
+=== PAGE 32 ===
+constructs a global visibility map, and feeds it into the scheduler. Using vehicle poses in
+the metadata, the analyzer transforms the local grid indices into a unified global grid [24,
+21]. However, due to localization errors, transformed grids that represent the exact same
+physical location may slightly misalign. To mitigate that, R’CV2X applies DBSCAN
+clustering [36] to group physically proximate grids, merges them into the same grid, and
+optimizes the clustering to align the maps globally.
+Collaborative Region and Coordinator Selection. In order for participants to benefit
+from scheduled sharing, participating vehicles need to be within the effective C-V2X radio
+range R of each other. Similar to the collaborative region introduced by AutoCast [21],
+the analyzer filters vehicles outside a circle of R/2 radius. All participants within the col-
+laborative region can follow the scheduler’s decisions and communicate with each other.
+The specific mechanism to select a coordinator in an ad-hoc fashion is a deeply studied
+research problem. We refer to existing vehicular coordination and leader-election proto-
+cols [37, 38, 39, 40, 41] to select one of the C-V2X nodes as the coordinator, while focusing
+on the scheduling problem centered around the coordinator.
+4.3 Data-Network Joint Scheduler
+Based on the global visibility map produced by the analyzer, the scheduler determines
+which feature to share, who to share it, and which RB to use. In this section, we first
+introduce an overview of the scheduling workflow, then mathematically formulate the joint
+scheduling problem, and finally introduce an approximation algorithm that schedules in
+real time.
+Scheduler’s Workflow. The scheduler makes decisions in accordance with the C-V2X re-
+source selection window [16], typically implemented in commercial radios as 100 ms. The
+visibility analyzer gathers and combines all metadata received during the current selection
+23
+
+=== PAGE 33 ===
+window for the scheduler to make decisions for the next selection window. Specifically,
+the scheduler jointly performs data scheduling and network scheduling. The former prior-
+itizes the most informative features for sharing, the latter coordinates the RBs to mitigate
+transmission collisions and silence periods. Both of these functions will contribute to the
+cooperative perception performance. The decisions are broadcasted over C-V2X to all
+participants to guide subsequent transmissions. Similar to the metadata, the data size of
+scheduling decisions is tiny and can be transmitted as a standalone packet or encapsulated
+within the message header of feature transmissions.
+Problem Formulation. We now formalize the scheduling problem. Let N = {1, . . . ,N}
+be the set of participants within the collaborative region. The region can be segmented
+into a set of BEV grids G = {g1, . . . ,gK}. Based on the local sensor data, each participant
+i has an observable subset of grids Oi ⊆ G, which is physically constrained by its sensing
+range. For every grid k ∈ Oi, participant i extracts a corresponding intermediate feature
+vector fi,k. Even if multiple participants observe the same spatial grid (k ∈ Oi ∩ O j), their
+extracted features fi,k and f j,k are distinct due to differing viewpoints and sensor noise. In
+terms of the C-V2X spectrum, all participants share the channel with a total capacity of C
+bytes per selection window. Each feature fi,k from one grid requires the same β bytes for
+transmission.
+The scheduler determines a set of transmission instructions S = {s1,s2, . . . }. Each
+instruction s j = (i, Fi, Bi) indicates that participant i is scheduled to transmit a set of fea-
+tures Fi ⊆ { fi,k | k ∈ Oi} using a specific set of RBs Bi within the selection window.
+Participants not included in S , either due to contention or out of the collaborative region,
+will not share any features. To formulate this problem, we assume the metadata reports
+are reliably delivered to the coordinator, granting the scheduler complete knowledge of the
+available grids Oi. The set of features scheduled to be delivered to participant i is defined
+24
+
+=== PAGE 34 ===
+as Frecv i = { f j,k | ( j, F j, B j) ∈ S , f j,k ∈ F j, j ̸= i}. The recipient then uses its own local
+feature map Mi to generate a fused feature map M f used i = Fuse(Mi,Frecv i ).
+Our primary goal is to maximize the average perception
+argmax
+S
+ 
+1
+N
+N
+∑
+i=1
+AP
+
+Obj(M f used i ) !
+across all participants, where AP(·) denotes the average precision metric defined in Section
+§3.2, and Ob j(·) denotes the objects detection function that takes a feature map as input
+and outputs a set of detected objects and their 3D bounding boxes.
+To jointly address the aforementioned data redundancy and C-V2X direct communica-
+tion characteristics, the scheduler must eliminate redundant transmissions, respect channel
+capacity, and avoid interference and silence periods. Therefore, we define the schedule
+S to be valid only if it satisfies the following constraints:
+Capacity. The total size of all scheduled transmissions must not exceed the channel capac-
+ity: ∑(i,Fi,Bi)∈S |Fi| · β ≤ C.
+Collision-free. No two scheduled transmissions may share the same RBs: Bi ∩ B j =
+/0, ∀i ̸= j.
+Silence Period Avoidance. To prevent the C-V2X radio from entering the silence period,
+the scheduled transmission must avoid recently used RBs. Let Hi denote the union of RBs
+utilized by participant i over the previous W consecutive selection windows. Then, the
+currently assigned RBs must not overlap with this historical exclusion set: Bi ∩ Hi = /0.
+Redundancy. To avoid redundant transmissions, the union of all scheduled transmissions
+must not contain duplicate grids at same physical location:∀(i, Fi, Bi)), ( j, F j, B j) ∈ S ,
+L(Fi) ∩ L(F j) = /0 if i ̸= j, where L(·) returns the global index.
+25
+
+=== PAGE 35 ===
+Remark: This joint data and network scheduling formulation is a variation of the Multiple-
+Choice Multi-Dimensional Knapsack Problem (MMKP). In our context, the “knapsacks”
+represent the discrete, collision-free available RBs. The candidate “items” are the grid
+features fi,k, where the “value” of an item is its non-linear contribution to the AP, and its
+“weights” are its byte size β and the specific RBs Bi needed to transmit it. The redundancy
+constraint (Eq. 3) enforces the “multiple-choice” property, requiring the scheduler to select
+at most one transmitter from a set of candidates observing the same grid. MMKP is NP-
+hard [42], finding a globally optimal schedule in real-time is computationally expensive.
+What exacerbates the problem is that Obj(·) is a deep learning method; the relationship
+between an individual shared feature vector fi,k and the final detection output is non-linear
+and context-dependent. The scheduler cannot exhaustively evaluate all possible sharing
+combinations in real time. The prohibitive complexity necessitates a real-time solution.
+Approximation with Global Visibility. Given the NP-hard nature of the joint schedul-
+ing problem, finding a globally optimal schedule S within the strict 100 ms cooperative
+perception window is infeasible. To enable real-time operation, R’CV2X adopts heuristic
+approximation.
+The core intuition of R’CV2X scheduler is to prioritize transmission of grids gk with
+the lowest total visibility; areas that are the most “blind” from all participants’ perspectives,
+and assign them to the most confident observers. Note that since the visibility map has a
+strong filtering criterion (§4.2), any observer who claims visibility would already have
+high confidence, By this approximation, we implicitly transfer the optimization goal from
+theoretically optimizing the average precision to empirically finding the optimal subset of
+shared feature vectors that can obtain the highest average precision among all participants.
+26
+
+=== PAGE 36 ===
+Algorithm 1 Visibility-Based Scheduling
+Require: Global visibility map V global, Decision Record H
+Ensure: Scheduling instructions S
+1: S ← /0; G ← /0 ▷ Initialize candidate list
+▷ Phase 1: Global Visibility Ranking
+2: for all gk ∈ V global do
+3: vcount ← ∑i∈N vi,k
+4: if vcount < N then ▷ Identify occluded grids in V global
+5: G ← G ∪ {gk}
+6: end if
+7: end for
+8: G ← sort G by vcount ascending ▷ Prioritize lowest visibility
+▷ Phase 2: Transmitter Selection
+9: Fi ← /0, ∀i ∈ N ▷ Initialize feature sets
+10: for all gk ∈ G do
+11: Ik ← {i | vi,k = 1} ▷ Potential transmitters
+12: i∗ ← argmaxi∈Ik (confidencei,k) ▷ Select most confident observer
+13: if (|Fi∗ | + 1) · β ≤ ResourceBudget(i∗) then
+14: Fi∗ ← Fi∗ ∪ {gk}
+15: else
+16: Evaluate next best candidate in Ik
+17: end if
+18: end for
+▷ Phase 3: Transmission Assignment
+19: for all i ∈ N s.t. Fi ̸= /0 do
+20: Bi ← ALLOCATERBS(H , Fi)
+21: ▷ Enforces Bi ∩ B j = /0 and Bi ∩ Hi = /0
+22: S ← S ∪ {(i, Fi, Bi)}
+23: UPDATEDECISIONRECORD(H , S )
+24: end for
+25: return S
+27
+
+=== PAGE 37 ===
+We now describe the procedure (see Algorithm 1) in three phases:
+• Phase 1: Global Visibility Ranking. The scheduler scans V global to identify grids that
+are occluded for the majority of participants. For each grid gk, the scheduler calculates the
+visibility count ∑i∈N vi,k. It then generates a candidate grid list G by ranking these grids
+in ascending order of their visibility count. Grids with the lowest visibility are prioritized
+for sharing, as they represent the most critical information gaps for the participant group.
+• Phase 2: Transmitter Selection. For each grid gk ∈ G , the scheduler identifies the set of
+potential transmitters Ik = {i | vi,k = 1} who have visibility into this grid. The scheduler
+selects the participant i ∈ Ik with the highest confidence score for grid gk to be the trans-
+mitter. To avoid triggering silence periods, the scheduler must prevent over-saturation of
+a single participant’s transmission budget. Hence, the scheduler monitors the size of the
+transmitting feature set for each participant. If adding another grid to Fi would exceed the
+participant’s available resources budget, the scheduler evaluates the next best candidate in
+Ik. This results in a set of instructions (i, Fi).
+• Phase 3: Transmission Assignment. In the final phase, the scheduler allocates RBs to the
+data assignments (i, Fi). Utilizing the previous decision history from the decision records,
+the scheduler opportunistically allocates a specific set of available RBs Bi to carry data.
+This allocation strictly enforces the collision-free condition by ensuring assigned RBs are
+mutually exclusive (Bi ∩ B j = /0). Furthermore, it considers silence period constraint by
+ensuring the current assignment does not overlap with recently assigned RBs Bi ∩ Hi = /0.
+This phase yields the final decision S .
+4.4 The Perception Stack
+In Section §4.2, we briefly introduced the visibility map and the metadata needed for the
+scheduler. In this section, we introduce R’CV2X’s perception stack, explain the details
+28
+
+=== PAGE 38 ===
+Features
+Extraction
+Visibility
+Detection Scheduler
+Spatial Features Padding
+Point Cloud
+Sender
+Decision
+Metadata
+Objects
+Detection
+Features
+Fusion
+Detection Results
+Receiver Data Extraction
+Sender Features
+Visible Features
+Padding Features
+Receiver Features
+Figure 4.3: Perception stack overview
+of extracting that information, and executing feature fusion for cooperative perception.
+Fig. 4.3 shows an overview of the perception stack. From the sender’s perspective, the
+perception stack begins with Feature Extraction, where raw LiDAR point cloud data are
+converted into a compact feature map representation. Next, Visibility Detection identifies
+visible grids from the feature map and generates the corresponding visibility map. The
+visibility map is embedded in the metadata and sent to the scheduler. Upon receiving the
+scheduling decision, the sender follows the decision to transmit the corresponding features
+with certain levels of spatial padding to compensate for the latency and objects’ motion.
+With padded features, recipients perform Feature Fusion and Object Detection to generate
+the 3D detection boxes.
+Feature Extraction. R’CV2X encodes raw 3D sensor data into a compact 2D feature
+map of size H ×W . Each grid in the map corresponds to a 0.8m × 0.8m area. Each grid
+possesses a corresponding intermediate feature vector fi,k, which is a C-dimensional vector.
+Exploiting the inherent sparsity of object-relevant data (§3.4), we further reduce the size by
+29
+
+=== PAGE 39 ===
+applying a 2D auto-encoder. This achieves a 64× channel compression ratio with negligible
+degradation in downstream detection accuracy [11].
+Visibility Detection. As defined earlier (§4.2), R’CV2X leverages the classification con-
+fidence score from the object detection backbone to decide which grids are visible with
+minimum latency overhead. The model computes a confidence score si,k to indicate the
+likelihood of whether a grid gk in the feature map belongs to a specific object class. A grid
+is considered visible (vi,k = 1) if si,k > τ, where τ is a confidence threshold defined by the
+detection head. Consequently, each grid in the visibility map is associated with both its
+extracted features and visibility status.
+Spatial Features Padding and Extraction. Scheduling decisions are derived from the
+visibility map of the previous frame at t − 1, while the actual data transmission occurs in
+frame t. This temporal gap, combined with vehicle mobility, can lead to spatial misalign-
+ment where the coordinates of a dynamic object shift between the scheduling decision and
+transmission. For instance, in a typical intersection scenario, a vehicle traveling at 15 m/s
+(≈ 35 mph) moves approximately 1.5 m over a 100 ms selection window. Given a grid
+resolution of 0.8 m2, this misalignment can correspond to roughly two grid cells. To com-
+pensate for the motion during this temporal delay, R’CV2X implements a configurable
+spatial features padding. The scheduler assigns a padding level, r ∈ N≥0, to each deci-
+sion. A level of r = 0 implies no padding is enabled. For r > 0, the scheduling decision
+for a target grid (x,y) is expanded to include its r-hop neighborhood, covering the region
+[x − r,x + r] × [y − r,y + r]. In the above example, a small padding level (e.g., r = 2) is
+sufficient to ensure the moving object remains captured within the transmission.
+Feature Fusion. Each grid in the feature map spatially aligns with a distinct physical
+location. However, the same physical location may correspond to different grid indices
+in different vehicles’ feature maps. Upon receiving features from other participants, the
+30
+
+=== PAGE 40 ===
+receiver first transforms the feature positions to its own local coordinate space. Using the
+geometric information from the GNSS and IMU, the receiver can calculate the perspective
+transformation matrix between the sender and itself. If a received feature falls within the
+receiver’s sensor range, the receiver fuses it with the corresponding local feature by taking
+the element-wise maximum. This design relies on the scheduler’s guarantee that shared
+data always possesses a higher confidence score. Transformed features that fall outside the
+receiver’s sensor range are discarded.
+Object Detection. For the final detection stage, R’CV2X employs the standard Single
+Shot Detector (SSD) head from the PointPillars [34]. The fused 2D feature map is pro-
+cessed via 2D convolutions to regress 3D bounding boxes. We apply Non-Maximum Sup-
+pression (NMS) to filter overlapping predictions and generate the final set of detected ob-
+jects.
+31
+
+=== PAGE 41 ===
+Chapter 5
+Implementation & Evaluation
+5.1 Implementation
+R’CV2X prototype consists of 14,7k lines of Python code, the core system components in-
+clude the centralized data-network joint scheduler and the complete perception stack. We
+also developed a custom UDP-based broadcast protocol and leveraged Qualcomm acme
+toolkit to facilitate data sharing over PC5 direct communication in order to support inte-
+grating with commercial C-V2X radio. Due to the closed-source nature of the commercial
+radio’s firmware, user-space applications cannot explicitly select RBs for transmission. To
+realize R’CV2X’s network scheduling on this restricted hardware, we fix the data payload
+size to 2,100 bytes (except metadata), which forces the radio to occupy all available RBs
+within a single subframe, allowing the scheduler to operate RB selections in the temporal
+domain. Nevertheless, manufacturers with advanced access to the chip API source code
+can easily apply R’CV2X to the frequency domain. The restrictions do not change the
+observations and conclusions drawn from the prototype.
+To evaluate the R’CV2X prototype, we built a hardware-in-the-loop testbed at a real-
+world outdoor intersection, as shown in Fig. 5.1. The testbed consists of four distributed
+C-V2X nodes deployed at different locations around the intersection. Three nodes are vis-
+ible in Fig. 5.1; the fourth node is placed at the camera location from which the photo
+is taken. Each node consists of a C-V2X radio connected with a laptop and a GNSS an-
+tenna. The laptop is equipped with an Intel Core i7-13620H, an NVIDIA RTX 4060 GPU
+(8GB VRAM), and 32 GB of memory, and runs Ubuntu 22.04 LTS with PyTorch 1.13.1
+and CUDA 11.7. Each laptop controls its attached radio, runs the R’CV2X prototype,
+32
+
+=== PAGE 42 ===
+Testbed Node
+C-V2X Radio
+ USRP
+Figure 5.1: Hardware in-the-loop Testbed
+and collects traces for evaluation. For C-V2X direct communication, we use Cohda MK6
+radios [31], which support 3GPP Release 15 C-V2X standards [3]. Each radio acts as a
+transceiver, and the number of active radios corresponds to the number of vehicles in the
+evaluated scenario. Each radio is equipped with a 5 dBi antenna and transmits at 20 dBm.
+Unless otherwise specified, all radios use event-flow mode with 20 MHz bandwidth. All
+C-V2X radios are synchronized via the GNSS timing signal. The local clock of each laptop
+is then synchronized to the C-V2X radio through PTP [43], ensuring that all laptops share
+a common time reference for trace collection and latency measurement. We also deploy a
+USRP B210 to monitor the C-V2X channel status during the experiments. For the coordi-
+nator choice, we designate the vehicle with the lowest identifier number in each scenario as
+the coordinator. We reuse the same baselines, datasets, and metrics used in our preliminary
+study.
+5.2 End-to-end Performance
+We measure the perception performance of R’CV2X and baselines under different net-
+work conditions, from constrained C-V2X network to unlimited network. The results are
+33
+
+=== PAGE 43 ===
+100 101 102
+Throughput (Mbps)
+0
+20
+40
+60
+80
+100AP Gain (%)
+Beyond C-V2X capacity
+No Fusion
+Naive
+UniSense
+Autocast
+EMP
+RCV2X
+Figure 5.2: AP Gain under different throughput budgets
+summarized in Fig. 5.2 and Fig. 5.3. Table 3.1 summarizes the numbers shown in Fig. 5.3.
+Feasible Performance under C-V2X. As illustrated in Fig. 5.2, most systems show only
+marginal improvement over the NoFusion baseline when operating under the extreme through-
+put constraints of C-V2X direct communication (the non-shaded region), ranging from
+0.34% to 9.08%. In contrast, R’CV2X achieves an overall performance gain of 44.29%
+under the constrained C-V2X condition, which is 5× higher than the compared baselines.
+This difference is further clarified in Fig. 5.3, which compares the AP gain and through-
+put under unlimited network versus under C-V2X direct communication for each system.
+While existing systems. such as UniSense, requiring a throughput that significantly ex-
+ceeds the C-V2X direct communication capacity (often by an order of magnitude), only
+R’CV2X stays within the C-V2X throughput limits. R’CV2X eliminates redundant data
+and fully utilizes the channel by leveraging the centralized data-network joint scheduler,
+which prioritizes the transmission of the most important features and mitigates transmis-
+sion collisions and silence periods.
+34
+
+=== PAGE 44 ===
+Naive EMP AutocastUniSense R'CV2X
+Systems
+0
+50
+100AP Gain (%)
+C-V2X Unlimited
+(a) AP Gain
+Naive EMP AutocastUniSense R'CV2X
+Systems
+1
+10
+100Throughput (Mbps)
+C-V2X Unlimited (b) Throughput
+Figure 5.3: AP gain, throughput in C-V2X/unlimited network
+Performance beyond C-V2X Capacity. Although R’CV2X is designed for constrained
+C-V2X direct communication, it is not limited to constraint network. When better network
+is available, R’CV2X can transmit additional spatial padding features and further improve
+perception accuracy. As shown in Fig. 5.2, R’CV2X continues to improve beyond the
+C-V2X feasible region, outperform all compared baselines except Naive and reaches a
+maximum AP gain of 77.14% under the unlimited network condition. We observe that
+R’CV2X’s performance does not monotonically increase with larger spatial padding. Ex-
+cessive padding may introduce weakly related neighboring features that pollutes ego ve-
+hicle local observations during fusion, slightly reducing detection accuracy, indicating the
+need for better feature fusion strategies. We further analyze this sensitivity to padding
+level in Sec §5.4. Notably, EMP does not outperform R’CV2X even under unlimited net-
+work condition, achieving a 36.39% gain. This is because EMP prioritizes transmitting
+non-overlapping regions, while occlusions often occur within overlapping areas where ad-
+ditional observations from other vehicles are still necessary.
+35
+
+=== PAGE 45 ===
+5.3 Benefits of Joint Scheduler
+We conduct an ablation study to quantify the benefits of the content-aware joint scheduler
+in R’CV2X. Specifically, we evaluate the system with and without the scheduler to isolate
+its impact on both perception performance, network reliability and channel utilization. We
+compare R’CV2X against a No Scheduling (No Sched.) baseline, where each vehicle
+independently selects high-confidence features and transmits them without the scheduler’s
+coordination. In contrast, vehicles in R’CV2X strictly follow the scheduler’s decisions on
+which features to share and when to transmit. For a fair comparison, we set the spatial
+padding level of R’CV2X to level 0 (see §4.4), maintaining the same setup as the No
+Sched. baseline.
+Perception Performance. We first evaluate the perception performance with and without
+scheduler under different number of vehicles. Fig. 5.4 compares the average AP gain of all
+participated vehicles under different number of vehicles. Across all scenarios, R’CV2X
+consistently achieves up to a 3× higher AP gain compared to No Sched. baseline. This
+improvement comes from the scheduler’s ability to prioritize globally informative features
+while eliminating redundant data transmissions. In contrast, the No Sched. baseline wastes
+limited network resources on overlapping observations, reducing the effectiveness of co-
+operative perception. These results demonstrate that a centralized scheduler is critical for
+maximizing perception performance under constrained network.
+Network Reliability. We next evaluate network reliability using packet loss rate, as shown
+in Fig. 5.5. Even with only two vehicles, the No Sched. baseline suffers a PLR of 10.1%
+because vehicles blindly burst redundant data, which triggers silence periods and leads to
+transmission collisions. As the number of transmitters increasing, the baseline’s reliability
+degrades severely due to the severe channel contention, reaching a PLR of 20.3% with three
+vehicles and 25.5% with four. With the help of the scheduler to coordinate the transmis-
+36
+
+=== PAGE 46 ===
+2 3 4
+Number of Vehicles
+0
+10
+20
+30
+40Avg. AP Gain (%)
+15.3
+9.8
+14.4
+31.1 28.9 32.4
+No Sched. R'CV2X
+Figure 5.4: Average AP gain
+2 3 4
+Number of Vehicles
+0
+10
+20
+30Packet Loss Rate (%)
+10.1
+20.3
+25.5
+5.6
+8.4
+No Sched.
+R'CV2X Figure 5.5: Average PLR
+sion, collision can be significantly mitigated, lowering the PLR from 20.3% to 5.6% with
+three vehicles and from 25.5% to 8.4% with four vehicles. These results demonstrate that
+centralized scheduling is essential for maintaining reliable communication as the system
+scales. While R’CV2X’s theoretically guarantees a collision-free schedule, the empirical
+PLR does not quite reach 0%. This gap comes from a hardware limitation in the commer-
+cial C-V2X radios: the radio firmware does not allow user-space applications to control the
+precise timing of transmission. Instead, it allows only random transmissions within a 20 ms
+window upon packet arrival, occasionally causing unintended transmission overlaps. With
+lower-level firmware access to support finer transmission control, R’CV2X would fully
+realize its theoretical near-zero PLR.
+Channel Utilization. To further analyze channel status, we evaluate a stressed four-vehicle
+scenario with a spatial padding level 5. Results are shown in Fig. 5.6 and Table 5.1. With-
+out scheduling, the lack of global coordination causes severe transmission collisions. At
+the same time, the system suffers from poor channel utilization due to the silence period,
+where multiple vehicles may stop transmitting simultaneously while the channel remains
+idle. This leads to an extreme PLR of 91.16%. In contrast, R’CV2X proactively resolves
+this bottleneck and lowers the PLR to 19.31%, an over 4× improvement compared to the
+37
+
+=== PAGE 47 ===
+Table 5.1: Channel occupancy and average PLR
+Metric No Scheduler R’CV2X
+Data Volume (MB) 33.64 4.18
+Channel Occupancy (%) 8.93 11.57
+Packet Loss Rate (%) 91.16 19.31
+Silence PeriodCollisions Collisions
+0 10 20 30 40 50 60 70 80 90 100
+Message Count
+TX 4
+TX 3
+TX 2
+TX 1Transmitters
+Received Loss
+Eliminating Silence PeriodSched. Start
+0 10 20 30 40 50 60 70 80 90 100
+Message Count
+TX 4
+TX 3
+TX 2
+TX 1Transmitters
+Received Loss
+Figure 5.6: Channel Status Comparison. Upper: No Scheduler. Lower: R’CV2X.
+baseline. First, by intelligently selecting the most imporant features, R’CV2X drastically
+reduces the raw volume of data required for transmission to just 12% of the baseline’s de-
+mand. Second, despite this massive reduction in application payload, R’CV2X actually
+reaches a higher channel utilization of 11.57% due to the mitigation to transmission colli-
+sions and silence periods. The observed 11.57% utilization is primarily an artifact of our
+four-radio testbed, which inherently bounds the available pool of important features. In
+denser deployments with more participants, R’CV2X will naturally drive channel utiliza-
+tion much higher than No Sched. baseline. We also report the actual over-the-air packet
+transmission traces within consecutive frames. Without scheduling, the majority of pack-
+ets are either lost to collisions or dropped by the transmitter due to silence periods. With
+R’CV2X, packets are efficiently delivered according to the schedule; the remaining small
+fraction of losses stems from the random transmissions of the radio as discussed previously.
+38
+
+=== PAGE 48 ===
+5.4 Sensitivity Analysis
+In this section, we evaluate the sensitivity of R’CV2X under different impacting factors.
+Our analysis focuses on the impact of number of participated vehicles, varying data spatial
+padding levels and minimal helper distances. These experiments aim to investigate the
+operational boundaries of R’CV2X and provide insights for optimal settings in different
+scenarios.
+Scalability. The number of vehicles involved in cooperative perception will affect the
+scheduling results. As more vehicles join, the global visibility map changes, which directly
+affects the visibility voting results and therefore affects the scheduling decisions. To study
+scalability, we evaluate R’CV2X with different numbers of vehicles in the same scenario,
+as shown in Fig. 5.7. With two vehicles, Vehicle 2 (V2) achieves a 26.2% AP gain. As
+more vehicles join, the new participated vehicles also gain benefits, such as a 32.5% gain
+for Vehicle 3 (V3) and a 33.6% gain for Vehicle 4 (V4). Importantly, these gains do not
+reduce the performance of vehicles already in the system. V2 even continues to improve
+slightly as more vehicles join, benefiting from richer and more diverse observations. Over-
+all, these results show that R’CV2X can scale to more vehicles while delivering cumulative
+perception performance improvements.
+Helper Distance and Perception Range. Helper distance is the physical distance between
+a vehicle that shares perception data (the helper) and the receiving vehicle (the ego vehi-
+cle). This distance is important because shared data are only useful if they fall within the
+perception range of the ego vehicle. Data shared from faraway helpers is less likely to con-
+tribute to the ego vehicle’s perception improvement. To evaluate this effect, we measure
+the AP gain under different helper distance thresholds. Specifically, We gradually increase
+the minimum allowed helper distance from 0 m to 100 m in steps of 20 m, and only in-
+clude helpers beyond each threshold. The results are shown in Fig. 5.8. We observe that
+39
+
+=== PAGE 49 ===
+2 3 4
+Number of Vehicles
+0
+10
+20
+30
+40AP Gain (%)
+26.2
+34.4 34.9 32.3 32.533.6
+V2 V3 V4
+Figure 5.7: AP gain under different number
+of vehicles.
+0 20 40 60 80 100
+Minimal Helper Distance (m)
+0
+10
+20
+30
+40AP Gain (%) 
+37.6 38.9
+32.5
+21.2
+24.3
+8.9
+Figure 5.8: AP gain under different helper
+distances.
+the largest performance gain comes from helpers located from 20 m to 40 m of the ego
+vehicle, providing 38.9% improvement. As helpers get farther away, the benefit starts de-
+creasing. When helpers are more than 100 m away, the gain drops to only 8.9%, as a large
+portion of the shared data fall outside the ego vehicle’s perception range. These results
+show that R’CV2X works best when using nearby vehicles to resolve occlusions, while
+distant helpers provide limited benefit.
+Spatial Padding for Motion Compensation. As an asynchronous system, R’CV2X gen-
+erates scheduling decisions based on the most recent prior frame. Consequently, high ve-
+hicle mobility may lead to a spatial misalignment between the scheduled features and the
+actual object in the current frame. To mitigate this effect, R’CV2X supports data spatial
+padding that transmits a neighborhood of adjacent features around each scheduled fea-
+tures. To evaluate the efficiency of spatial padding and the communication overhead, we
+measure the AP gain and packet loss rate across varying spatial padding levels. The re-
+sults are illustrated in Fig. 5.9 and Fig. 5.10. Our findings indicate that spatial padding
+indeed helps to improve perception performance. Specifically, at spatial padding level 2,
+R’CV2X achieves 37.96% AP gain under four participated vehicles scenario. However,
+40
+
+=== PAGE 50 ===
+1 2 3 4
+Spatial Padding Level
+0
+20
+40AP Gain (%)
+2 Vehicles
+3 Vehicles
+4 Vehicles
+Figure 5.9: AP gain with various spatial
+padding
+1 2 3 4
+Spatial Padding Level
+0
+10
+20Packet Loss Rate (%)
+2 Vehicles
+3 Vehicles
+4 Vehicles
+Figure 5.10: PLR with various spatial
+padding
+spatial padding is not always beneficial. As spatial padding level increases further, percep-
+tion performance begins to degrade. This degradation is primarily caused by increasing
+communication overhead, leading to increased packet loss rate. Similar to §6.3, since
+R’CV2X is operating at application layer, it cannot control the radio to send data at an
+exact designated time, leading to unintended transmission overlaps. As the data payload
+increases with higher spatial padding level, the likelihood of these overlaps and subsequent
+transmission collisions rises sharply. These results underscore a fundamental trade-off be-
+tween spatial padding levels for mobility resilience and network resource utilization.
+5.5 End-to-end Latency and Overhead
+We measure the end-to-end latency of R’CV2X with a detailed breakdown, as shown in
+Fig. 5.11. The figure distinguishes between sequential stages, which directly contribute
+to the end-to-end pipeline latency, and parallel stages, which process in the background
+in preparation for the next frame (e.g., scheduling). Overall, the end-to-end latency of
+R’CV2X is 67.3 ms, remaining well below the 100 ms cooperative perception maximum
+acceptable latency.
+The main sequential pipeline consists of pre-processing, C-V2X transmission, infer-
+41
+
+=== PAGE 51 ===
+0 20 40 60 80 100 120
+Time (ms)
+Pre-processing
+Transmission
+Inference
+Post-processing
+Scheduling
+Queuing
+10.0 ms
+1.4 ms
+5.6 ms
+21.2 ms
+26.3 ms
+2.8 ms
+Frame NFrame N-1
+Sequential stage Parallel stage
+Figure 5.11: Latency breakdown of R’CV2X
+ence, and post-processing. Among these components, application-layer processing dom-
+inates the latency, with pre-processing, inference, and post-processing taking 10.0 ms,
+5.6 ms, and 21.2 ms, respectively. These stages are primarily computation-bound and can
+be further reduced with more optimized implementations or higher-capacity GPUs. The
+communication path is separated into radio queuing and packet transmission. Radio queu-
+ing takes 26.3 ms, reflecting the time spent waiting for the C-V2X radio to access available
+transmission opportunities. In contrast, the actual C-V2X transmission stage takes only
+1.4 ms after the packet is scheduled for delivery. This breakdown shows that the dominant
+communication cost comes from radio access delay rather than packet transmission itself.
+As discussed earlier, this is an artifact due to closed-source firmware from the commercial
+radios, which can be mitigated if built into the chip with low-level direct control.
+The explicit overhead introduced by the R’CV2X scheduler is lightweight. Scheduling
+takes only 2.8 ms per selection window and runs in parallel with the radio queuing stage.
+Therefore, it does not add directly to the end-to-end pipeline latency. This highlights a fa-
+vorable trade-off: R’CV2X improves both perception performance and network efficiency
+while introducing only millisecond-level scheduling overhead.
+42
+
+=== PAGE 52 ===
+Chapter 6
+Conclusion
+In this thesis, we present R’CV2X, an application-network co-design that enables bandwidth-
+efficient cooperative perception. By leveraging a centralized, visibility-based content-
+aware joint scheduler to prioritize the most informative features and explicitly orchestrate
+transmissions, R’CV2X mitigates transmission collisions and silence periods. Extensive
+evaluations using commercial C-V2X demonstrate that R’CV2X reduces bandwidth de-
+mand to 0.16 Mbps, achieving a 67–461× reduction over SoTA methods, while delivering
+35.21%–43.95% higher perception gains. Furthermore, it cuts the packet loss rate from
+25.5% to 8.4% while maintaining a lightweight 67.3 ms end-to-end latency with only 2 ms
+of scheduling overhead.
+43
+
+=== PAGE 53 ===
+Bibliography
+[1] Chao Xiang, Chen Feng, Xiaopo Xie, Botian Shi, Hao Lu, Yisheng Lv, Mingchuan
+Yang, and Zhendong Niu. Multi-sensor fusion and cooperative perception for au-
+tonomous driving: A review. IEEE Intelligent Transportation Systems Magazine,
+15(5):36–58, 2023.
+[2] 3GPP. Enhancement of 3gpp support for v2x scenarios;stage 1. Techinical Specifica-
+tion (TS) 22.186, 2019. version 16.2.0.
+[3] 3GPP. Architecture enhancements for v2x services. Technical Specification (TS)
+23.285, 2019. version 15.4.0.
+[4] Saving lives with connectivity: National v2x deployment plan. https:
+//www.its.dot.gov/research_areas/emerging_tech/pdf/Accelerate_
+V2X_Deployment_final.pdf.
+[5] Ruoshen Mo, Bo Wu, Zhaowei Tan, and Hang Qiu. See-v2x: C-v2x direct commu-
+nication dataset: An application-centric approach. In Proceedings of the 23rd ACM
+Conference on Embedded Networked Sensor Systems, SenSys ’25, 2025.
+[6] 5GAA. C-v2x use cases and service level re-
+quirements volume ii, 2021. https://5gaa.org/
+c-v2x-use-cases-and-service-level-requirements-volume-ii/, Last
+accessed: Sept 20, 2024.
+[7] Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming-Hsuan Yang, and Jiaqi Ma.
+V2x-vit: Vehicle-to-everything cooperative perception with vision transformer. In
+Computer Vision – ECCV 2022: 17th European Conference, Tel Aviv, Israel, October
+23–27, 2022, Proceedings, Part XXXIX, page 107–124, Berlin, Heidelberg, 2022.
+Springer-Verlag.
+[8] Runsheng Xu, Zhengzhong Tu, Hao Xiang, Wei Shao, Bolei Zhou, and Jiaqi Ma.
+Cobevt: Cooperative bird’s eye view semantic segmentation with sparse transformers.
+In Conference on Robot Learning (CoRL), 2022.
+[9] Qingzhao Zhang, Xumiao Zhang, Ruiyang Zhu, Fan Bai, Mohammad Naserian, and
+Z Morley Mao. Robust real-time multi-vehicle collaboration on asynchronous sen-
+sors. In Proceedings of the 29th Annual International Conference on Mobile Com-
+puting and Networking, pages 1–15, 2023.
+[10] Ruiyang Zhu, Minkyoung Cho, Shuqing Zeng, Fan Bai, and Z. Morley Mao. Scor-
+pion: Robust spatial-temporal collaborative perception model on lossy wireless net-
+work. In 2025 IEEE/RSJ International Conference on Intelligent Robots and Systems
+(IROS), pages 14194–14201, 2025.
+44
+
+=== PAGE 54 ===
+[11] Runsheng Xu, Hao Xiang, Xin Xia, Xu Han, Jinlong Li, and Jiaqi Ma. Opv2v: An
+open benchmark dataset and fusion pipeline for perception with vehicle-to-vehicle
+communication. In 2022 International Conference on Robotics and Automation
+(ICRA), pages 2583–2589, 2022.
+[12] Runsheng Xu, Xin Xia, Jinlong Li, Hanzhao Li, Shuo Zhang, Zhengzhong Tu,
+Zonglin Meng, Hao Xiang, Xiaoyu Dong, Rui Song, Hongkai Yu, Bolei Zhou, and Ji-
+aqi Ma. V2v4real: A real-world large-scale dataset for vehicle-to-vehicle cooperative
+perception. In The IEEE/CVF Computer Vision and Pattern Recognition Conference
+(CVPR), 2023.
+[13] Haibao Yu, Yizhen Luo, Mao Shu, Yiyi Huo, Zebang Yang, Yifeng Shi, Zhenglong
+Guo, Hanyu Li, Xing Hu, Jirui Yuan, and Zaiqing Nie. Dair-v2x: A large-scale
+dataset for vehicle-infrastructure cooperative 3d object detection. In Proceedings
+of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages
+21361–21370, 2022.
+[14] Walter Zimmer, Gerhard Arya Wardana, Suren Sritharan, Xingcheng Zhou, Rui
+Song, and Alois C. Knoll. Tumtraf v2x cooperative perception dataset. In 2024
+IEEE/CVF International Conference on Computer Vision and Pattern Recognition
+(CVPR). IEEE/CVF, 2024.
+[15] 3GPP. Overall description of radio access network (ran) aspects for vehicle-to-
+everything (v2x) based on lte and nr. Techinical Specification (TS) 37.985, 2022.
+version 16.1.0.
+[16] C-V2X Technical Committee. Sae j3161: LTE vehicle-to-everything (LTE-V2X) de-
+ployment profiles and radio parameters for single radio channel multi-service coexis-
+tence. Technical report, SAE International, 400 Commonwealth Drive, Warrendale,
+PA, United States, 2022.
+[17] Zhaoliang Zheng, Xin Xia, Letian Gao, Hao Xiang, and Jiaqi Ma. Cooperfuse: A
+real-time cooperative perception fusion framework. In 2024 IEEE Intelligent Vehicles
+Symposium (IV), pages 533–538, 2024.
+[18] Advanced Applications Technical Committee. Sae j3224: V2X sensor-sharing for
+cooperative and automated driving. Technical report, SAE International, 400 Com-
+monwealth Drive, Warrendale, PA, United States, 2022.
+[19] Qi Chen, Sihai Tang, Qing Yang, and Song Fu. Cooper: Cooperative perception
+for connected autonomous vehicles based on 3d point clouds. In 2019 IEEE 39th
+International Conference on Distributed Computing Systems (ICDCS), pages 514–
+524, 2019.
+45
+
+=== PAGE 55 ===
+[20] Xumiao Zhang, Anlan Zhang, Jiachen Sun, Xiao Zhu, Y. Ethan Guo, Feng Qian,
+and Z. Morley Mao. Emp: edge-assisted multi-vehicle perception. In Proceedings
+of the 27th Annual International Conference on Mobile Computing and Networking,
+MobiCom ’21, page 545–558, New York, NY, USA, 2021. Association for Computing
+Machinery.
+[21] Hang Qiu, Po-Han Huang, Namo Asavisanu, Xiaochen Liu, Konstantinos Psounis,
+and Ramesh Govindan. Autocast: scalable infrastructure-less cooperative percep-
+tion for distributed collaborative driving. In Proceedings of the 20th Annual Interna-
+tional Conference on Mobile Systems, Applications and Services, MobiSys ’22, page
+128–141, New York, NY, USA, 2022. Association for Computing Machinery.
+[22] Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming-Hsuan Yang, and Jiaqi Ma.
+V2x-vit: Vehicle-to-everything cooperative perception with vision transformer. In
+Computer Vision – ECCV 2022: 17th European Conference, Tel Aviv, Israel, October
+23–27, 2022, Proceedings, Part XXXIX, page 107–124, Berlin, Heidelberg, 2022.
+Springer-Verlag.
+[23] Yunshuang Yuan, Hao Cheng, and Monika Sester. Keypoints-based deep feature fu-
+sion for cooperative vehicle detection of autonomous driving. IEEE Robotics and
+Automation Letters, 7(2):3054–3061, 2022.
+[24] Haojie Ren, Wuyang Zhang, Shuyao Shi, Xinran Zhang, Lu Zhang, and Yanyong
+Zhang. UniSense: Spatial-Uncertainty-Aware Collaborative Sensing for Autonomous
+Driving, page 459–472. Association for Computing Machinery, New York, NY, USA,
+2025.
+[25] Federal Communications Commission et al. Fcc modernizes 5.9 ghz band to improve
+wi-fi and automotive safety, 2020.
+[26] 3GPP. Radio resource control (rrc); protocol specification. Techinical Specification
+(TS) 38.331, 2022. version 16.7.0.
+[27] 3GPP. Nr; medium access control (mac) protocol specification. Techinical Specifica-
+tion (TS) 38.321, 2020. version 16.1.0.
+[28] 3GPP. Nr; physical channels and modulation. Techinical Specification (TS) 38.211,
+2022. version 16.10.0.
+[29] Mario H. Castañeda Garcia, Alejandro Molina-Galan, Mate Boban, Javier Gozalvez,
+Baldomero Coll-Perales, Taylan ¸Sahin, and Apostolos Kousaridas. A tutorial on 5g nr
+v2x communications. IEEE Communications Surveys & Tutorials, 23(3):1972–2026,
+2021.
+[30] SAE International. SAE J2725: V2X Communications Message Set Dictionary. SAE
+Standard J2735_202409, SAE International, sep 2024.
+46
+
+=== PAGE 56 ===
+[31] Cohda wireless mk6. https://www.cohdawireless.com/solutions/mk6/.
+[32] Ettus usrp b210. https://www.ettus.com/all-products/ub210-kit/.
+[33] Waqar Anwar, Norman Franchi, and Gerhard Fettweis. Physical layer evaluation
+of v2x communications technologies: 5g nr-v2x, lte-v2x, ieee 802.11bd, and ieee
+802.11p. In 2019 IEEE 90th Vehicular Technology Conference (VTC2019-Fall), pages
+1–7, 2019.
+[34] Alex H Lang, Sourabh Vora, Holger Caesar, Lubing Zhou, Jiong Yang, and Oscar
+Beijbom. Pointpillars: Fast encoders for object detection from point clouds. In Pro-
+ceedings of the IEEE/CVF conference on computer vision and pattern recognition,
+pages 12697–12705, 2019.
+[35] C-v2x performance assessment project. https://www.campllc.org/project-cellular-
+v2x-device-to-device-communication-c-v2x/.
+[36] Martin Ester, Hans-Peter Kriegel, Jörg Sander, and Xiaowei Xu. A density-based al-
+gorithm for discovering clusters in large spatial databases with noise. In Proceedings
+of the Second International Conference on Knowledge Discovery and Data Mining,
+KDD’96, page 226–231. AAAI Press, 1996.
+[37] Mirjeta Alinci, Evjola Spaho, Algenti Lala, and Vladi Kolici. Clustering algorithms
+in manets: A review. In 2015 ninth international conference on complex, intelligent,
+and software intensive systems, pages 330–335. IEEE, 2015.
+[38] Alan D Amis, Ravi Prakash, Thai HP Vuong, and Dung T Huynh. Max-min d-cluster
+formation in wireless ad hoc networks. In Proceedings IEEE INFOCOM 2000. Con-
+ference on Computer Communications. Nineteenth Annual Joint Conference of the
+IEEE Computer and Communications Societies (Cat. No. 00CH37064), volume 1,
+pages 32–41. IEEE, 2000.
+[39] Inn Inn Er and Winston Khoon Guan Seah. Mobility-based d-hop clustering algorithm
+for mobile ad hoc networks. In 2004 IEEE Wireless Communications and Networking
+Conference (IEEE Cat. No. 04TH8733), volume 4, pages 2359–2364. IEEE, 2004.
+[40] Minming Ni, Zhangdui Zhong, and Dongmei Zhao. Mpbc: A mobility prediction-
+based clustering scheme for ad hoc networks. IEEE Transactions on Vehicular Tech-
+nology, 60(9):4549–4559, 2011.
+[41] Madhvi Saxena, Neelam Phate, KJ Mathai, and MA Rizvi. Clustering based en-
+ergy efficient algorithm using max-heap tree for manet. In 2014 Fourth International
+Conference on Communication Systems and Network Technologies, pages 123–127.
+IEEE, 2014.
+47
+
+=== PAGE 57 ===
+[42] Martin Moser, Dusan P Jokanovic, and Norio Shiratori. An algorithm for the multidi-
+mensional multiple-choice knapsack problem. IEICE transactions on fundamentals
+of electronics, communications and computer sciences, 80(3):582–589, 1997.
+[43] LinuxPTP Project. Linux PTP Project. https://linuxptp.nwtime.org/, 2026.
+Implementation of the Precision Time Protocol (PTP), IEEE 1588, for Linux.
+48

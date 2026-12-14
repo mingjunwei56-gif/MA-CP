@@ -1,0 +1,19 @@
+Step 37: connect deterministic TB erasure to existing application recovery
+Release: releases/tb_recovery_c9
+Result: runs/channel09_tb_recovery/result.json
+
+Two unit tests cover eight profile/fault combinations (TBS161 and421).
+Clean: two snapshots exact, no retries, two receiver cache commits.
+First data TB loss: incomplete datagram -> incomplete application message
+-> no ACK -> timeout retransmission -> exact recovery; one retry.
+First ACK TB loss: application commits once, sender retries, receiver
+recognizes duplicate and re-ACKs without a second commit; one retry.
+Persistent data TB loss: three attempts, zero commits/verified snapshots,
+pending retained and attempt limit reported. No false success.
+
+Both forward feature messages and reverse ACKs use C8 TB packing. Existing
+CI01 cache/feedback and UF01 fragmentation code is reused without edits.
+Attempted padded MAC bytes include erased transmissions and ACK attempts.
+Virtual timeout and deterministic loss are diagnostic fixtures, not measured
+channel characteristics. No sockets, physical delay, HARQ or AP evaluated.
+No remote synchronization verified for this new release.

@@ -1,0 +1,11 @@
+{
+  "status": "SPATIAL_PROBE_LOCAL_VALIDATION_OK",
+  "synthetic_tests_passed": 6,
+  "recorded_agent_frames": 20,
+  "heldout_target_training_isolation_test": "PASS",
+  "shared_bias_failure_case_test": "PASS",
+  "online_decision_changed": false,
+  "threshold_selected": false,
+  "network_training": false,
+  "AP_evaluated": false
+}

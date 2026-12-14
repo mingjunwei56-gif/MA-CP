@@ -1,0 +1,65 @@
+{
+  "schema": "user-reported-selection-alignment-smoke-v1",
+  "recorded_date": "2026-12-07",
+  "evidence_source": "User-pasted server console; complete remote artifacts not independently downloaded or checked",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/experiments/selection_alignment_diagnostic_v1/runs/smoke_20261207_102102",
+  "status": "SELECTION_ALIGNMENT_SMOKE_OK",
+  "frames": 10,
+  "seed": 303,
+  "age_frames": 1,
+  "xy_std_m_per_axis": 0.2,
+  "yaw_std_deg": 0.5,
+  "results": [
+    {
+      "name": "native_reference",
+      "ap70": 0.664571,
+      "change_pp": 0,
+      "selected_percent": 32.03,
+      "mask_flip_percent": 0
+    },
+    {
+      "name": "identity",
+      "ap70": 0.664571,
+      "change_pp": 0,
+      "selected_percent": 32.03,
+      "mask_flip_percent": 0
+    },
+    {
+      "name": "selection_oracle",
+      "ap70": 0.664524,
+      "change_pp": -0.004725,
+      "selected_percent": 32.02,
+      "mask_flip_percent": 5.55
+    },
+    {
+      "name": "alignment_oracle",
+      "ap70": 0.851673,
+      "change_pp": 18.710178,
+      "selected_percent": 32.03,
+      "mask_flip_percent": 0
+    },
+    {
+      "name": "both_oracle",
+      "ap70": 0.851823,
+      "change_pp": 18.725152,
+      "selected_percent": 32.02,
+      "mask_flip_percent": 5.55
+    },
+    {
+      "name": "clean_pose_reference",
+      "ap70": 0.851823,
+      "change_pp": 18.725152,
+      "selected_percent": 32.02,
+      "mask_flip_percent": 5.55
+    }
+  ],
+  "identity_bitwise_verified_frames": 10,
+  "oracle_routing_bitwise_verified_frames": 10,
+  "previous_joint_prediction_bitwise_verified_frames": 10,
+  "previous_age_prediction_bitwise_verified_frames": 10,
+  "both_minus_alignment_pp_from_reported_changes": 0.014974000000002263,
+  "precision": "Metrics retain console rounding; change_pp taken directly from console rather than recomputed from rounded AP70.",
+  "interpretation": "In10 frames, pose correction in feature and late-box transforms accounts for the dominant observed AP improvement; selection-geometry-only correction barely changes AP despite5.55% mask flips. Not proof of independent causal contributions or globally unimportant selection.",
+  "scope": "All modes retain age1 observations. Offline clean historical pose, not a deployable algorithm or temporal compensation. Alignment factor combines intermediate feature and late-box transforms. Mask position counts are not actual transmitted bytes.",
+  "next_step": "Unchanged six-mode2090-frame evaluation through existing launch_full.py; no training or new parameter scan."
+}

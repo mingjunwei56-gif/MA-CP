@@ -1,0 +1,17 @@
+{
+  "source": "User supplied comparison.json; full remote evidence has not been downloaded or hash-verified locally",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/runs/evaluate_one_epoch_20261201_073605",
+  "trained_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/runs/train_one_epoch_20261201_000105",
+  "epochs_per_method": 1,
+  "split": "validate",
+  "results": {
+    "ego": {"frames": 10, "gt_sha256": "3d2f82272f837802a6eacba6c6ae5cfe46acc1fadbd9dc4e96e7b19cf8a2ac3e", "ap30": 0.8048012879197305, "ap50": 0.8048012879197305, "ap70": 0.7700293352908725, "mean_application_bytes": null},
+    "full": {"frames": 10, "gt_sha256": "3d2f82272f837802a6eacba6c6ae5cfe46acc1fadbd9dc4e96e7b19cf8a2ac3e", "ap30": 0.7956007446320771, "ap50": 0.7956007446320771, "ap70": 0.7251046547031822, "mean_application_bytes": null},
+    "cosdh_original": {"frames": 10, "gt_sha256": "3d2f82272f837802a6eacba6c6ae5cfe46acc1fadbd9dc4e96e7b19cf8a2ac3e", "ap30": 0.9882695913045202, "ap50": 0.9882695913045202, "ap70": 0.9794696783522564, "mean_application_bytes": null},
+    "independent": {"frames": 10, "gt_sha256": "3d2f82272f837802a6eacba6c6ae5cfe46acc1fadbd9dc4e96e7b19cf8a2ac3e", "ap30": 0.9893607826775315, "ap50": 0.9893607826775315, "ap70": 0.9807212550398141, "mean_application_bytes": 250000.0},
+    "decoder_side": {"frames": 10, "gt_sha256": "3d2f82272f837802a6eacba6c6ae5cfe46acc1fadbd9dc4e96e7b19cf8a2ac3e", "ap30": 0.9586175219255137, "ap50": 0.9586175219255137, "ap70": 0.8879877881993379, "mean_application_bytes": 250000.0},
+    "conditional": {"frames": 10, "gt_sha256": "3d2f82272f837802a6eacba6c6ae5cfe46acc1fadbd9dc4e96e7b19cf8a2ac3e", "ap30": 0.9790880044483419, "ap50": 0.9790880044483419, "ap70": 0.8332024379858097, "mean_application_bytes": 250000.0}
+  },
+  "cost_scope": "Learned codecs share fixed total application budget, including explicit application padding. References not budget matched; null bytes are unmeasured, not zero. No radio, UDP/IP, ACK or late-box costs.",
+  "decision": "No conditional benefit demonstrated on this 10-frame one-epoch pilot. Preserve negative result; next use complete validation split with fixed existing weights, no retraining or architecture changes."
+}

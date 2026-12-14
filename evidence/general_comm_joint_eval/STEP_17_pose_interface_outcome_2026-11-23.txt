@@ -1,0 +1,25 @@
+B7 pose-interface 10-frame pilot: user console summary received.
+Remote reports POSE_INTERFACE_RELEASE_HASH_OK,34files,POSE_INTERFACE_PILOT_OK.
+Rate105.360928Mbps,period/deadline100ms,additional delay0.
+Independent remote Gaussian x/y std0.2m each,yaw std0.2deg,seed303.
+AP30 .99854922 AP50 .98816562 AP70 .86230927 (console rounded8decimal).
+Clean factor2 baseline AP50 .9986224667919098 AP70 .919283372329926.
+Reported AP70 delta -5.697411 percentage points. All30 remote-scale and10 late
+inputs used,121/121 messages delivered,dependency checkTrue,received requested
+feature difference0. GT hash matches accepted first10 reference.
+
+Rounded AP50/AP70 match prior standalone pose-noise10frame result
+.9881656212559737/.8623092672380954, respectively. This supports consistency
+of pose-noise behavior after interface integration, not bitwise prediction
+equivalence. Full B7 result/JSONL files not downloaded or hash-audited locally.
+The unchanged GT,input availability and pose-only parameter change support
+attribution to alignment perturbation rather than missed deadlines in this run.
+Feature reconstruction fidelity0 does not mean correct world alignment.
+
+Shapely invalid-intersection warning occurred and remains unresolved; success
+marker alone does not establish harmlessness. Preserve warning/result,do not
+suppress or tune away losses. No fullset,real localization calibration or physical
+channel claim. Do not extend queue studies. Current isolated mainline pilots:
+finite service,extra delivery delay,pose error connected to complete interface;
+packet/channel loss integration still outstanding. Full result download needed
+before detailed geometric-warning/timeline audit or broad conclusions.

@@ -1,0 +1,32 @@
+User direction: preserve CoSDH perception algorithm and baseline message
+representation while evaluating added practical communication/time factors.
+Do not optimize CoSDH to restore AP at this stage. Congestion/deadline
+failure are results to preserve and attribute, not automatic triggers for
+algorithm, codec, scheduling, power or deadline changes.
+
+User-reported C25 offline exploration result:
+CONFIDENCE_LOSSLESS_AUDIT_OK runs/channel25_confidence_lossless/result.json
+10confidence messages,10bitwise verified.
+Original2706089B,encoded1656369B,ratio0.61209;all shuffle4_zlib.
+Original6930TB,encoded4246TB;encoded service209.5..214.0ms.
+Frame0 raw346.5ms,encoded212.5ms. Still exceeds100ms deadline even before
+other messages. This is isolated service estimate, not end-to-end AP.
+Full remote JSON not locally inspected; source evidence is user console.
+
+Disposition: exploratory codec remains isolated C25; NOT integrated into
+baseline model/message path. Even reversible codec changes communication
+workload and compute overhead, so it is an intervention rather than a
+neutral measurement of original CoSDH under added constraints. No online
+compressed AP run or further compression optimization authorized/inferred.
+
+Mainline baseline: original CoSDH processing and full FP32 confidence
+message representation, frozen weights; existing complete-interface and
+resource-clock experiment evidence retained. Introduced reservation,
+power/channel/clock/retry assumptions must be labeled as platform choices,
+not all treated as original CoSDH or measured deployment factors.
+Observed first-frame issue:346.5ms confidence service under selected10PRB
+opportunity and whole-message FIFO,100ms assumed cutoff; following controls/
+late results delayed. Attribute to joint workload/resource/protocol/time
+assumptions, not solely channel or inevitable real deployment behavior.
+Next work should document factor and effect; no corrective optimization,
+broader sweep or change solely because performance is poor.

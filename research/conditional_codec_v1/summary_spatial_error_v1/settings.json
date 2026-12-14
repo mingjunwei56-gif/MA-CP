@@ -1,0 +1,20 @@
+{
+  "schema": "summary-spatial-error-controlled-v1",
+  "seed": 303,
+  "architecture": "separate",
+  "threshold": 0.5,
+  "split": "validate",
+  "cases": [
+    {"name": "zero", "xy_std_m": 0.0, "yaw_std_deg": 0.0},
+    {"name": "xy_02", "xy_std_m": 0.2, "yaw_std_deg": 0.0},
+    {"name": "xy_05", "xy_std_m": 0.5, "yaw_std_deg": 0.0},
+    {"name": "xy_10", "xy_std_m": 1.0, "yaw_std_deg": 0.0},
+    {"name": "yaw_02", "xy_std_m": 0.0, "yaw_std_deg": 0.2},
+    {"name": "yaw_05", "xy_std_m": 0.0, "yaw_std_deg": 0.5},
+    {"name": "yaw_10", "xy_std_m": 0.0, "yaw_std_deg": 1.0}
+  ],
+  "distribution": "Per eligible dataset index: independent standard Gaussian dx/dy/yaw. Local CPU generator; reused across levels and scales. Translation std is per axis, not radial.",
+  "intervention": "After original uint8 summary encode/decode, spatially resample ONLY the sender-consumed summary. Both content encoder and selector see it. Current aligned sender features, actual decoder receiver context and GT are exact.",
+  "transform": "Summary content at metric p is interpreted at R(yaw)*p+[dx,dy], about receiver lidar origin. Inverse-map bilinear sampling, align_corners=false, zero padding; zero error returns original tensor exactly.",
+  "interpretation": "Controlled prior-location error; not complete vehicle localization error, measured device performance, physical latency or radio simulation. Validation diagnostic; no training."
+}

@@ -1,0 +1,12 @@
+{
+  "evaluate.py": "76a8370a525c6aedc900ba6993706376ccf67754021683a2cd39a5eddeb58858",
+  "pose_dataset.py": "5919ebb2b40848be2c560712e9b05216c346223fcb53bb2f815fd241a707ed7b",
+  "run.py": "2f9815adfb1f480277a15d026d59135432ea82d45efdbdbd3ddf5b3210c55a0e",
+  "launch_full.py": "e72f916181a3ab114f051691f07171d42844c4077e3b781aafad12f975bea7bc",
+  "test_pose.py": "b29c9cb2bf53843c2bd790c6056f0d430d3801ae173b3b5af318c8232e00d09a",
+  "prediction_archive.py": "d21127f42b32e8c16fe60f38d1c592f8dcb73c549710692ec62ca467e261c0bd",
+  "test_prediction_archive.py": "5b6642fc94fbcc43746b7dc45f3986a6f97d6fb570286db7aadd074aea53ca86",
+  "实验说明.txt": "0d4f0ac552a1a8fb82edefc2e4b79bb9767b1c235008f7b5ff7ddf7150537dbe",
+  "smoke验收记录.txt": "dcf41da252f6a061c52bf010a9a438026d5ed8d5de994589b591340a1df702a3",
+  "upload.ps1": "5064998c53910a0bd839ef65af85185ac8fb57421b43e38df7584d5e1f5c017a"
+}

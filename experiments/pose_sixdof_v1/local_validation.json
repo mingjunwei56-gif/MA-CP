@@ -1,0 +1,22 @@
+{
+  "status": "SIXDOF_LOCAL_VALIDATION_OK",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "torch_cpu_only": true,
+  "checks": {
+    "python_AST": true,
+    "unittest": "14 passed",
+    "plan_smoke_cases": 11,
+    "plan_full_cases": 28,
+    "powershell": "POWERSHELL_PARSE_OK",
+    "baseline_guard": {
+      "status": "BASELINE_SOURCE_UNCHANGED",
+      "protected_files": 348,
+      "changed": [],
+      "missing": [],
+      "scope": "Local existing source/config snapshot only; excludes datasets, checkpoints, runs, reference evidence, dependencies, caches and archived development. No source edits performed."
+    }
+  },
+  "server_AP_evaluated": false,
+  "scope": "CPU synthetic integration tests; no OPV2V/checkpoint/CUDA inference locally. Server smoke/full still required.",
+  "manifest_sha256": "fd5c3f4d6a0bffae24ec044cbd6c11788ee7038beacd1bf7ddf8acf692fa254c"
+}

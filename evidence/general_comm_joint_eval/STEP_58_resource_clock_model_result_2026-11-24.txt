@@ -1,0 +1,31 @@
+User-reported remote C23 reserved-slot real-model result
+MODEL_SLOT_TIMING_PILOT_OK runs/channel23_model_slots/pilot_result.json
+Evidence source: console summary; full remote timelines/results not inspected locally.
+
+LOS MCS20,10frames,slot0.5ms,AP70 rounded0.77646948.
+Remote feature scale inputs used0/excluded30;late used0/excluded10.
+SLOT_TIMING_CHECKED:19receipts checked,20service plans,lossless_referenceTrue;
+19completed service messages,1active service message,0feature confirmations,
+0failed feature routes,2pending control transfers at final detection cut.
+Completed-message TB ledger:1557attempted0erased,655497padded MAC bytes;
+19complete0incomplete messages. Active plan TBs not included in this ledger.
+
+Conclusion: no TB erasure does not imply timely usable collaborative input.
+Under selected shared10PRB/one-TB-per0.5ms opportunity policy and original
+100ms frame/deadline/retry assumptions, no remote feature/late input was
+available at its detection cut. Some prerequisite messages did arrive;
+summary alone cannot locate exact blocking kind or attribute absence solely
+to resource capacity versus retry/dependency order. Full causal timeline
+needed for a bounded first-frame diagnosis. No generic radio impossibility
+claim follows; this is a selected conditional reservation/protocol design.
+
+AP70 matches previously reported all-remote-input-excluded model-path value.
+Mechanism differs: C21 total TB erasure versus C23 no-erasure untimely/
+incomplete dependency availability. Do not infer independently trained
+single-agent equivalence or full-test performance from rounded10frameAP.
+SLOT_TIMING_CHECKED certifies timing invariants, not acceptable deployment
+latency, all-message recovery or PHY/MAC calibration. Preserve negative
+result; no immediate period/deadline/rate tuning or queue sweep.
+Next if pursued: read existing service plans/events for first frame only,
+identify prerequisite completion times and retry ordering, then decide
+whether protocol/scheduler or workload needs a justified change.

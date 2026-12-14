@@ -1,0 +1,15 @@
+{
+  "tag": "general_comm_sender_b1",
+  "status": "CPU state-management validation only; not finite-budget AP integration",
+  "files": {
+    "incremental_codec.py": "54d199e384014549b4fb1abff55184bd1f4f19c3a478fd6174784bcb99df7c7a",
+    "releases/channel_interface_udp_v1/udp_wire.py": "a79fb1bb5ae01ad1805e0b7df97251b1395e9a805ba2fb202038fcb47acdaaea",
+    "releases/channel_interface_v1/wire.py": "80b74db7c71988d5c131bedbb6f01a2053bd3da68f90788add9fd71fd7c34681",
+    "releases/general_comm_events_v1/event_network.py": "a60b1d39263d4418fa933ea9ac8f59c97c26b03adb2c6c7c0bf551fbfbb7ec53",
+    "releases/general_comm_sender_b1/async_feature_link.py": "8a6be4ca3c4e1be2324af771c5f10aa7195207d030c23cd7792bf2bb45ca56d3",
+    "releases/general_comm_sender_b1/SCOPE.txt": "4bfede7c62f0fadd01624c6644073bc2211bb0eba835f41260eefc0c5c243933",
+    "releases/general_comm_sender_b1/test_async_feature_link.py": "a2af65cbac769c10b8223a8228769139d77fee9f1a2886eede00d4f63bee35c0",
+    "releases/general_comm_sender_b1/verify_sender_release.py": "d06d5ad0e3cbf2ab8a0a034e4de145e4fc102a0b1c37ca3d3b5ee32e282bbbb3",
+    "udp_fragments.py": "7944061e6d708e43763ce946523dc939b6cc75e3aad53fb15a68d443aae828ce"
+  }
+}

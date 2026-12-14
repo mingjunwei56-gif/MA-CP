@@ -1,0 +1,21 @@
+Next bounded sensitivity comparison: B5 factor 0.5, 10 frames.
+
+Rationale: use the same accepted unlimited reference to derive half of its mean
+bidirectional UDP offered load. Rate26.340232Mbps. This is an explicit normalized
+stress condition, not a measured radio capacity or deployment recommendation.
+Keep period/deadline100ms, weights26, input frames, codec, demand selection, FIFO,
+ACK dependence and no-loss policy identical to factor1. No source changes.
+Use a new output runs/events06_budget_factor05_smoke; preserve prior outputs.
+
+Compare AP and current-frame used/excluded remote-scale and late inputs, plus
+pending control/raw snapshots/ACKs at the final deadline. Do not compare only
+completed bytes as savings: unfinished messages are censored by the final cut.
+Fewer usable inputs and AP degradation are valid outcomes, not reasons to alter
+the algorithm immediately. Do not infer incremental superiority versus full
+messages without a matched full-message baseline. No full-test-set claim.
+
+Previous factor1 timeline independently checked from downloaded event log:
+frame0 feature arrivals94.699697,115.801562,115.866709ms vs deadline100ms;
+frames0--8 each used1 scale, frame9 used3. Per-scale usage10,1,1.
+Shapely invalid-intersection warning remains an unresolved diagnostic limitation;
+further warnings should be preserved, not suppressed. Remote half-rate run pending.

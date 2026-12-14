@@ -1,0 +1,16 @@
+{
+  "status": "CORRESPONDENCE_ANALYZER_LOCAL_VALIDATION_OK",
+  "synthetic_tests_passed": 7,
+  "powershell_parser": "PASS",
+  "download_plan_only": "PASS",
+  "capture_release_verification": "PASS:47 files unchanged",
+  "real_capture_downloaded": false,
+  "real_analysis_completed": false,
+  "model_executed": false,
+  "files_sha256": {
+    "analyze_correspondences.py": "8bdef6831e2c3275abca329834d0f7da771f7ede5a983212071af98a446e0e63",
+    "download_and_analyze.ps1": "d4056af68566e78145a51312e61050602ef933fbd5a0b6f27767837ed002ca52",
+    "README.txt": "b0588f2a920522eae4d5f8217a688e8fb780e2a6f984dbafbb330f46da81b6b4",
+    "test_correspondences.py": "1a0c799472096b685eb34619f8aa7489f7d10ec36ab57171cc00fb146b94efe6"
+  }
+}

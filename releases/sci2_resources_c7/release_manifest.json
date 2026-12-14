@@ -1,0 +1,11 @@
+{
+  "schema": "sci2-resources-c7",
+  "files": {
+    "releases/resource_tbs_c6/tbs.py": "7a3571416d5ec446a07c178315a33f8bdcaa46d88c09561bb0663069bbeef098",
+    "releases/resource_tbs_c6/resource_case.json": "dc1e916f4a742eb8a89ce15b0dfed7e57833b15ee12253cbd1471a2df6a43a9b",
+    "releases/sci2_resources_c7/derive_resources.py": "a442bf83e914e678562cc79cdab6d4d16680aeed9d2e86f26cbc072a702537a2",
+    "releases/sci2_resources_c7/sci2.py": "3009c17e534082a17cee0ed80b84f46ea5054b1c87a2443670a2a92dfdd29851",
+    "releases/sci2_resources_c7/SCOPE.txt": "e1e56e4429c201b8a83013a4d4dddc41b30a825ec734b316eadcda1838044f21",
+    "releases/sci2_resources_c7/test_sci2.py": "320baefb0b37be35949463adee5877b51bdbcb854018c939e268cba0d0070386"
+  }
+}

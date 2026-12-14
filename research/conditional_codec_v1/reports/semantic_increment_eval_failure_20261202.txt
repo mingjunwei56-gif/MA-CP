@@ -1,0 +1,26 @@
+用户报告：semantic_increment_v1/run_increment.py 完成三组eval_final_results打印后，
+抛出AssertionError: Dense AP reference differs；正常参考约AP70=0.81，稀疏约0.80。
+仅有两位小数控制台数据，不能计算精确差值，也不能据此判断实际净节省。
+
+代码定位到的复现缺陷：
+run.py原参考每组在build之前seed303。
+旧run_increment.py只在main开始和训练开始seed，随后训练+验证消耗随机状态，
+进入evaluate没有重置，也复用已遍历的验证数据集。
+原intermediate_late_fusion_dataset.py:get_item_single_car在验证时仍shuffle_points，
+shuffle_points调用np.random.permutation；体素化有每体素点数上限。
+因此权重与GT相同仍可能产生不同预处理张量和AP。
+
+判断边界：这是已经确认的代码复现缺陷；本地还没有远程旧AP精确差值/数据，
+不能宣称已经证明它解释了这次全部AP差异。需修复后重评估确认。
+
+修复范围：只修评估流程和证据保存，选择器/编解码器/损失/训练配置不修改。
+旧发布内容备份到semantic_increment_pre_eval_fix_20261202.zip：
+SHA256 84eadf435d6765a875faf129dc211ab7bc0c634d386994098e1c60c2b3611bcc
+新的evaluate重新创建并初始化参考验证流，核对感知state_dict相等、
+dense融合及预测逐位一致，记录processed_lidar哈希。
+原AP容差1e-7不放宽；不匹配也先保存结果和精确差值，不把失败标成通过。
+
+恢复：旧脚本在evaluate前已保存selector.pth和training.json，故无需重训。
+recover_evaluation.py从旧三份YAML和frame_results.jsonl汇总未核验结果，
+记录来源哈希，随后仅运行旧selector的修复后评估。
+结果另存recovery目录，不删除/覆盖旧失败证据。

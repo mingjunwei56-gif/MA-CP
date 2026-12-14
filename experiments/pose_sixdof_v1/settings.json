@@ -1,0 +1,17 @@
+{
+  "schema": "original-cosdh-sixdof-pose-v1",
+  "epoch": 26,
+  "seed": 303,
+  "pose_order": ["x", "y", "z", "roll", "yaw", "pitch"],
+  "translation_unit": "m",
+  "rotation_unit": "deg",
+  "levels": [0.1, 0.2, 0.5, 1.0, 2.0],
+  "representative_translation_std_m": 0.2,
+  "representative_rotation_std_deg": 0.5,
+  "common_history_margin": 5,
+  "expected_full_frames": 2090,
+  "smoke_frames": 10,
+  "metric_scope": "Original eval_utils BEV polygon IoU AP, not volumetric 3D IoU AP. Native postprocessing still uses full 3D box transforms, abnormal-z and spatial-range filtering. Small AP change under pure z noise does not establish accurate height estimation.",
+  "time_basis": "Age in saved observation frames only; not continuous network latency. Current ego, historical remote observations/poses/late boxes together. Existing mixed-time range selection retained.",
+  "scope": "Frozen original CoSDH epoch26, original compression/supply-demand/fusion/head/late processing. Independent per-remote per-frame Gaussian additive WORLD x/y/z and original CARLA roll/yaw/pitch pose-parameter errors. Ego/GT/point clouds unchanged. No drift, transport, loss, new summary, retraining or compensation. Native 2D BEV affine projection and full 4x4 late transforms retained; not a new 3D fusion algorithm. Controlled variables, not device accuracy specifications."
+}

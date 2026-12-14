@@ -1,0 +1,18 @@
+{
+  "source": "User supplied server console output; rounded AP/bytes retained as printed. Remote result.json not independently downloaded or inspected.",
+  "status_reported": "SUMMARY_SELECTION_TEST_COMPLETED",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/summary_selection_test_v1/runs/test_20261204_201006",
+  "split": "test",
+  "frames": 2051,
+  "predeclared_ap70_drop_margin_pp": 1.0,
+  "reference": "dense_conditional",
+  "results": {
+    "dense_conditional": {"ap70": 0.880394, "mean_application_bytes": 247920.0, "selected_percent": 100.0},
+    "summary_selection": {"threshold": 0.5, "ap70": 0.868909, "mean_application_bytes": 61221.3, "selected_percent": 25.72, "saving_percent": 75.30601400335334, "ap70_drop_pp": 1.1485685605997276, "criterion_status": "DOES_NOT_MEET_ENGINEERING_CRITERION"},
+    "policy_without_summary": {"threshold": 0.55, "ap70": 0.866345, "mean_application_bytes": 49099.7, "selected_percent": 18.88, "saving_percent": 80.19534462368053, "ap70_drop_pp": 1.4048950584420017, "criterion_status": "DOES_NOT_MEET_ENGINEERING_CRITERION"}
+  },
+  "observed_point_relationship": "TRADEOFF_OR_TIE",
+  "conclusion": "Both fixed sparse operating points substantially reduce application bytes but fail the predeclared <=1 percentage-point AP70-drop criterion on the test split. Summary selection is more accurate but uses more bytes than the policy-summary ablation; its additional summary-input benefit is not established at matched rate.",
+  "scope": "Nearest-neighbor eligible directed pairs, synchronous ideal transport and accurate pose, frozen codecs/perception, validation-selected thresholds. Both encoders still use real receiver summary and both pay feedback. Application-byte saving is against dense conditional coding, not original CoSDH or radio airtime.",
+  "decision": "Retain failure against the original margin. Do not loosen margin or tune thresholds on this test result. Any follow-up threshold/model selection belongs on validation; reusing this test split must disclose prior observation. No new training or evaluation launched."
+}

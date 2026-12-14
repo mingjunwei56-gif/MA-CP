@@ -1,0 +1,50 @@
+{
+  "ego": {
+    "frames": 1980,
+    "gt_sha256": "e9b54d8ba36b82bba34ffc4ac9cc0c1cc988a4cda659463e5c4ecd69398c31b5",
+    "ap30": 0.7940662782995308,
+    "ap50": 0.7731488940709493,
+    "ap70": 0.679247119271705,
+    "mean_application_bytes": null
+  },
+  "full": {
+    "frames": 1980,
+    "gt_sha256": "e9b54d8ba36b82bba34ffc4ac9cc0c1cc988a4cda659463e5c4ecd69398c31b5",
+    "ap30": 0.816145190928176,
+    "ap50": 0.7877265644219461,
+    "ap70": 0.6774103465668968,
+    "mean_application_bytes": null
+  },
+  "cosdh_original": {
+    "frames": 1980,
+    "gt_sha256": "e9b54d8ba36b82bba34ffc4ac9cc0c1cc988a4cda659463e5c4ecd69398c31b5",
+    "ap30": 0.9522282618722158,
+    "ap50": 0.9355123505497221,
+    "ap70": 0.8444972628028007,
+    "mean_application_bytes": null
+  },
+  "independent": {
+    "frames": 1980,
+    "gt_sha256": "e9b54d8ba36b82bba34ffc4ac9cc0c1cc988a4cda659463e5c4ecd69398c31b5",
+    "ap30": 0.9282918612506786,
+    "ap50": 0.8994174193128566,
+    "ap70": 0.8017863014129956,
+    "mean_application_bytes": 250000.0
+  },
+  "decoder_side": {
+    "frames": 1980,
+    "gt_sha256": "e9b54d8ba36b82bba34ffc4ac9cc0c1cc988a4cda659463e5c4ecd69398c31b5",
+    "ap30": 0.9432916503950918,
+    "ap50": 0.9106663853400027,
+    "ap70": 0.8115350470659439,
+    "mean_application_bytes": 250000.0
+  },
+  "conditional": {
+    "frames": 1980,
+    "gt_sha256": "e9b54d8ba36b82bba34ffc4ac9cc0c1cc988a4cda659463e5c4ecd69398c31b5",
+    "ap30": 0.9404436188742485,
+    "ap50": 0.913031981518137,
+    "ap70": 0.8104810293948678,
+    "mean_application_bytes": 250000.0
+  }
+}

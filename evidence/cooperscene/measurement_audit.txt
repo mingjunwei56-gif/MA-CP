@@ -1,0 +1,28 @@
+CooperScene measurement audit, 2026-11-21
+
+Primary source: https://arxiv.org/html/2606.31219v1
+Appendix B.1, Table 8: Cohda MK6, LTE-V2X Release 14; 20 MHz;
+automatic MCS; Eventflow mode; transmit power 20 dBm;
+retransmission enabled; priority 3.
+Appendix B.2: Iperf2; one client and three receiving servers per agent;
+UDP offered rate 5 Mbps; server reporting interval 100 ms.
+These conditions belong to this measurement campaign, not all V2X deployments.
+
+Sample source: https://data.ucr.edu/datasets/cooperscene/mcap/2.mcap
+Original file size: 13388027147 bytes.
+HTTP Range read of first chunk body: bytes 48-9842554.
+MCAP chunk decompressed with zstandard installed into local evidence/_deps only.
+No remote environment changes.
+First chunk contains 3 throughput messages across 3 directed channels.
+Raw decoded Vector3 fields saved in scene2_first_chunk_samples.csv.
+One field1 value is 0.470399; remaining sample fields are zero.
+Field meanings and units have NOT been verified from exporter source.
+Zero values must NOT yet be interpreted as outage or packet loss.
+Identical MCAP log_time and publish_time are not radio transmit/receive timestamps.
+The sample is too short to estimate a distribution or verify reporting cadence.
+
+Decision: do not inject these samples into CoSDH evaluation yet.
+Next requirement: verify exporter field mapping/units and obtain a longer segment.
+Observed throughput at the recorded offered load is not automatically maximum
+available capacity. Preserve the simultaneous directed-link measurements;
+do not assume each link independently owns the shared radio resources.

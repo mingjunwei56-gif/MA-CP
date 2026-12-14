@@ -1,0 +1,22 @@
+{
+  "source": "User supplied server console. Rounded AP/bytes preserved as printed; detailed remote files not independently inspected locally.",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/joint_sender_diagnostics_v1/runs/all_open_20261205_110945",
+  "status_reported": "JOINT_ALL_OPEN_DIAGNOSTIC_COMPLETED",
+  "reference_check_reported": "MATCHED",
+  "frames": 1980,
+  "split": "validate",
+  "results": {
+    "dense_reference": {"ap70": 0.810481, "mean_application_bytes": 247920.0, "selected_percent": 100.0},
+    "separate_sparse": {"ap70": 0.794073, "mean_application_bytes": 25158.1, "selected_percent": 5.39},
+    "separate_dense": {"ap70": 0.804020, "mean_application_bytes": 247920.0, "selected_percent": 100.0},
+    "shared_sparse": {"ap70": 0.790946, "mean_application_bytes": 30713.0, "selected_percent": 6.57},
+    "shared_dense": {"ap70": 0.802972, "mean_application_bytes": 247920.0, "selected_percent": 100.0}
+  },
+  "reported_differences_pp": {
+    "separate": {"old_dense_minus_joint_dense": 0.6461176192999574, "joint_dense_minus_sparse": 0.9946886341838934},
+    "shared": {"old_dense_minus_joint_dense": 0.7508679338135815, "joint_dense_minus_sparse": 1.2026696421471472}
+  },
+  "conclusion": "All-open masks improve AP70 in both fixed jointly trained codecs, but neither reaches the old dense reference. Loss is not entirely explained by mask removal. Both sparse0.50 points fit the subsequently accepted 2-pp engineering margin, not the original 1-pp margin. Separate0.50 uses fewer bytes and has higher AP70 than shared0.50 in these measured validation points.",
+  "limits": "Differences are descriptive, not causal fractions. All-open inference differs from sparse training distribution; cannot isolate whether summary, encoder, decoder, convergence or training-distribution effects explain the remaining gap. Does not establish that suppressed positions are receiver-observed or that feedback is causally useful.",
+  "next_recommended_not_executed": "Freeze separate0.50 as a provisional controlled-error baseline; first test receiver-summary coordinate error alone with current sender features and current decoder-side information fixed. Retain timestamps/coordinate conventions and exact zero-error reference. Test summary age separately after confirming temporal sampling and agent identity. No new training or runtime launched."
+}

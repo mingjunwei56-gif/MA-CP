@@ -1,0 +1,31 @@
+Conditional reference TB error adapter
+
+Reuses frozen C5 decode_reference, C4 pinned CTTC/5G-LENA curves, C8
+packing, UF01 fragmentation, and original CI01 sender/receiver endpoints.
+For each C7 TBS/MCS, selects its actual reference BG and CB-size curve.
+Do not reuse the earlier fixed CB3840 lookup for differently sized TBs.
+
+The curve returns conditional reference TBLER. A seeded independent
+Bernoulli draw erases each whole TB. Data and ACK share a constant flat
+SINR, with independent draws across TBs, directions and attempts. This
+independence is an explicit abstraction, not a measured channel property.
+The first recorded nontrivial error point and points outside each curve
+grid are adapter diagnostics, not proposed deployment parameters.
+Below-grid 1 and above-grid 0 follow the pinned lookup's conventions;
+they do not imply guaranteed physical failure or success.
+
+Incomplete datagrams cannot enter application reassembly. Incomplete
+messages generate no ACK. Successful messages use existing cache logic;
+whole-message timeout retry is bounded at three attempts by the harness.
+Attempted padded MAC bytes include erased TBs and reverse ACKs.
+No HARQ, SCI/PSCCH decoding errors, correlated fading, obstruction state,
+interference, MAC competition, scheduling, slots or physical latency.
+No UDP socket execution, real model inference or AP. Not PC5 calibrated.
+One seeded trial is a diagnostic outcome, not a reliability estimate.
+Original code is untouched; this isolated release has not been remotely
+synchronized or evaluated. All unfavorable results are retained.
+
+Reference provenance: releases/phy_reference_c4/reference snapshots and
+sources.json; scalar adaptation in releases/phy_tb_c5 (GPL-2.0-only).
+Primary upstream documentation:
+https://cttc-lena.gitlab.io/nr/html/nr-eesm-error-model_8cc_source.html

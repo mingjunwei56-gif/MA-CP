@@ -1,0 +1,243 @@
+{
+  "status": "CONDITION_A_REPORTED_RESULT_AUDIT_PASSED",
+  "checks": {
+    "ten_predictions_exact": true,
+    "all_messages_delivered": true,
+    "dependencies": true,
+    "byte_accounting": true,
+    "fragment_headers": true,
+    "runtime_source_hashes": true,
+    "reference_hash": true,
+    "reference_accounting": true,
+    "reference_AP_GT": true
+  },
+  "attachment_sha256": "ff757a86e61065119020aca71cbd0601c21911749e89be5bb78e8987cd67487b",
+  "remote_run_files_present_locally": false,
+  "source": "User-pasted remote result; event timeline not independently audited unless downloaded separately",
+  "reported_result": {
+    "schema": "general-comm-condition-a-v1",
+    "completed_frames": 10,
+    "epoch": 26,
+    "gt_sha256": "ef6691f834eb429b4a38b258cfe298806e85b57f5f5e8b01569b51dbafd278b0",
+    "ap30": 0.9986224667919098,
+    "ap50": 0.9986224667919098,
+    "ap70": 0.919283372329926,
+    "prediction_verified_frames": 10,
+    "prediction_max_abs_difference": 0.0,
+    "complete_application_ledger": {
+      "messages": 121,
+      "application_bytes": 6430439,
+      "by_kind": {
+        "receiver_pose": {
+          "messages": 10,
+          "application_bytes": 3070,
+          "payload_bytes": 480
+        },
+        "sender_pose_alignment": {
+          "messages": 10,
+          "application_bytes": 5410,
+          "payload_bytes": 1120
+        },
+        "session_config": {
+          "messages": 1,
+          "application_bytes": 536,
+          "payload_bytes": 129
+        },
+        "demand_feedback": {
+          "messages": 10,
+          "application_bytes": 172360,
+          "payload_bytes": 169040
+        },
+        "supply_confidence_logits": {
+          "messages": 10,
+          "application_bytes": 2707171,
+          "payload_bytes": 2703360
+        },
+        "request_alignment_context": {
+          "messages": 10,
+          "application_bytes": 4241,
+          "payload_bytes": 480
+        },
+        "feature_update": {
+          "messages": 30,
+          "application_bytes": 3488777,
+          "payload_bytes": 3479784
+        },
+        "feature_ack": {
+          "messages": 30,
+          "application_bytes": 8794,
+          "payload_bytes": 600
+        },
+        "late_detection_candidates": {
+          "messages": 10,
+          "application_bytes": 40080,
+          "payload_bytes": 35328
+        }
+      },
+      "verified_messages": 121
+    },
+    "udp_transport": {
+      "message_classes_via_udp": [
+        "demand_feedback",
+        "feature_ack",
+        "feature_update",
+        "late_detection_candidates",
+        "receiver_pose",
+        "request_alignment_context",
+        "sender_pose_alignment",
+        "session_config",
+        "supply_confidence_logits"
+      ],
+      "messages": 121,
+      "udp_datagrams": 5555,
+      "udp_payload_bytes": 6585979,
+      "udp_fragment_header_bytes": 155540,
+      "socket_delivery_wall_ms_sum": 287.3806096613407,
+      "by_kind": {
+        "receiver_pose": {
+          "messages": 10,
+          "udp_datagrams": 10,
+          "udp_payload_bytes": 3350
+        },
+        "sender_pose_alignment": {
+          "messages": 10,
+          "udp_datagrams": 10,
+          "udp_payload_bytes": 5690
+        },
+        "session_config": {
+          "messages": 1,
+          "udp_datagrams": 1,
+          "udp_payload_bytes": 564
+        },
+        "demand_feedback": {
+          "messages": 10,
+          "udp_datagrams": 150,
+          "udp_payload_bytes": 176560
+        },
+        "supply_confidence_logits": {
+          "messages": 10,
+          "udp_datagrams": 2310,
+          "udp_payload_bytes": 2771851
+        },
+        "request_alignment_context": {
+          "messages": 10,
+          "udp_datagrams": 10,
+          "udp_payload_bytes": 4521
+        },
+        "feature_update": {
+          "messages": 30,
+          "udp_datagrams": 2994,
+          "udp_payload_bytes": 3572609
+        },
+        "feature_ack": {
+          "messages": 30,
+          "udp_datagrams": 30,
+          "udp_payload_bytes": 9634
+        },
+        "late_detection_candidates": {
+          "messages": 10,
+          "udp_datagrams": 40,
+          "udp_payload_bytes": 41200
+        }
+      },
+      "by_direction": {
+        "1045->1054": {
+          "messages": 61,
+          "udp_datagrams": 201,
+          "udp_payload_bytes": 194629
+        },
+        "1054->1045": {
+          "messages": 60,
+          "udp_datagrams": 5354,
+          "udp_payload_bytes": 6391350
+        }
+      },
+      "datagram_limit_bytes": 1200,
+      "scope": "All declared CIF1 message classes actually cross localhost UDP, including reverse messages. Separate sockets per logical agent, receiver thread in same process. Blocking correctness audit; no emulated loss/rate/deadline/retry/radio, no model-process separation. Safety timeout and send pacing are test controls. Counts exclude UDP/IP/link headers. Wall time is not wireless latency."
+    },
+    "event_network": {
+      "logical_now_ms": 0.0,
+      "submitted": 121,
+      "delivered": 121,
+      "states": {
+        "delivered": 121
+      },
+      "started_message_udp_payload_bytes": 6585979,
+      "completed_message_udp_payload_bytes": 6585979,
+      "scope": "One shared bidirectional FIFO, whole-message nonpreemptive service, zero propagation/compute delay. Unlimited or configured effective payload service budget; no physical radio, loss/retry/deadline policy or detector integration. Carrier wall time excluded from logical clock.",
+      "dependency_edges": 229,
+      "all_dependencies_delivered_before_send": true,
+      "condition": "A: unlimited logical budget, no loss, no propagation/compute delay; no physical frame period assigned",
+      "limitation": "Synchronous application adapter valid only for instant delivery. Finite-rate source generation/frame deadline orchestration not yet implemented."
+    },
+    "feature_only_previous_scope": {
+      "messages": 30,
+      "full_messages": 12,
+      "delta_messages": 18,
+      "data_bytes": 3479784,
+      "ack_bytes": 600,
+      "nack_bytes": 0,
+      "failed_delta_bytes": 0,
+      "total_application_bytes": 3649504,
+      "full_reference_bytes": 5727820,
+      "masked_full_reference_bytes": 4485116,
+      "positions": 247874,
+      "forced_refreshes": 0,
+      "bitwise_verified_messages": 30,
+      "demand_request_bytes": 169120,
+      "demand_request_messages": 10,
+      "required_latent_positions": 347417,
+      "all_latent_positions": 443520
+    },
+    "config_sha256": "ccd0adba7b66129ab7d3b8f6a3eec206ec7e7a0d441691b067a856b101c19afd",
+    "checkpoint_sha256": "2561e74ba9cee60f867e3929ce4822eee7af967771ce9dffcb51745ea2af32f2",
+    "source_sha256": {
+      "event_interface.py": "d3edfac366dc92bd4fb29a6f7c74afa26ad8d7954e31af82423dff72470c7373",
+      "test_event_interface.py": "02dc6f266faafe71165ec9c9aa966d8326b04b4129c9dae09417e84f373ee77e",
+      "verify_pipeline_release.py": "f0499d93a7193dbab2cf53fc9de649f35dade564d23e1aa19dc8c3b8365c754a",
+      "evaluate_condition_a.py": "af8d9bbf955b88a9b31777ff4e620c0ddf30234f1455c96005e834dd67db27a7"
+    },
+    "parent_source_sha256": {
+      "test_interface.py": "a33749065bfaab8a3db882c122a62ddbb46fea49d6a8e101431234b4f8f94717",
+      "interface.py": "a40eb1ffe466273bbbc535245c65885f31c1eefcf378be996106cfd5d7b72f31",
+      "evaluate_interface.py": "bb3a8583e900d5be549c08731cd4cd7f4159c4297c14345072d576ab1e5a4da7",
+      "test_wire.py": "fcd2e924927253b3c248de45d588a8c4cc28ffd6150ff40f1c27aeb6772daa0b",
+      "verify_release.py": "e03a0c916e63d5038a009e0252e9e193a31e382922cfaa0c8e21793c08cd48d1",
+      "wire.py": "80b74db7c71988d5c131bedbb6f01a2053bd3da68f90788add9fd71fd7c34681"
+    },
+    "imported_platform_sha256": {
+      "demand_incremental_transport.py": "01cb53fe9d84aab5ed57ede2451cadce47cebec6d92c99a7a4b23b30ec4fbd83",
+      "incremental_codec.py": "54d199e384014549b4fb1abff55184bd1f4f19c3a478fd6174784bcb99df7c7a",
+      "udp_fragments.py": "7944061e6d708e43763ce946523dc939b6cc75e3aad53fb15a68d443aae828ce"
+    },
+    "arguments": {
+      "upstream_root": "../CoSDH-main",
+      "model_dir": "../CoSDH-main/opencood/logs/opv2v_cosdh_repro_gpu1_2026_11_16_00_54_18",
+      "epoch": 26,
+      "frames": 10,
+      "output_dir": "runs/events02_condition_a_smoke",
+      "verify_predictions": true,
+      "udp_datagram_bytes": 1200,
+      "udp_safety_timeout_s": 10.0,
+      "reference_interface_result": "runs/interface02_complete_udp_smoke/result.json"
+    },
+    "scope": "Condition A event bridge, unlimited logical budget and zero loss; not a finite-budget detector orchestrator. Same declared application interface as channel_interface_v1; every message delivered through actual bidirectional localhost UDP before consumption. No packet loss/rate/deadline policy or radio model. Model remains centralized; static config preprovisioned and localization estimates ideal. UDP safety timeout/pacing are functional controls; wall time is not wireless latency. Actual UDP payload includes fragment headers; excludes UDP/IP/link/security overhead.",
+    "reference_interface_result_sha256": "669f6c21b204ce00e0457c2acf6a720bd955eb0db1cdbc97d75e8f1811396db5",
+    "release_dependency_sha256": {
+      "demand_incremental_transport.py": "01cb53fe9d84aab5ed57ede2451cadce47cebec6d92c99a7a4b23b30ec4fbd83",
+      "incremental_codec.py": "54d199e384014549b4fb1abff55184bd1f4f19c3a478fd6174784bcb99df7c7a",
+      "releases/channel_interface_udp_v1/udp_interface.py": "8e965edf8fb437dd41faaea683738013bf4f8f3802d47aa935da1dd3edef5b06",
+      "releases/channel_interface_udp_v1/udp_wire.py": "a79fb1bb5ae01ad1805e0b7df97251b1395e9a805ba2fb202038fcb47acdaaea",
+      "releases/channel_interface_v1/interface.py": "a40eb1ffe466273bbbc535245c65885f31c1eefcf378be996106cfd5d7b72f31",
+      "releases/channel_interface_v1/wire.py": "80b74db7c71988d5c131bedbb6f01a2053bd3da68f90788add9fd71fd7c34681",
+      "releases/general_comm_events_v1/event_network.py": "a60b1d39263d4418fa933ea9ac8f59c97c26b03adb2c6c7c0bf551fbfbb7ec53",
+      "releases/general_comm_pipeline_a1/evaluate_condition_a.py": "af8d9bbf955b88a9b31777ff4e620c0ddf30234f1455c96005e834dd67db27a7",
+      "releases/general_comm_pipeline_a1/event_interface.py": "d3edfac366dc92bd4fb29a6f7c74afa26ad8d7954e31af82423dff72470c7373",
+      "releases/general_comm_pipeline_a1/SCOPE.txt": "13cfdc69314a72a2755c80b022601a20e09b4a847e664e8318d6b596774c4313",
+      "releases/general_comm_pipeline_a1/test_event_interface.py": "02dc6f266faafe71165ec9c9aa966d8326b04b4129c9dae09417e84f373ee77e",
+      "releases/general_comm_pipeline_a1/verify_pipeline_release.py": "f0499d93a7193dbab2cf53fc9de649f35dade564d23e1aa19dc8c3b8365c754a",
+      "udp_fragments.py": "7944061e6d708e43763ce946523dc939b6cc75e3aad53fb15a68d443aae828ce"
+    },
+    "reference_interface_comparison": "AP, GT, checkpoint/config and complete message/UDP accounting match"
+  }
+}

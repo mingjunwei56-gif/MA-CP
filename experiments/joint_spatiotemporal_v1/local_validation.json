@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-06",
+  "status": "LOCAL_VALIDATION_OK_SERVER_NOT_RUN",
+  "tests_passed": 12,
+  "tests_scope": "Synthetic CPU data/geometry/evaluator/suite orchestration; model and AP stubs are not real detection results",
+  "protected_original_files": 348,
+  "original_files_changed": false,
+  "upload_syntax": "PASS",
+  "training": false,
+  "cases": 10,
+  "seed": 303,
+  "expected_full_frames": 2090,
+  "parameter_levels": {
+    "age_frames": [
+      0,
+      1
+    ],
+    "xy_std_m_per_axis": [
+      0,
+      0.2
+    ],
+    "yaw_std_deg": [
+      0,
+      0.5
+    ]
+  },
+  "manifest": {
+    "README.txt": "37623275fc053648845f729d7fd75f8c7c37375b68c7d92149b616c9ee835b86",
+    "analysis.py": "4df2d4bbf2c4548268194c8e79145ae8a795f525a8b39724821da414d436049a",
+    "evaluate.py": "09cc21af09609c3b5ebd018bf5c182c82a10bccbcb0f71b3ca61f219af33e582",
+    "joint_dataset.py": "d917e92160f445e6a346207d5b94cd4406bca246f992c872ee31c9dbe95118f8",
+    "launch_full.py": "3a92d94db258ab61539d8208757181414bfd3b2a5b760fe3cb82e00a33d361b2",
+    "release.py": "e3037819d85d6eddb1bb151f814404282eb40539bad28066c1252657f43cdb01",
+    "run.py": "21d54660e138326733fd4b51b87e0d7cd27c2021a6936eb62b78ba1c63801b5c",
+    "settings.json": "fc39093721ac88f57090430ae25604566e7374b230c057749ab0ee9dccf78d2b",
+    "test_joint.py": "00882b0d70fc7d0f6d61fe5cf0ffbe89fcee62b019da4e54040dea0380a12276",
+    "upload.ps1": "4da105bf637a6367c48116f732a755572f9016804ec05e25abe7c1d3819b17b0",
+    "../age_sensitivity_v1/age_dataset.py": "197e9efaf0ccfbde012f49693faf0c81cdc0e6e5dcad2015eb7f1987e63458a4",
+    "../pose_sensitivity_v1/pose_dataset.py": "5919ebb2b40848be2c560712e9b05216c346223fcb53bb2f815fd241a707ed7b",
+    "../age_sensitivity_v1/prediction_archive.py": "d21127f42b32e8c16fe60f38d1c592f8dcb73c549710692ec62ca467e261c0bd"
+  }
+}

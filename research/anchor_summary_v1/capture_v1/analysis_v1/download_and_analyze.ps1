@@ -1,0 +1,27 @@
+param(
+    [string]$RunName = 'capture_20261207_025123',
+    [switch]$PlanOnly
+)
+$ErrorActionPreference = 'Stop'
+if ($RunName -notmatch '^capture_\d{8}_\d{6}$') { throw 'Invalid capture run name.' }
+$stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
+$stage = Join-Path $PSScriptRoot "downloaded\$RunName\download_$stamp"
+$remote = "weimingjun@10.11.111.17:/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/anchor_summary_v1/capture_v1/runs/$RunName"
+if ($PlanOnly) {
+    Write-Host "Source: $remote"
+    Write-Host "Destination: $stage"
+    Write-Host 'Downloads existing capture evidence; then runs local CPU geometry analysis. No model execution.'
+    return
+}
+$scpExe = (Get-Command scp.exe -ErrorAction Stop).Source
+New-Item -ItemType Directory -Path $stage | Out-Null
+Write-Host 'Downloading completed correspondence capture. No remote model/training runs.'
+$ErrorActionPreference = 'Continue'
+& $scpExe -o ConnectTimeout=15 -o ConnectionAttempts=1 -P 8022 -r $remote $stage
+$downloadExit = $LASTEXITCODE
+$ErrorActionPreference = 'Stop'
+if ($downloadExit -ne 0) { throw "Download failed. Partial evidence retained: $stage" }
+$source = Join-Path $stage $RunName
+python "$PSScriptRoot\analyze_correspondences.py" --input-dir $source
+if ($LASTEXITCODE -ne 0) { throw "Analysis failed. Original evidence retained: $source" }
+Write-Host "ANCHOR_CORRESPONDENCES_DOWNLOADED_AND_ANALYZED: $stage"

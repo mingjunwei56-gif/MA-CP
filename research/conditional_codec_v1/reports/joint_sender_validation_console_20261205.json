@@ -1,0 +1,26 @@
+{
+  "source": "User supplied console. Rounded AP and bytes preserved as printed. Remote result.json, training.json and checkpoints not independently inspected locally.",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/joint_sender_v1/runs/run_20261205_002134",
+  "status_reported": "JOINT_SENDER_VALIDATION_COMPLETED",
+  "split": "validate",
+  "frames_printed": null,
+  "protocol": {"epochs_per_architecture": 1, "seed": 303, "rate_weight": 0.05, "training_threshold": 0.5, "validation_thresholds": [0.4, 0.5, 0.6]},
+  "dense_reference": {"ap70": 0.810481, "mean_application_bytes": 247920.0, "selected_percent": 100.0},
+  "rows": [
+    {"name": "separate_0.40", "ap70": 0.797326, "mean_application_bytes": 27303.4, "selected_percent": 6.60, "ap70_drop_pp": 1.315535},
+    {"name": "separate_0.50", "ap70": 0.794073, "mean_application_bytes": 25158.1, "selected_percent": 5.39, "ap70_drop_pp": 1.640806},
+    {"name": "separate_0.60", "ap70": 0.790215, "mean_application_bytes": 23258.8, "selected_percent": 4.32, "ap70_drop_pp": 2.026608},
+    {"name": "shared_0.40", "ap70": 0.797379, "mean_application_bytes": 34471.8, "selected_percent": 8.41, "ap70_drop_pp": 1.310232},
+    {"name": "shared_0.50", "ap70": 0.790946, "mean_application_bytes": 30713.0, "selected_percent": 6.57, "ap70_drop_pp": 1.953538},
+    {"name": "shared_0.60", "ap70": 0.784382, "mean_application_bytes": 26736.9, "selected_percent": 4.69, "ap70_drop_pp": 2.609914}
+  ],
+  "conclusions": [
+    "All six measured validation points fail the previously stated 1-pp AP70 drop margin relative to the original frozen dense conditional codec.",
+    "Observed application-byte savings are approximately 86.10%-90.62%; this is not evidence of better quality at matched rate.",
+    "Shared0.50 and shared0.60 are dominated by measured separate points. Shared0.40 has only about 0.0053-pp higher AP70 than separate0.40, at about 26.25% more bytes; significance not tested.",
+    "No communication-accuracy benefit from trunk sharing established in this single-epoch single-seed run. Shared model has fewer parameters, but runtime/energy were not measured.",
+    "Both architectures use real receiver summary; this comparison cannot establish the causal benefit of feedback.",
+    "The old dense reference is a pre-joint-training checkpoint. Current sparse losses mix changed codec behavior and selection; their separate contributions have not been identified."
+  ],
+  "next_proposed_not_executed": "Before retraining, evaluate each trained joint codec with its mask forced fully open on validation, optionally one lower-threshold sparse point. This is a diagnostic, not a guaranteed AP upper bound. Preserve all old evidence and the 1-pp margin."
+}

@@ -1,0 +1,69 @@
+Late-box constant-velocity baseline -- 2026-11-21
+
+Reference read:
+Bridging Cooperative Perception and C-V2X Direct Communication:
+Measurement, Design, and Evaluation, Ruoshen Mo, 2026.
+User-supplied PDF under Documents/智能体协同通信.
+PDF page 49, printed page 40: Spatial Padding for Motion Compensation.
+The thesis pads selected feature neighborhoods to tolerate asynchronous motion.
+It does not supply the constant-velocity box extrapolation implemented here.
+This is an added baseline motivated by the stale-information problem, not a
+reproduction of the thesis's compensation algorithm.
+
+Formula (sampling-frame time):
+v_xy = (p_xy(s) - p_xy(s-1)) / (s - (s-1))
+p_xy_hat(t) = p_xy(s) + v_xy * (t-s)
+All positions are represented in a common world coordinate system using the
+sender observation-time pose. No current remote observation or GT identity,
+GT velocity, object labels or future data is used to estimate motion.
+Frame timing avoids asserting an unverified physical sampling interval.
+
+Association baseline:
+For each sender, use its confidence-filtered candidates and per-sender original
+NMS to obtain representatives. Match consecutive observation centers by mutual
+nearest neighbors within an explicitly supplied XY distance gate. Reject ties.
+Pre-NMS candidates near an associated representative inherit its XY shift.
+Yaw, height, box dimensions and confidence are held fixed. Original combined
+postprocessing, NMS, range filters and GT generation remain in use.
+This is a simple baseline, not a full multi-object tracker: nearby vehicles,
+crossings, false positives and rapid maneuvers can cause wrong associations.
+The 2 m example gate is an algorithmic smoke-test setting, not a measured
+localization error, motion bound, standard requirement or tuned optimum.
+
+Causality and fallback:
+- Only consecutive received source frames provide a velocity estimate.
+- Store unextrapolated observations; do not recursively extrapolate predictions.
+- Reset histories at scene boundaries; never mix sender identities.
+- Missing/empty/out-of-range messages or history gaps cause unshifted fallback.
+- The ego fused prediction and intermediate features are not compensated.
+- No bandwidth, loss or pose-noise constraints combined in the initial test.
+
+Isolation:
+Added constant_velocity.py, late_cv.py and test_late_cv.py within cosdh_platform.
+evaluate.py option defaults to --late-cv-mode off.
+Pre-change evaluator snapshot: evaluate_before_late_cv.py in this evidence folder.
+Pre-change evaluator SHA256:
+A5326596365A221F5144FFD6BE2B83E46F5C1C95D7D737B7DC79083BA3203668
+No upstream CoSDH file modified.
+
+Local validation completed:
+- Python syntax compilation.
+- Three CPU tests covering constant velocity, no recursive drift, history gaps,
+  scene reset, sender separation, future-frame rejection, ambiguous matching,
+  rotated/moving sender and moving ego coordinates, static-object invariance,
+  exact identity/zero-age behavior and projection-hook restoration.
+- Tests use synthetic geometry; they do not validate the actual GPU model,
+  upstream postprocessor integration or AP improvement.
+
+Remote validation sequence (new empty output directory for each run):
+1. identity mode, delay 1, first 10 frames; check cv_verified_frames=10,
+   cv_max_abs_difference=0, unchanged GT hash and AP vs original delayed run.
+2. constant_velocity mode, delay 0, first 10 frames; no displacement, prediction
+   comparison must pass. History wrapper uses its original delay-0 behavior.
+3. constant_velocity mode, delay 1, first 10 frames; inspect audit matches,
+   shifts, fallbacks and unchanged GT hash. AP can improve or decline.
+4. Only after these checks run paired full-test delayed baseline/compensation.
+   Record AP50/AP70, coverage of associated boxes and association gate.
+   Do not tune the association gate on test-set AP.
+
+Remote GPU/model inference has not yet been run for this new adapter.

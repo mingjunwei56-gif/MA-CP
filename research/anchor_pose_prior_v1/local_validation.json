@@ -1,0 +1,11 @@
+{
+  "status": "POSE_PRIOR_LOCAL_VALIDATION_OK",
+  "synthetic_tests_passed": 6,
+  "recorded_agent_frames": 20,
+  "old_protocol_packet_and_transform_identity": true,
+  "shared_configuration_in_clean_and_noisy": true,
+  "solver_max_iterations_hit": false,
+  "parameter_sweep": false,
+  "model_training": false,
+  "AP_evaluated": false
+}

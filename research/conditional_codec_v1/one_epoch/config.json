@@ -1,0 +1,33 @@
+{
+  "schema": "conditional-codec-phase1-v1",
+  "seed": 303,
+  "channels": [
+    64,
+    128,
+    256
+  ],
+  "conditional_latents": [
+    4,
+    8,
+    16
+  ],
+  "independent_latents": [
+    4,
+    8,
+    21
+  ],
+  "summary_channels": 4,
+  "summary_stride": 4,
+  "hidden_channels": 64,
+  "total_application_budget_bytes": 250000,
+  "epochs": 1,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "workers": 0,
+  "device": "cuda",
+  "max_train_batches": 0,
+  "max_val_batches": 0,
+  "checkpoint_epoch": 26,
+  "receiver_grid": "Warp sender features on sender using shared poses. Receiver summary remains on receiver grid.",
+  "phase": "Synchronous two-agent ideal link, accurate dataset pose, dense fixed allocation; no late detection sharing, history, masks, RVQ, PHY or MAC."
+}

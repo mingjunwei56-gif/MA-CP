@@ -1,0 +1,16 @@
+{
+  "schema": "channel-stage-closeout-status-v1",
+  "date": "2026-11-24",
+  "timezone": "Asia/Shanghai",
+  "status": "STAGE_EVIDENCE_ARCHIVED_AND_VERIFIED",
+  "archive": "E:\\MA-SemCom\\cosdh\\cosdh_platform\\stage_closeout\\channel_reference_2026-11-24\\remote_evidence\\channel_reference_evidence_2026-11-24.tar.gz",
+  "archive_sha256": "a07228f0405ca565e57e26a2f346675211e3ec7ad211fbcf2544c8023e9cb13d",
+  "verified_files": 570,
+  "notes": [
+    "Copied downloaded files from E drive root to intended archive directory after reversed command execution.",
+    "Archive SHA256, member paths, membership, sizes and per-file SHA256 verified without extraction.",
+    "No new experiment or original CoSDH modification.",
+    "Evidence archive verification does not assert active local/remote workspaces identical or complete calibrated wireless channel modeling.",
+    "Earlier local code snapshot remains an immutable pre-download snapshot; this status is its closure addendum."
+  ]
+}

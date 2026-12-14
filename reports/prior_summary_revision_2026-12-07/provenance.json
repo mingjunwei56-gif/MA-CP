@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07",
+  "source": "C:\\Users\\wmj\\AppData\\Roaming\\dsh-desktop\\harness\\whale-work\\先验摘要语义通信模型_v0.4.pdf",
+  "source_sha256": "bb906f40cf2c0a426eb4b37d8ce166ba33db6e647e908c18e85bfcbbc568cfb3",
+  "source_modified": false,
+  "output": "E:\\MA-SemCom\\cosdh\\output\\pdf\\先验摘要语义通信模型_修订建议稿_20261207.pdf",
+  "output_sha256": "64594dab63de36a628e36919f809774814cba14f418ada83bcdfcd37fe8e0d3a",
+  "status": "RENDER_REVIEWED",
+  "empirical_results_added": false,
+  "model_training": false,
+  "source_scope": "Read existing v0.4; retain original. Revises definitions and assumption strength; multi-agent section conditional only.",
+  "page_count": 9,
+  "qa": {
+    "rendered_all_pages": true,
+    "visually_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "clipping_or_missing_glyphs_observed": false,
+    "source_hash_unchanged": true,
+    "fonts": "Embedded Microsoft YaHei TrueType regular and bold",
+    "reference_links": 6
+  }
+}

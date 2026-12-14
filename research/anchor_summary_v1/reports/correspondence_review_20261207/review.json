@@ -1,0 +1,49 @@
+{
+  "status": "DOWNLOADED_CORRESPONDENCES_RECOMPUTED_OK",
+  "analysis_source": "cosdh_platform\\research\\anchor_summary_v1\\capture_v1\\analysis_v1\\downloaded\\capture_20261207_025123\\download_20261207_160916\\capture_20261207_025123",
+  "source_sha256": {
+    "capture_result.json": "f97727b54543e1b03ca5e9e06c5f1c2276760865b53cbf62ab7e7b36d53fe6c9",
+    "capture_frames.jsonl": "6a2cb8f77e90cd7409c6943860c8e8a37c3a431d6aa8cf2a627c2bd8dfdca7c4",
+    "correspondences.zip": "16708979002f9277f4d4850d0358065e8cfd8f752f78da3b1169907656d00bb4",
+    "frames.jsonl": "9b58783a16d2c9cb590fa47463c5a76d5337d88e3c4ec2d8ba4f7a66fd174bfd",
+    "result.json": "53355f6456c2d2904a5a93658209d29d34396fb19e47a8aea5dbf3651eb3731b"
+  },
+  "summary": {
+    "clean_age0": {
+      "agent_frames": 10,
+      "accepted": 7,
+      "median_true_pose_inlier_rmse_m": 0.47263369414806106,
+      "median_true_pose_inlier_bias_vector_m": 0.1458648715423448,
+      "median_true_pose_inlier_directional_coherence": 0.3754922088402276,
+      "total_fit_inliers": 194,
+      "fit_inliers_not_geometric_nearest": 0,
+      "maximum_receiver_coordinate_quantization_m": 0.006990591715835954,
+      "maximum_conditional_grid_offset_effect_m": 0.005137503008557349
+    },
+    "noisy_age0": {
+      "agent_frames": 10,
+      "accepted": 9,
+      "median_true_pose_inlier_rmse_m": 0.4690349146410878,
+      "median_true_pose_inlier_bias_vector_m": 0.18115990705644436,
+      "median_true_pose_inlier_directional_coherence": 0.45461314707557754,
+      "total_fit_inliers": 201,
+      "fit_inliers_not_geometric_nearest": 0,
+      "maximum_receiver_coordinate_quantization_m": 0.006990591715835954,
+      "maximum_conditional_grid_offset_effect_m": 0.005137503008557349
+    },
+    "noisy_age1": {
+      "agent_frames": 10,
+      "accepted": 9,
+      "median_true_pose_inlier_rmse_m": 0.5241817469090758,
+      "median_true_pose_inlier_bias_vector_m": 0.2659912090537336,
+      "median_true_pose_inlier_directional_coherence": 0.5865734073984337,
+      "total_fit_inliers": 197,
+      "fit_inliers_not_geometric_nearest": 2,
+      "maximum_receiver_coordinate_quantization_m": 0.006990591715835954,
+      "maximum_conditional_grid_offset_effect_m": 0.005326482317043977
+    }
+  },
+  "max_fixed_match_raw_vs_quant_receiver_RMSE_difference_m": 0.0014006811297122557,
+  "clean_all_matches_RMSE_median_m": 1.5965655230614952,
+  "scope": "Downloaded real correspondence evidence rechecked; no new model, RANSAC or gate changes. Fixed-match quantization comparison does not bound effect on correspondence selection or estimated pose."
+}

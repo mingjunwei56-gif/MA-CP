@@ -1,0 +1,37 @@
+User-reported remote C24 first-frame timeline diagnosis
+FIRST_FRAME_SLOT_AUDIT_OK runs/channel24_first_frame/result.json
+Console evidence; full remote JSON/source logs not yet inspected locally.
+Frame0 deadline100ms.
+receiver_pose:0..0.5ms,received0.5,on-time.
+sender_pose_alignment:1..2ms,received2,on-time.
+session_config:2.5..3.5ms,received3.5,on-time.
+demand_feedback:first4..26.5ms,received26.5,on-time;3scheduled attempts.
+supply_confidence_logits:first26.5..373ms,received373,late;3scheduled.
+request_alignment_context:first373..373.5ms,received373.5,late;2scheduled.
+late_detection_candidates:first373.5..379ms,received379,late;2scheduled.
+feature_update:not in recorded service plans;do not infer never submitted.
+At100ms active supply_confidence_logits frame0,693TBs ->346.5ms service.
+At final run cut, frame0 attempt counters:receiver_pose1,alignment1,
+session1,demand3,confidence3,request_alignment3,late3.
+
+Conclusion: identified concrete first-frame blocker under current whole-
+message FIFO/reserved10PRB policy is confidence-logit message,346.5ms
+service alone exceeds100ms deadline. Initial transmission already misses,
+so retries are not required to explain first deadline miss. Following
+request-alignment/late messages wait behind it; confidence also required
+for feature availability. Features need demand AND request alignment before
+selection/preparation, so late alignment can block progress too. Absence
+from plans alone does not establish no feature ever generated/submitted.
+
+Demand arrived26.5ms but still3attempts by finalcut; consistent with delayed
+ACK sharing FIFO, but exact ACK linkage/timing not printed here. Treat
+late ACK explanation as plausible until matched receipt dependencies are
+read, not as fully established packet-loss evidence. ZeroTB erasure in C23.
+100ms retry shorter than346.5ms first-confidence service can cause redundant
+attempts; preserve baseline and evaluate any later policy separately.
+
+Do not attribute result to generic physical channel impossibility. Large
+FP32 confidence metadata plus conditional grant and nonpreemptive FIFO is
+the demonstrated combination. No parameter adjustment/new AP run needed
+to identify it. Potential mainline intervention: reduce/encode confidence
+message workload preserving decision behavior first; keep original baseline.

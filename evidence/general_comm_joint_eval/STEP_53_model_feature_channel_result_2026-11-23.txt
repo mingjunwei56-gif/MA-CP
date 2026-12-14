@@ -1,0 +1,37 @@
+User-reported remote C20 ten-frame model feature-channel pilot
+MODEL_FEATURE_CHANNEL_PILOT_OK runs/channel20_model_features/pilot_result.json
+Evidence source: supplied console; full remote logs/results not inspected locally.
+
+LOS MCS20: AP70 rounded0.91928337; prediction_verified10.
+Remote scale inputs used30/excluded0; late used10/excluded0.
+Attempts30 retries0 confirmations30; clean recovery PASS.
+TB8957 attempted0 erased; padded MAC3770897B; complete60/incomplete0.
+60 complete messages include30 feature updates and30 feedback messages,
+not60 source updates or perception frames.
+
+NLOS MCS20: AP70 rounded0.88198167; prediction_verified0 (not an
+equivalence assertion for intentionally changed inputs).
+Remote scale inputs used0/excluded30; late used10/excluded0.
+Feature attempts9 confirmations0; failed routes3/outstanding3;
+reported control_failures18; all_routes_recoveredFalse.
+TB3465 attempted3465 erased; padded MAC1458765B;
+complete0/incomplete9. No data arrives, hence no generated feature ACKs.
+Rounded AP70 change: -3.730170 percentage points (10-frame pilot only).
+
+PASS means expected degraded state was accepted and no fully erased
+features reached receiver/model; it does not mean communication recovered.
+Three failed routes are scale routes, not three neighbors. Outstanding
+includes terminal failed current snapshot retained by original RecoveryLink,
+not proof of an actively progressing pending transfer at final deadline.
+control_failures is len(flow.failures), which includes rejected subsequent
+feature enqueues on failed routes, not exclusively control-message loss.
+Do not label those18 entries as18 control packets lost; full events needed
+to enumerate exact reasons.
+
+Conclusion: conditional TB reception gates real model features correctly;
+clean preserves predictions, total feature loss changes detection outputs.
+Ideal/unchanged control and late paths remain. Thus this is not ego-only,
+complete-interface impairment, real PC5 reliability or full-test AP evidence.
+Lower failed-case MAC bytes reflect failed routes/omitted future updates,
+not efficiency at equal detection quality. Existing FIFO rate/clock remains
+an assumed service model separate from physical TB airtime. Preserve results.

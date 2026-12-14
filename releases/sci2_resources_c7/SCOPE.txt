@@ -1,0 +1,25 @@
+C7 SCI2 resource derivation for TBS, not a complete SCI polar PHY encoder
+
+Primary sources pinned:
+TS38.212V16.5.0 8.4.1.1:format2A fieldbits4+1+2+8+16+1+2+1=35;
+8.4.4:CRC24,Q'_SCI2=min(ceil((O+L)beta/(QmSCI2*R)),ceil(alpha*sumM))+gamma.
+https://www.etsi.org/deliver/etsi_ts/138200_138299/138212/16.05.00_60/ts_138212v160500p.pdf
+TS38.211V16.2.0 8.3.1.2:SCI2QPSK,modulationorder2.
+TS38.213V16.12.0 table9.3-2:betaindex1=1.25,validindex0..18,reserved19..31.
+TS38.331V16.1.0 SL-PSSCH-Config sl-Scaling listsreferencefractionconfigurations.
+TS38.214V16.16.0 8.1.3.2 explicitly usesgamma0 forTBSresource deduction.
+Version-specific calculations,not a claimofcompletecross-revisionconformance.
+
+This example selectsbetaindex1,alpha.5 (validconfigurationchoices,notmandatory
+or measured). Reuses C6 explicit10PRB/14SLsymbol/PSCCH240RE/DMRS{2}allocation.
+sumM forSCI2 cap uses scheduledsubcarriers minusPSCCHregion per38.212,not
+the dataREafterallDMRSdeductions. DerivedSCI2symbols112(MCS10),67(MCS20).
+ReplacesC6handfilled40 entirely. NetdataRE968/1013,TBS161/421bytes.
+OldC6output177/437 preservedasoldconditionalcase,notrealmeasuredcapacity.
+
+Three localtests pass:fieldbits,ceil/resourcecap,invalidconfiguration,and
+complete replacementof oldmanualinput. Localrunruns/channel07_sci2_resources.
+Not yetuploaded/synchronizedremote. NoGPU/AP/model/recoverycodechange.
+Not actuallyencoding/decodingSCI,noSCIerrorprobability,actualgammaREmapping,
+HARQslotresource orMAC/RLC packetsegmentation. ControlACKinapplicationrecovery
+isnotPSFCHHARQfeedback. Nextpacketmappingmustretaintheselayerdistinctions.

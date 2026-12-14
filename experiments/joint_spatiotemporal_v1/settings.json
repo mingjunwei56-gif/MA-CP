@@ -1,0 +1,14 @@
+{
+  "schema": "original-cosdh-joint-spatiotemporal-v1",
+  "epoch": 26,
+  "seed": 303,
+  "common_history_margin": 5,
+  "expected_full_frames": 2090,
+  "age_levels_frames": [0, 1],
+  "translation_levels_std_m_per_axis": [0.0, 0.2],
+  "yaw_levels_std_deg": [0.0, 0.5],
+  "smoke_frames": 10,
+  "time_basis": "Sample frames are authoritative. Standard OPV2V records at 10Hz according to author documentation, as recorded in sibling age_sensitivity_v1/采样间隔核实_20261129.txt. One saved-frame offset corresponds nominally to 100ms, not measured network latency.",
+  "parameter_basis": "Controlled factorial, not device settings. Translation0.2m and yaw0.5deg chosen from existing one-factor scan with comparable observable AP70 losses. Age1 chosen from existing age scan. No new levels optimized on this experiment.",
+  "scope": "Original fixed CoSDH intermediate+late path. Current ego and merged GT; remote intermediate observations/supply and late detections historical together. Then corrupt remote alignment estimates only. Preserve original history mixed-time range gates; pose noise cannot change selected links. No compensation, new codec, transport, loss, queue or radio model."
+}

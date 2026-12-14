@@ -1,0 +1,12 @@
+Step 40: inspect reference curve coverage without changing conditions
+Release: releases/curve_coverage_c12
+Two local tests passed: boundaries/signed distances, real-curve selection
+and rejection of tampered reference values. Full remote audit pending.
+
+User-reported C11 result, preserved as console evidence (full files not yet
+local): LOS MCS10 10verified/0pending TBLER0 above_grid; LOS MCS20 same;
+NLOS MCS10 same; NLOS MCS20 0verified/10pending TBLER1 below_grid.
+These are reference boundary outcomes, not calibrated deployment claims.
+New audit will quantify separation from actual selected curve endpoints.
+No parameter changes or additional AP/queue trials. Original code untouched.
+Remote synchronization/execution not yet confirmed for C12.

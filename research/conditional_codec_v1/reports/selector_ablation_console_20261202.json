@@ -1,0 +1,22 @@
+{
+  "source": "User supplied server console; rounded fields retained as printed. Remote artifacts not independently downloaded or inspected.",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/selector_ablation_v1/runs/no_policy_summary_20261202_042926",
+  "status_reported": "SELECTOR_ABLATION_COMPLETED",
+  "split": "validate",
+  "frames": 1980,
+  "epochs": 1,
+  "seed": 303,
+  "results": {
+    "ego": {"ap50": 0.773149, "ap70": 0.679247, "mean_application_bytes": 0.0, "selected_percent": 0.0},
+    "dense_conditional": {"ap50": 0.913032, "ap70": 0.810481, "mean_application_bytes": 247920.0, "selected_percent": 100.0},
+    "policy_with_summary": {"ap50": 0.894850, "ap70": 0.802051, "mean_application_bytes": 76555.3, "selected_percent": 34.36},
+    "policy_without_summary": {"ap50": 0.895055, "ap70": 0.805404, "mean_application_bytes": 117465.1, "selected_percent": 57.42}
+  },
+  "reported_without_minus_with": {"ap70_pp": 0.3352365957265069, "mean_application_bytes": 40909.836363636365},
+  "without_summary_saving_vs_dense": 0.5261975433587244,
+  "without_summary_ap70_change_vs_dense_pp": -0.5077477910425898,
+  "with_summary_saving_vs_without_approx": 0.3482719548189207,
+  "intervention": "Only spatial selector receives zero summary. Both conditional encoders still receive real summary; both transmit and charge feedback. Same training settings; realized byte rates differ.",
+  "conclusion": "Summary-enabled policy produced a lower-rate operating point with slightly lower AP70. Neither operating point dominates the other. Does not establish equal-rate accuracy superiority, statistical significance, or uniquely useful/nonredundant selected content.",
+  "next_proposed_not_executed": "Reuse both frozen selector checkpoints for a small validation threshold sweep, reporting actual bytes and AP to obtain overlapping-rate comparisons; no additional training or wireless integration."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "POSITION_ANALYZER_LOCAL_VALIDATION_OK",
+  "synthetic_tests_passed": 6,
+  "powershell_parser": "PASS",
+  "download_plan_only": "PASS",
+  "experiment_source_release": "PASS:49 pinned files unchanged",
+  "real_position_evidence_downloaded": false,
+  "real_analysis_completed": false,
+  "model_executed": false,
+  "files_sha256": {
+    "analyze_positions.py": "61fa340f9f3230d80f572053740ecd16cf47c5f891c480938270d54585533419",
+    "baseline_reference.json": "b27687f0644b13cae4b05a4840916e533f00a8d15c0ff1f6b47d8423216ab1a3",
+    "download_and_analyze.ps1": "4a28cbca7db5582318c6529a4e031bd367ec00f45da2005bdfb51baabea465ce",
+    "README.txt": "0938c1e2208af193bb348f499292ccc28dafb99a4645ffda19e953182d273baf",
+    "test_analysis.py": "63372adf46804ef98656b9e6bb3494dbda881cd8454b7e6a65e29b8a6413f6cb"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "status": "DOWNLOADED_JOINT_BASELINE_RECOMPUTED_OK",
+  "recorded_date": "2026-12-07",
+  "source": "E:\\MA-SemCom\\cosdh\\cosdh_platform\\experiments\\joint_spatiotemporal_v1\\downloaded\\full_20261206_212103",
+  "source_sha256": {
+    "conclusions.txt": "dba11b57a8ffcdbd48cb3305b6a9162f00fb1e61c76d19a3379b6c184f8fe575",
+    "full_20261206_212103.log": "755d8e630f0ceb2c00ee3872c6013fadc625d5d6bf767a28b1ef54627562d673",
+    "partial_results.json": "be2c19d5d85f937e9638e32d8e473b6f0f487b8714f944538876129e513927eb",
+    "plan.json": "943a721240cfb5bbc55e3f39e75c074d24ec35e76e0b28e84adb54e960d4e065",
+    "suite_result.json": "f7c809066a00953bcc1851057721785def8d72dafbf6dbea8eccb9c41b8292e8"
+  },
+  "analyzer_sha256": "3bfda8d06bd65d26c9ebb4bf9f2c1444c03c118045e5bb147bfb0e751396691b",
+  "matched_release_sha256": {
+    "README.txt": "37623275fc053648845f729d7fd75f8c7c37375b68c7d92149b616c9ee835b86",
+    "analysis.py": "4df2d4bbf2c4548268194c8e79145ae8a795f525a8b39724821da414d436049a",
+    "evaluate.py": "09cc21af09609c3b5ebd018bf5c182c82a10bccbcb0f71b3ca61f219af33e582",
+    "joint_dataset.py": "d917e92160f445e6a346207d5b94cd4406bca246f992c872ee31c9dbe95118f8",
+    "launch_full.py": "3a92d94db258ab61539d8208757181414bfd3b2a5b760fe3cb82e00a33d361b2",
+    "release.py": "e3037819d85d6eddb1bb151f814404282eb40539bad28066c1252657f43cdb01",
+    "run.py": "21d54660e138326733fd4b51b87e0d7cd27c2021a6936eb62b78ba1c63801b5c",
+    "settings.json": "fc39093721ac88f57090430ae25604566e7374b230c057749ab0ee9dccf78d2b",
+    "test_joint.py": "00882b0d70fc7d0f6d61fe5cf0ffbe89fcee62b019da4e54040dea0380a12276",
+    "upload.ps1": "4da105bf637a6367c48116f732a755572f9016804ec05e25abe7c1d3819b17b0",
+    "../age_sensitivity_v1/age_dataset.py": "197e9efaf0ccfbde012f49693faf0c81cdc0e6e5dcad2015eb7f1987e63458a4",
+    "../pose_sensitivity_v1/pose_dataset.py": "5919ebb2b40848be2c560712e9b05216c346223fcb53bb2f815fd241a707ed7b",
+    "../age_sensitivity_v1/prediction_archive.py": "d21127f42b32e8c16fe60f38d1c592f8dcb73c549710692ec62ca467e261c0bd"
+  },
+  "cases": 10,
+  "frames_per_case": 2090,
+  "seed": 303,
+  "epoch": 26,
+  "gt_sha256": "107bfc28bd0948aa185b0889c723ace4a51b2b4dc73d818ddc04369436c6a04f",
+  "frame_indices_sha256": "49fbed75df8cdb0a1a74f80aabf78d0f7643e2d03d62858d4cf4599cb57c9658",
+  "local_checks": [
+    "plan/settings/release hashes",
+    "baseline recorded hashes",
+    "all10 frame and GT digests",
+    "same-age fixed-input and clean-link digests",
+    "AP and gain calculations",
+    "factorial contrasts",
+    "main log10 PASS lines",
+    "clean/zero summary equality",
+    "server conclusion text"
+  ],
+  "server_only_checks": [
+    "2090-frame prediction ZIP bitwise identity",
+    "old age individual result reproduction",
+    "per-frame invariant audit and original source/checkpoint immutability"
+  ],
+  "raw_predictions_downloaded": false,
+  "raw_frame_audits_downloaded": false,
+  "invariants": {
+    "common_frames_and_GT": true,
+    "identical_inputs_and_links_within_each_age": true,
+    "scope": "Age may change original mixed-time range selection and available historical agents; pose noise cannot change links."
+  },
+  "results": {
+    "clean": {
+      "ap30": 0.9697109353452442,
+      "ap50": 0.9627625929867099,
+      "ap70": 0.9195923179647078,
+      "change_vs_clean_pp": 0.0,
+      "change_vs_ego_pp": 15.746722413954373,
+      "gain_retention": 1.0,
+      "at_or_below_ego_point_estimate": false
+    },
+    "ego": {
+      "ap30": 0.8935599267114073,
+      "ap50": 0.8709021376586124,
+      "ap70": 0.762125093825164,
+      "change_vs_clean_pp": -15.746722413954373,
+      "change_vs_ego_pp": 0.0,
+      "gain_retention": 0.0,
+      "at_or_below_ego_point_estimate": true
+    },
+    "zero": {
+      "ap30": 0.9697109353452442,
+      "ap50": 0.9627625929867099,
+      "ap70": 0.9195923179647078,
+      "change_vs_clean_pp": 0.0,
+      "change_vs_ego_pp": 15.746722413954373,
+      "gain_retention": 1.0,
+      "at_or_below_ego_point_estimate": false
+    },
+    "age0_xy0_yaw0.5": {
+      "ap30": 0.9621738694563562,
+      "ap50": 0.9326480633220647,
+      "ap70": 0.8170643145108156,
+      "change_vs_clean_pp": -10.252800345389213,
+      "change_vs_ego_pp": 5.49392206856516,
+      "gain_retention": 0.3488930536869423,
+      "at_or_below_ego_point_estimate": false
+    },
+    "age0_xy0.2_yaw0": {
+      "ap30": 0.969521098396233,
+      "ap50": 0.9575641819987638,
+      "ap70": 0.8211288037990075,
+      "change_vs_clean_pp": -9.84635141657002,
+      "change_vs_ego_pp": 5.900370997384352,
+      "gain_retention": 0.37470470630482333,
+      "at_or_below_ego_point_estimate": false
+    },
+    "age0_xy0.2_yaw0.5": {
+      "ap30": 0.9592003335126914,
+      "ap50": 0.9153333705302202,
+      "ap70": 0.7198557481833048,
+      "change_vs_clean_pp": -19.973656978140298,
+      "change_vs_ego_pp": -4.226934564185925,
+      "gain_retention": -0.2684326587506309,
+      "at_or_below_ego_point_estimate": true
+    },
+    "age1_xy0_yaw0": {
+      "ap30": 0.9663243135129198,
+      "ap50": 0.9169946269364493,
+      "ap70": 0.5971959627464386,
+      "change_vs_clean_pp": -32.23963552182691,
+      "change_vs_ego_pp": -16.492913107872543,
+      "gain_retention": -1.0473870481934013,
+      "at_or_below_ego_point_estimate": true
+    },
+    "age1_xy0_yaw0.5": {
+      "ap30": 0.9507385908527944,
+      "ap50": 0.8391282961051129,
+      "ap70": 0.5078393342342505,
+      "change_vs_clean_pp": -41.17529837304572,
+      "change_vs_ego_pp": -25.428575959091347,
+      "gain_retention": -1.6148488104773566,
+      "at_or_below_ego_point_estimate": true
+    },
+    "age1_xy0.2_yaw0": {
+      "ap30": 0.9639781750178801,
+      "ap50": 0.8448660520092969,
+      "ap70": 0.5170148704057447,
+      "change_vs_clean_pp": -40.257744755896304,
+      "change_vs_ego_pp": -24.511022341941935,
+      "gain_retention": -1.556579312036443,
+      "at_or_below_ego_point_estimate": true
+    },
+    "age1_xy0.2_yaw0.5": {
+      "ap30": 0.9423809185475588,
+      "ap50": 0.7777541991573873,
+      "ap70": 0.45635046527237927,
+      "change_vs_clean_pp": -46.32418526923285,
+      "change_vs_ego_pp": -30.577462855278476,
+      "gain_retention": -1.94183030928274,
+      "at_or_below_ego_point_estimate": true
+    }
+  },
+  "factorial_contrasts": {
+    "age_xy_at_yaw0_pp": 1.8282421825006279,
+    "age_yaw_at_xy0_pp": 1.3171374941704062,
+    "xy_yaw_at_age0_pp": 0.12549478381893575,
+    "age_xy_yaw_three_way_pp": 2.7437275540633244,
+    "interpretation": "Descriptive factorial contrasts of aggregate AP70, in percentage points. A negative pair contrast indicates lower AP than an additive single-factor comparison at that slice. AP is nonlinear; no mechanistic or statistical interaction claim, no monotonicity assumed."
+  },
+  "sum_of_single_factor_losses_pp": 52.33878728378615,
+  "actual_joint_loss_pp": 46.32418526923285,
+  "actual_AP_above_naive_additive_prediction_pp": 6.014602014553297,
+  "counterfactuals": {
+    "remove_pose_errors_keep_age": {
+      "ap70": 0.5971959627464386,
+      "improvement_vs_joint_pp": 14.084549747405934,
+      "change_vs_ego_pp": -16.492913107872543
+    },
+    "replace_history_with_synchronous_observations_keep_pose_errors": {
+      "ap70": 0.7198557481833048,
+      "improvement_vs_joint_pp": 26.35052829109255,
+      "change_vs_ego_pp": -4.226934564185925
+    },
+    "remove_both": {
+      "ap70": 0.9195923179647078,
+      "improvement_vs_joint_pp": 46.32418526923285
+    },
+    "scope": "Existing factorial conditions, not results of a practical compensation algorithm. Switching observation age can also change original mixed-time range selection. No inference GT access is proposed."
+  },
+  "next_step": "Fixed failing joint condition: diagnose original CoSDH selection versus alignment/fusion before proposing a compensation-aware summary codec. No new experiment launched by this analysis."
+}

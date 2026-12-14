@@ -1,0 +1,9 @@
+{
+  "schema": "channel-inputs-c1",
+  "files": {
+    "export_geometry.py": "3ad11395c6426d7aaae4643e29880523ebfbcca5aedeb2bf944f4750c2bec6aa",
+    "pathloss.py": "95e0fb124e48848c475e811c7e1f3ca6cd5b4623dac654ed546ed364c8b01212",
+    "SCOPE.txt": "130bcc649a7d6cb1e2389e371c23afa6e43c512636198abc30c0848f5e29c447",
+    "test_channel_inputs.py": "5ef34e9d27c744cb955a581a7d2e6131dfcc13e9027ba3b8db566bd97356bc21"
+  }
+}

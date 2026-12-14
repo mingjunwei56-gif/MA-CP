@@ -1,0 +1,205 @@
+{
+  "status": "SCENE_FACTOR_STRATIFICATION_COMPLETED",
+  "first10_nonwarmup": {
+    "sync_correct_observations": 177,
+    "lost_correct_observations": 7,
+    "lost_fraction": 0.03954802259887006,
+    "median_motion_m": 0.5244892491464982
+  },
+  "rest_nonwarmup": {
+    "sync_correct_observations": 29799,
+    "lost_correct_observations": 8161,
+    "lost_fraction": 0.27386825061243664,
+    "median_motion_m": 0.7298711785922412
+  },
+  "per_scene": {
+    "0": {
+      "sync_correct_observations": 2751,
+      "lost_correct_observations": 374,
+      "lost_fraction": 0.13595056343147946,
+      "median_motion_m": 1.0344855391918633
+    },
+    "1": {
+      "sync_correct_observations": 2577,
+      "lost_correct_observations": 1253,
+      "lost_fraction": 0.4862242918121847,
+      "median_motion_m": 0.8990797428242194
+    },
+    "2": {
+      "sync_correct_observations": 1800,
+      "lost_correct_observations": 919,
+      "lost_fraction": 0.5105555555555555,
+      "median_motion_m": 0.995071335205049
+    },
+    "3": {
+      "sync_correct_observations": 4216,
+      "lost_correct_observations": 1958,
+      "lost_fraction": 0.4644212523719165,
+      "median_motion_m": 0.9562312826347497
+    },
+    "4": {
+      "sync_correct_observations": 1030,
+      "lost_correct_observations": 104,
+      "lost_fraction": 0.10097087378640776,
+      "median_motion_m": 0.776352087639976
+    },
+    "5": {
+      "sync_correct_observations": 1089,
+      "lost_correct_observations": 260,
+      "lost_fraction": 0.23875114784205692,
+      "median_motion_m": 0.6406146358405403
+    },
+    "6": {
+      "sync_correct_observations": 1651,
+      "lost_correct_observations": 133,
+      "lost_fraction": 0.08055723803755299,
+      "median_motion_m": 0.4791347238790365
+    },
+    "7": {
+      "sync_correct_observations": 1331,
+      "lost_correct_observations": 12,
+      "lost_fraction": 0.009015777610818933,
+      "median_motion_m": 0.000152587890625
+    },
+    "8": {
+      "sync_correct_observations": 1801,
+      "lost_correct_observations": 158,
+      "lost_fraction": 0.08772903942254304,
+      "median_motion_m": 0.2881181100887302
+    },
+    "9": {
+      "sync_correct_observations": 1925,
+      "lost_correct_observations": 1185,
+      "lost_fraction": 0.6155844155844156,
+      "median_motion_m": 0.9684346772669746
+    },
+    "10": {
+      "sync_correct_observations": 1745,
+      "lost_correct_observations": 118,
+      "lost_fraction": 0.067621776504298,
+      "median_motion_m": 0.4049923059049493
+    },
+    "11": {
+      "sync_correct_observations": 2268,
+      "lost_correct_observations": 267,
+      "lost_fraction": 0.11772486772486772,
+      "median_motion_m": 0.48418824052900555
+    },
+    "12": {
+      "sync_correct_observations": 2824,
+      "lost_correct_observations": 772,
+      "lost_fraction": 0.273371104815864,
+      "median_motion_m": 0.6610098984537701
+    },
+    "13": {
+      "sync_correct_observations": 662,
+      "lost_correct_observations": 214,
+      "lost_fraction": 0.32326283987915405,
+      "median_motion_m": 0.7816556923334506
+    },
+    "14": {
+      "sync_correct_observations": 1171,
+      "lost_correct_observations": 294,
+      "lost_fraction": 0.251067463706234,
+      "median_motion_m": 0.923247343550912
+    },
+    "15": {
+      "sync_correct_observations": 1135,
+      "lost_correct_observations": 147,
+      "lost_fraction": 0.12951541850220263,
+      "median_motion_m": 0.502110864896524
+    }
+  },
+  "distance_stratified_motion": [
+    {
+      "distance_interval_m": [
+        0,
+        20
+      ],
+      "motion_group": "motion<0.6m",
+      "sync_correct_observations": 3556,
+      "lost_correct_observations": 55,
+      "lost_fraction": 0.01546681664791901,
+      "median_motion_m": 0.30651896696491504
+    },
+    {
+      "distance_interval_m": [
+        0,
+        20
+      ],
+      "motion_group": "motion>=0.6m",
+      "sync_correct_observations": 5720,
+      "lost_correct_observations": 762,
+      "lost_fraction": 0.1332167832167832,
+      "median_motion_m": 0.9232080376989071
+    },
+    {
+      "distance_interval_m": [
+        20,
+        40
+      ],
+      "motion_group": "motion<0.6m",
+      "sync_correct_observations": 4348,
+      "lost_correct_observations": 124,
+      "lost_fraction": 0.028518859245630176,
+      "median_motion_m": 0.31224410177298145
+    },
+    {
+      "distance_interval_m": [
+        20,
+        40
+      ],
+      "motion_group": "motion>=0.6m",
+      "sync_correct_observations": 5790,
+      "lost_correct_observations": 2802,
+      "lost_fraction": 0.48393782383419687,
+      "median_motion_m": 0.921861279856349
+    },
+    {
+      "distance_interval_m": [
+        40,
+        70
+      ],
+      "motion_group": "motion<0.6m",
+      "sync_correct_observations": 2700,
+      "lost_correct_observations": 249,
+      "lost_fraction": 0.09222222222222222,
+      "median_motion_m": 0.39761988565753004
+    },
+    {
+      "distance_interval_m": [
+        40,
+        70
+      ],
+      "motion_group": "motion>=0.6m",
+      "sync_correct_observations": 5241,
+      "lost_correct_observations": 2962,
+      "lost_fraction": 0.5651593207403167,
+      "median_motion_m": 0.9421048048095391
+    },
+    {
+      "distance_interval_m": [
+        70,
+        200
+      ],
+      "motion_group": "motion<0.6m",
+      "sync_correct_observations": 819,
+      "lost_correct_observations": 130,
+      "lost_fraction": 0.15873015873015872,
+      "median_motion_m": 0.2369979970912712
+    },
+    {
+      "distance_interval_m": [
+        70,
+        200
+      ],
+      "motion_group": "motion>=0.6m",
+      "sync_correct_observations": 1792,
+      "lost_correct_observations": 1080,
+      "lost_fraction": 0.6026785714285714,
+      "median_motion_m": 0.9761917978111448
+    }
+  ],
+  "source_sha256": "0c60a3240136d8ede6ca6cf24ee1433371b8a24090d5894fbe5f55fcf755c2c3",
+  "scope": "Observational correct-to-incorrect transitions, not AP or causal effect. 0.6m threshold follows prior diagnostic bin boundary, not physical calibration."
+}

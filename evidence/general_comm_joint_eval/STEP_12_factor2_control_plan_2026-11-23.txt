@@ -1,0 +1,11 @@
+Planned finite-service control: B5 factor2, same10 frames, period100ms,
+deadline100ms. Resolved budget105.360928Mbps from same B4 complete UDP workload.
+Only budget factor changes; weights, codec, FIFO, demand, ACK, loss-free policy,
+and current-frame deadline exclusion unchanged. No source modifications/upload.
+New output runs/events07_budget_factor2_smoke; preserve all previous results.
+
+Purpose: test finite service with mean service headroom after factor0.5 overload
+and factor1 boundary tests. Headroom does not guarantee all messages meet deadline
+because bursts/dependencies remain. Normalized sensitivity control, not measured
+wireless capacity or deployment recommendation. No deadline extension this step.
+Record AP, usable feature/late counts and pending states; result pending remote.

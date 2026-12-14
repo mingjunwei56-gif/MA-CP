@@ -1,0 +1,25 @@
+Bounded reversible compression of authentic FP32 confidence-message bytes.
+Local source inspection: fusion_in_one.py warps two-anchor logits before
+where2comm.py applies sigmoid/max, valid-area mask, Gaussian and threshold.
+Anchor-max or confidence mask on sender grid cannot be presumed equivalent
+before bilinear interpolation. Counterexample test covers0.01 threshold.
+
+Codec candidates: original CIF1 bytes, zlib6 of entire message, reversible
+four-byte lane shuffle plus zlib6. Compressed frame has20byte version/mode/
+size/CRC header; includes whole original message metadata/body. Chooses
+smallest total byte count with raw fallback. No conversion/quantization,
+changed tensor values, anchor removal, threshold or model change.
+Decode bounds output, verifies stream completion/length/CRC. Existing CIF1
+decoder subsequently validates original envelope and exact FP32 arrays.
+Raw fallback keeps original CIF1 integrity protection. CRC is accidental-
+corruption detection, not authentication/security. No third-party package.
+
+Offline audit C17 actual binary capture; original byte hash/size required.
+Computes conditional C22 service estimate using compressed message before
+UF01 fragmentation/C8 packing, including new codec header. Does not reuse
+old raw-message TB count. Per-message service estimates do not establish
+new end-to-end deadline success or AP. Compression/decompression wall times
+are single CPU diagnostic samples, not device-calibrated compute latency.
+No online protocol/model integration or new schedule/AP in this step.
+Actual runtime receives original reconstructed CIF1 only in future adapter.
+Current frozen source/result evidence remains untouched; remote run pending.

@@ -1,0 +1,10 @@
+{
+  "analysis_release.py": "a25a0940637008ac8c992dc3822f0ca06a6aada61eb9abde89b3e29fa8a88b60",
+  "analyze.py": "d6e75d98f3a6661a7457964e097ecda3a60055109a02a072f5a73542099b14f5",
+  "download_analyze.ps1": "8d3f99b362129acfd9b8cd44597d330a96a11f67bb2b20a0bccda9757232aa76",
+  "README.txt": "f980064a3b4a5daac7c2afe7e66f4406792138cac18225407cb54fbee081c65d",
+  "test_analysis.py": "9703ca17da5ebe92f8c286486d30fd62813458f5d98b4a1ee82b5bfbae61f6ab",
+  "upload.ps1": "1dc89e23c0c9989dce4a735314cdd2d1710d2c982dcb35122e6a6e5bc78ac6df",
+  "validate_local.py": "279c3e073fd132b8977cc9240b21fef3be6ff6730c8455ecf9bff7ea9d701924",
+  "../manifest.json": "a1bddf08d9c1f33fe551b74e3be19d91ed6d00035bc613f8e75eb04e59d1c557"
+}

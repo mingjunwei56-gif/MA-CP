@@ -1,0 +1,18 @@
+C3 remote compact result received:10links,20MHz,23dBmTX.
+Equivalent input noise -91.9649dBm.
+Conditional LOS receivedpower -58.2738-- -58.2443dBm;
+noise-limitedSNR33.6911--33.7206dB.
+Conditional NLOS receivedpower -79.4698-- -79.4169dBm;
+noise-limitedSNR12.4950--12.5480dB.
+deployment_calibratedFalse;packet_delivery_modelnot_connected.
+CONDITIONAL_LINK_BUDGET_OK runs/channel03_link_budget/result.json.
+
+Console arithmetic consistent with23dBm minus C2PL,0dBi gains/zeroextraloss,
+andreceivedpower minus noisefloor. Preserve conditional assumptions and actual
+channelstateunknown. Not measured receiverpower,SINR,decoding success/PER/rate.
+No inference that12.5dB supports any particularMCS or guaranteed reception;
+transportblocksize,coding,resourceallocation,fading/interference andvalidated
+errorcurves not provided yet. No AP or networkmodelbehavior changed.
+Fullresult/hash/JSONL notdownloadedlocally;compactsummaryonlychecked.
+Next step is PHYerror-model selection with documented MCS/blocksize/resource
+scope,not arbitrarySNRthreshold or Shannoncapacity-to-goodput conversion.

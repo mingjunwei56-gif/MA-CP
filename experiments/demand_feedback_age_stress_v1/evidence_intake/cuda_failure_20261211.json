@@ -1,0 +1,13 @@
+{
+  "schema": "demand-age-stress-runtime-failure-v1",
+  "reported_date": "2026-12-11",
+  "source": "User-pasted server status and traceback; no live server access in this turn",
+  "run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/experiments/demand_feedback_age_stress_v1/runs/all_20261211_094306_438871",
+  "failed_stage": "smoke, before model/dataset evaluation",
+  "error": "RuntimeError: Server cosdh CUDA environment required",
+  "final_pipeline_marker": false,
+  "root_cause_confirmed": false,
+  "local_code_findings": ["Old run.py and evaluate_age.py force historical CUDA_VISIBLE_DEVICES UUID, overriding inherited selection", "Old launch.py did not check CUDA before background launch", "Old status.py did not distinguish failed suite from no progress"],
+  "fix_scope": "Runtime diagnostics, explicit/preserved GPU visibility, failure reporting; no CoSDH algorithm, checkpoint, uncertainty settings or historical results changed",
+  "new_cuda_success_claimed": false
+}

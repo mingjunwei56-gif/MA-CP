@@ -1,0 +1,107 @@
+{
+  "status": "REAL_FROZEN_HEAD_SYNTHETIC_INPUT_GRADIENT_OK",
+  "checkpoint_sha256": "2561e74ba9cee60f867e3929ce4822eee7af967771ce9dffcb51745ea2af32f2",
+  "results": {
+    "independent": {
+      "synthetic_detection_loss": 3.065293312072754,
+      "gradient_check": {
+        "summary": {
+          "parameters": 0,
+          "nonzero_gradients": 0,
+          "finite": true
+        },
+        "encoder": {
+          "parameters": 86113,
+          "nonzero_gradients": 18,
+          "finite": true
+        },
+        "decoder": {
+          "parameters": 535744,
+          "nonzero_gradients": 12,
+          "finite": true
+        }
+      },
+      "ledger": {
+        "message_bytes": 1596,
+        "application_padding_bytes": 248404,
+        "transmitted_application_bytes": 250000,
+        "by_kind": {
+          "pose": 96,
+          "feature": 1500
+        },
+        "messages": 4,
+        "headers_bytes": 128,
+        "scope": "Actual TC01 payloads+32B envelopes+explicit application padding. No PHY/IP/UDP, ACK, late boxes, sparse indices or radio resource claims."
+      },
+      "frozen_original_decode_and_heads_unchanged": true
+    },
+    "decoder_side": {
+      "synthetic_detection_loss": 3.072258949279785,
+      "gradient_check": {
+        "summary": {
+          "parameters": 0,
+          "nonzero_gradients": 0,
+          "finite": true
+        },
+        "encoder": {
+          "parameters": 86113,
+          "nonzero_gradients": 18,
+          "finite": true
+        },
+        "decoder": {
+          "parameters": 535744,
+          "nonzero_gradients": 12,
+          "finite": true
+        }
+      },
+      "ledger": {
+        "message_bytes": 1596,
+        "application_padding_bytes": 248404,
+        "transmitted_application_bytes": 250000,
+        "by_kind": {
+          "pose": 96,
+          "feature": 1500
+        },
+        "messages": 4,
+        "headers_bytes": 128,
+        "scope": "Actual TC01 payloads+32B envelopes+explicit application padding. No PHY/IP/UDP, ACK, late boxes, sparse indices or radio resource claims."
+      },
+      "frozen_original_decode_and_heads_unchanged": true
+    },
+    "conditional": {
+      "synthetic_detection_loss": 3.078385353088379,
+      "gradient_check": {
+        "summary": {
+          "parameters": 1804,
+          "nonzero_gradients": 6,
+          "finite": true
+        },
+        "encoder": {
+          "parameters": 85948,
+          "nonzero_gradients": 18,
+          "finite": true
+        },
+        "decoder": {
+          "parameters": 532864,
+          "nonzero_gradients": 12,
+          "finite": true
+        }
+      },
+      "ledger": {
+        "message_bytes": 1700,
+        "application_padding_bytes": 248300,
+        "transmitted_application_bytes": 250000,
+        "by_kind": {
+          "pose": 96,
+          "summary": 164,
+          "feature": 1440
+        },
+        "messages": 7,
+        "headers_bytes": 224,
+        "scope": "Actual TC01 payloads+32B envelopes+explicit application padding. No PHY/IP/UDP, ACK, late boxes, sparse indices or radio resource claims."
+      },
+      "frozen_original_decode_and_heads_unchanged": true
+    }
+  },
+  "scope": "Real original deblocks/shrink/classification-regression-direction heads and loss, reduced synthetic BEV and labels. No point-cloud data, no AP, no performance comparison conclusion."
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "conditional-channel-profile-v1",
+  "profile_id": "tr37885_v1530_urban_conditional",
+  "deployment_calibrated": false,
+  "standard": {
+    "document": "3GPP TR 37.885 V15.3.0 (2019-06)",
+    "url": "https://atisorg.s3.amazonaws.com/archive/3gpp-documents/Rel15/ATIS.3GPP.37.885.V1530.pdf"
+  },
+  "carrier_ghz": {"value": 6.0, "basis": "Table 6.1.1-1 vehicle-to-vehicle evaluation carrier; not chosen device frequency"},
+  "bandwidth_mhz": {"value": 20.0, "basis": "Table 6.1.1-1 lists 10 and 20 MHz sidelink baselines; this profile selects 20; unused in pathloss calculation"},
+  "tx_power_dbm": {"value": 23.0, "basis": "Table 6.1.1-1 vehicle UE value; not measured transmit power; unused in this step"},
+  "receiver_noise_figure_db": {"value": 9.0, "basis": "Table 6.1.1-1 UE receiver value; unused in this step"},
+  "scenario": {"value": "urban", "basis": "Conditional urban formula comparison, not verified map classification"},
+  "antenna_position": {"value": "co_located_with_lidar", "basis": "Explicit zero-offset experiment assumption, not antenna calibration"},
+  "condition_cases": ["LOS", "NLOS"],
+  "condition_basis": "Separate hypothetical conditions; original unknown link state retained. Not bounds covering all possible channels.",
+  "pathloss_basis": "Table 6.2.1-1, large-scale distance/frequency terms only",
+  "not_included": ["shadowing", "NLOSv blockage", "fast fading", "interference", "PHY BLER mapping", "MAC resources", "packet delivery", "throughput"]
+}

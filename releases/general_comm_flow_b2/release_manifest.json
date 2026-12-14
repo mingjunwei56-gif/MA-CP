@@ -1,0 +1,16 @@
+{
+  "tag": "general_comm_flow_b2",
+  "status": "CPU control graph only; no detector AP",
+  "files": {
+    "incremental_codec.py": "54d199e384014549b4fb1abff55184bd1f4f19c3a478fd6174784bcb99df7c7a",
+    "releases/channel_interface_udp_v1/udp_wire.py": "a79fb1bb5ae01ad1805e0b7df97251b1395e9a805ba2fb202038fcb47acdaaea",
+    "releases/channel_interface_v1/wire.py": "80b74db7c71988d5c131bedbb6f01a2053bd3da68f90788add9fd71fd7c34681",
+    "releases/general_comm_events_v1/event_network.py": "a60b1d39263d4418fa933ea9ac8f59c97c26b03adb2c6c7c0bf551fbfbb7ec53",
+    "releases/general_comm_flow_b2/message_flow.py": "a735ec558f830171399206cbbacb34a4adba057aa942b41f883b25107512bfe1",
+    "releases/general_comm_flow_b2/SCOPE.txt": "d445a47e85c5b9561925160e90b7052dee3227bb163981fde24c5380ec261343",
+    "releases/general_comm_flow_b2/test_message_flow.py": "a34b2dacffa94e2ef49e6f55de4c763f2dbf50fca8288af6f10f9e6b15bad354",
+    "releases/general_comm_flow_b2/verify_flow_release.py": "cf6ff0e1f5071d5297f8e52a4720464af19f6769c4f2b90c6b4a5730325e755f",
+    "releases/general_comm_sender_b1/async_feature_link.py": "8a6be4ca3c4e1be2324af771c5f10aa7195207d030c23cd7792bf2bb45ca56d3",
+    "udp_fragments.py": "7944061e6d708e43763ce946523dc939b6cc75e3aad53fb15a68d443aae828ce"
+  }
+}

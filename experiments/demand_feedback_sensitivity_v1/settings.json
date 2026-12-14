@@ -1,0 +1,17 @@
+{
+  "schema": "original-cosdh-demand-feedback-v1",
+  "epoch": 26,
+  "seed": 303,
+  "feedback_age_frames": 1,
+  "feedback_pose_std": {"x": 0.2, "y": 0.2, "z": 0.2, "roll": 0.5, "yaw": 0.5, "pitch": 0.5},
+  "pose_order": ["x", "y", "z", "roll", "yaw", "pitch"],
+  "common_history_margin": 5,
+  "expected_full_frames": 2090,
+  "smoke_frames": 10,
+  "demand_points_threshold": 4,
+  "modes": ["native_reference", "zero_identity", "feedback_pose", "feedback_age1", "feedback_joint", "ego"],
+  "scope": "Frozen original CoSDH epoch26. Only the receiver point-density demand input is replaced. Current ego/remote voxels, current remote feature age, confidence, feature warps, late detections and box transforms are unchanged. No training, learned summary, compensation, queue, loss or actual feedback transport.",
+  "time_basis": "Demand age is one saved observation, not an asserted number of milliseconds. History ego cloud generates demand using original preprocessing/scatter/threshold. Known ego coordinate motion is mapped normally; demand content is not predicted forward.",
+  "geometry_scope": "Additive Gaussian error on the receiver pose reported in feedback, WORLD xyz meters and original CARLA roll/yaw/pitch degrees. One error realization per receiver/frame shared across scales/senders. True current alignment is a controlled diagnostic reference, not a deployment assumption. Full4x4 inverse composition precedes native BEV reduction. Nearest sampling and zero padding; out-of-coverage positions separately audited.",
+  "accounting": "Communication mask counts only; not serialized bytes, radio latency or measured device performance. Zero padding is an implementation convention, not evidence that an out-of-coverage region is sufficiently observed. Original AP uses BEV polygon IoU, not volumetric3D IoU."
+}

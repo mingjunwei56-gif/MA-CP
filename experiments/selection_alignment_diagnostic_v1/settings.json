@@ -1,0 +1,13 @@
+{
+  "schema": "cosdh-selection-alignment-oracle-diagnostic-v1",
+  "epoch": 26,
+  "seed": 303,
+  "age_frames": 1,
+  "xy_std_m_per_axis": 0.2,
+  "yaw_std_deg": 0.5,
+  "common_history_margin": 5,
+  "expected_full_frames": 2090,
+  "smoke_frames": 10,
+  "modes": ["native_reference", "identity", "selection_oracle", "alignment_oracle", "both_oracle", "clean_pose_reference"],
+  "scope": "Offline stage-specific historical-pose counterfactuals on fixed original CoSDH. All modes retain age1 observations and current ego/GT. Selection oracle changes only confidence/validity warp geometry. Alignment oracle changes only compressed-feature warp and late-box transforms. Both use clean historical poses captured BEFORE noise injection, never current/future object GT. No training, compression changes, temporal compensation, network simulation or deployment claim."
+}

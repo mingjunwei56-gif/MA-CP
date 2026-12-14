@@ -1,0 +1,79 @@
+{
+  "schema": "user-reported-selection-alignment-full-v1",
+  "recorded_date": "2026-12-07",
+  "evidence_source": "User-pasted server console. Full result.json and per-frame evidence have not been downloaded or independently checked locally.",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/experiments/selection_alignment_diagnostic_v1/runs/evaluate_20261207_102822",
+  "reported_status": "SELECTION_ALIGNMENT_EVALUATE_OK",
+  "frames": 2090,
+  "seed": 303,
+  "age_frames": 1,
+  "xy_std_m_per_axis": 0.2,
+  "yaw_std_deg": 0.5,
+  "precision": "AP70 and mask statistics retain console rounding; change_pp copied from console.",
+  "results": [
+    {
+      "name": "native_reference",
+      "ap70": 0.45635,
+      "change_pp": 0.0,
+      "selected_percent": 23.52,
+      "mask_flip_percent": 0.0
+    },
+    {
+      "name": "identity",
+      "ap70": 0.45635,
+      "change_pp": 0.0,
+      "selected_percent": 23.52,
+      "mask_flip_percent": 0.0
+    },
+    {
+      "name": "selection_oracle",
+      "ap70": 0.456441,
+      "change_pp": 0.00909,
+      "selected_percent": 23.51,
+      "mask_flip_percent": 3.11
+    },
+    {
+      "name": "alignment_oracle",
+      "ap70": 0.596915,
+      "change_pp": 14.056411,
+      "selected_percent": 23.52,
+      "mask_flip_percent": 0.0
+    },
+    {
+      "name": "both_oracle",
+      "ap70": 0.597196,
+      "change_pp": 14.08455,
+      "selected_percent": 23.51,
+      "mask_flip_percent": 3.11
+    },
+    {
+      "name": "clean_pose_reference",
+      "ap70": 0.597196,
+      "change_pp": 14.08455,
+      "selected_percent": 23.51,
+      "mask_flip_percent": 3.11
+    }
+  ],
+  "server_reported_bitwise_counts": {
+    "identity": 2090,
+    "oracle_routing": 2090,
+    "previous_joint": 2090,
+    "previous_age": 2090
+  },
+  "prior_local_analysis_sha256": "636be184a22aeb8a4ba3b800b0da5ca780107ddc397ad75089ddf07c17c80ec9",
+  "local_checks": [
+    "Rounded native AP70 agrees with downloaded joint baseline",
+    "Rounded clean-pose AP70 agrees with downloaded age-only baseline"
+  ],
+  "derived": {
+    "both_minus_alignment_pp_from_reported_changes": 0.02813899999999947,
+    "selection_alignment_interaction_pp_from_reported_changes": 0.01904899999999947,
+    "current_clean_ap70": 0.9195923179647078,
+    "ego_ap70": 0.762125093825164,
+    "age_only_ap70": 0.5971959627464386,
+    "remaining_gap_to_current_clean_pp": 32.23963552182691,
+    "remaining_gap_below_ego_pp": 16.492913107872543
+  },
+  "scope": "Fixed age1. Offline accurate historical poses only; alignment jointly includes intermediate feature warp and late-box transforms. Not temporal compensation, not a deployable correction method. Selected/mask counts are not transmitted bytes. No statistical confidence interval or universal claim.",
+  "next_step": "Archive complete run evidence; then develop a causal geometric-summary prototype in isolation, with temporal correction retained as a separate required component. No new training launched."
+}

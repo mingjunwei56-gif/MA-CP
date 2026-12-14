@@ -1,0 +1,53 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets and local browser sessions
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/edge_profile/
+**/chrome_profile/
+**/browser_profile/
+
+# Downloaded dependencies, datasets and archives
+evidence/pdf_deps/
+**/_deps/
+**/downloaded/
+evidence/see_v2x/
+evidence/cooperscene/range_cache/
+wheelhouse/
+sync_transfers/
+baseline_archives/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.whl
+*.dll
+*.pyd
+
+# Model weights and generated binary data
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.bin
+*.pcd
+*.h5
+*.hdf5
+
+# Generated run output and logs
+runs/
+*.log
+history_audit.jsonl

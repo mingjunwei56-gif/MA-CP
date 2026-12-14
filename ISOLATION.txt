@@ -1,0 +1,30 @@
+CoSDH extension isolation policy
+
+upstream_archive/CoSDH-original-download.zip is the original downloaded archive.
+upstream_archive/source/CoSDH-main is a pristine extracted source copy.
+upstream_archive/sha256_manifest.json records original file hashes.
+This establishes provenance from the downloaded ZIP, not a verified Git commit.
+
+CoSDH-main remains the existing reproduction working directory. No original
+source files were changed by this isolation operation. Existing repro_ scripts
+remain in place for compatibility; copies are in cosdh_platform/legacy_probes.
+
+All future platform source, wrappers and experiment configurations belong in
+cosdh_platform, outside CoSDH-main. Import upstream code through an explicit
+path or PYTHONPATH. Do not edit upstream files silently. If a future change
+cannot be implemented externally, use a separately named fork with a recorded
+patch and baseline-equivalence check.
+
+Remote target: /data/weimingjun/Collab_Percep/CoSDH/cosdh_platform
+Remote upstream: /data/weimingjun/Collab_Percep/CoSDH/CoSDH-main
+Remote original snapshot archive should be uploaded separately to:
+/data/weimingjun/Collab_Percep/CoSDH/upstream_archive
+
+Datasets and checkpoints stay in their existing locations; do not duplicate
+large datasets. Use explicit paths from platform configurations.
+Experiment outputs must use new run directories. Do not overwrite baseline AP.
+
+Baseline checkpoint: net_epoch26.pth from
+opv2v_cosdh_repro_gpu1_2026_11_16_00_54_18
+Baseline AP50=0.9631901897271099, AP70=0.9206360160470207; 2170 frames.
+Existing scale-2 diagnostic observations are retained; root-cause study stopped.

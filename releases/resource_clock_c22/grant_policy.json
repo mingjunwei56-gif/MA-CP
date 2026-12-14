@@ -1,0 +1,9 @@
+{
+  "schema": "conditional-shared-grant-policy-v1",
+  "grant_period_slots": 1,
+  "first_grant_slot": 0,
+  "tb_per_grant": 1,
+  "resource": "One shared bidirectional 10PRB allocation, one TB per eligible slot; nonpreemptive whole-message FIFO",
+  "basis": "Explicit deterministic reservation assumption for service-time integration, not mandated by NR or observed PC5 resource selection",
+  "excluded": ["MAC contention", "semi-persistent sensing/reservation", "resource-pool bitmap", "HARQ", "parallel frequency grants", "switching/processing/propagation delay", "partial TB-progress delivery"]
+}

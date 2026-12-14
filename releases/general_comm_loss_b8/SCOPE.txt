@@ -1,0 +1,25 @@
+B8 single deterministic whole-feature-message erasure, no recovery yet
+
+Freeze first-feature-message erasure after its logical service finishes. Logical
+service budget is consumed; carrier and receive callbacks are not invoked for
+that message. It therefore creates no receipt or ACK. Other messages proceed.
+The dropped unit is an entire serialized feature update, NOT one UDP fragment.
+No random loss probability, radio/PHY or actual socket loss claim is made.
+Lost logical workload and actual delivered UDP bytes are reported separately.
+
+Existing B1 actor allows one outstanding update per scale and has no retry.
+A lost update stalls that scale's next snapshots without corrupting ACK bases.
+This negative baseline is intentional; it does not implement recovery. Old
+scope strings describing the actor as reliable do not describe B8 end-to-end.
+Do not infer sustained sensing offered load from only submitted jobs at cutoff.
+
+10-frame pilot: factor2,period/deadline100ms,no pose error or extra delay,
+exactly one deterministic first-feature erasure. No further queue studies.
+Original and previous releases remain unchanged. Next protocol task after
+recording this fault result is explicit timeout/recovery with actual ACK and
+byte accounting, not an invisible fallback to original tensors.
+
+Three local tests passed: cache/ACK safety and blocked same-scale successor;
+unrelated message progresses; disabled fault matches previous event trace.
+Remote model/AP and per-frame loss evidence pending. Compact console output;
+full result, timeline, erased message and usage records retained.

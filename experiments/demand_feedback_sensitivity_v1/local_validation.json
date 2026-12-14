@@ -1,0 +1,20 @@
+{
+  "status": "DEMAND_FEEDBACK_LOCAL_VALIDATION_OK",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "checks": {
+    "python_AST": true,
+    "unittest": "16 passed",
+    "plan_modes": 6,
+    "powershell": "POWERSHELL_PARSE_OK",
+    "baseline_guard": {
+      "status": "BASELINE_SOURCE_UNCHANGED",
+      "protected_files": 348,
+      "changed": [],
+      "missing": [],
+      "scope": "Local existing source/config snapshot only; excludes datasets, checkpoints, runs, reference evidence, dependencies, caches and archived development. No source edits performed."
+    }
+  },
+  "scope": "CPU synthetic integration using original operators; no real OPV2V/checkpoint/CUDA AP measured locally.",
+  "server_AP_evaluated": false,
+  "manifest_sha256": "3ef3ebdcaec93325fec7077200ef4dadcf24d457da49c68db13729811061796e"
+}

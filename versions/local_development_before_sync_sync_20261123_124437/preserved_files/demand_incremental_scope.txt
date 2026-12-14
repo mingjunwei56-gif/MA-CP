@@ -1,0 +1,47 @@
+Receiver-demand-aware exact incremental prototype -- 2026-11-23
+
+New isolated files: demand_incremental_transport.py, evaluate_demand_incremental.py,
+test_demand_incremental.py. Reuses incremental_codec.py without upstream edits.
+
+Demand: current ego point-density demand from the original CoSDH req_mask.
+RQ01 serializes the full receiver-grid bitmap once per frame; charges one
+unicast copy per sender (not per scale): 16-byte header + ceil(H*W/8) bytes.
+Senders conceptually receive only this bitmap, not the receiver feature map.
+Actual agent IDs, scales, ACK cache versions and scene reset remain explicit.
+
+Selection: resize received demand exactly as CoSDH; back-propagate nonzero
+bilinear interpolation support to the sender decoded grid; dilate by radius 2
+for the two 3x3 decoder convolutions. This preserves all latent dependencies
+needed by requested receiver positions. Autograd is applied to an artificial
+constant grid only; the detector is not trained or updated.
+
+Only required sender FP16 latent vectors are retained. Others are set to zero.
+Send this masked snapshot using existing full/delta replacement messages.
+Cache transitions to zero clear no-longer-needed entries; newly requested
+entries always receive current required values. Thus no unverified stale reuse
+or threshold-based approximation is introduced.
+
+Validation: masked latent bytes exact; decoded requested regions checked against
+original dense decoder within atol/rtol 1e-5 at every scale/frame. Optional
+reference forward compares final boxes/scores/GT. Ego branch remains original.
+All four local CPU tests pass: bitmap, empty request, convolution/warp dependency
+closure, and model-hook integration under changing demand.
+
+Communication accounting:
+- full_reference_bytes: original unmasked CI01 full sparse FP16 latent messages,
+  no ACK/demand, identical type of reference as previous incremental baseline.
+- masked_full_reference_bytes: independent full sends after demand selection.
+- total_application_bytes: actual latent data + ACK/NACK/recovery + serialized
+  demand feedback. Route setup, original pose/confidence/supply metadata remain
+  ideal/unaccounted; not a complete on-air traffic measure.
+
+Limits: reliable synchronous whole messages; no MTU/queue/loss/delay/noise or
+pose compensation. Demand uses current visibility deficit only, not a learned
+task-gain model or the receiver's own feature as conditional coding context.
+Current hooks compute dense decode then masked re-decode as a correctness
+prototype. No compute/latency improvement is claimed. Mathematical dependency
+closure assumes the existing eval-mode local Conv/BN/ReLU decoder architecture;
+unsupported architectures fail assertions rather than silently using this rule.
+
+Next: original-weight 10-frame real-model equivalence + byte comparison with
+inc01_lossless_smoke. No parameter tuning or new model training in this step.

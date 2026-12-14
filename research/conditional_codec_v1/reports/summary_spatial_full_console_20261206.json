@@ -1,0 +1,89 @@
+{
+  "schema": "user-reported-summary-spatial-full-v1",
+  "recorded_date": "2026-12-06",
+  "evidence_source": "User-pasted server console; remote full result and per-frame artifacts not independently downloaded or verified",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/summary_spatial_error_v1/runs/evaluate_20261205_231041",
+  "status": "SUMMARY_SPATIAL_EVALUATE_COMPLETED",
+  "frames": 1980,
+  "split": "validate",
+  "architecture": "separate",
+  "threshold": 0.5,
+  "seed": 303,
+  "results": [
+    {
+      "name": "zero",
+      "ap70": 0.794073,
+      "change_pp": 0,
+      "mean_application_bytes": 25158.1,
+      "selected_percent": 5.39,
+      "mask_flip_percent": 0,
+      "application_bytes_change_percent_from_rounded_console": 0
+    },
+    {
+      "name": "xy_02",
+      "ap70": 0.794334,
+      "change_pp": 0.026118,
+      "mean_application_bytes": 25260.3,
+      "selected_percent": 5.45,
+      "mask_flip_percent": 0.11,
+      "application_bytes_change_percent_from_rounded_console": 0.4062309951864407
+    },
+    {
+      "name": "xy_05",
+      "ap70": 0.79421,
+      "change_pp": 0.013657,
+      "mean_application_bytes": 25399.7,
+      "selected_percent": 5.52,
+      "mask_flip_percent": 0.26,
+      "application_bytes_change_percent_from_rounded_console": 0.9603268927303787
+    },
+    {
+      "name": "xy_10",
+      "ap70": 0.794054,
+      "change_pp": -0.001925,
+      "mean_application_bytes": 25591.6,
+      "selected_percent": 5.63,
+      "mask_flip_percent": 0.5,
+      "application_bytes_change_percent_from_rounded_console": 1.7231030960207727
+    },
+    {
+      "name": "yaw_02",
+      "ap70": 0.794344,
+      "change_pp": 0.027135,
+      "mean_application_bytes": 25225,
+      "selected_percent": 5.43,
+      "mask_flip_percent": 0.07,
+      "application_bytes_change_percent_from_rounded_console": 0.2659183324654979
+    },
+    {
+      "name": "yaw_05",
+      "ap70": 0.794064,
+      "change_pp": -0.000922,
+      "mean_application_bytes": 25315.2,
+      "selected_percent": 5.48,
+      "mask_flip_percent": 0.16,
+      "application_bytes_change_percent_from_rounded_console": 0.624450972052748
+    },
+    {
+      "name": "yaw_10",
+      "ap70": 0.794641,
+      "change_pp": 0.056831,
+      "mean_application_bytes": 25437.1,
+      "selected_percent": 5.54,
+      "mask_flip_percent": 0.31,
+      "application_bytes_change_percent_from_rounded_console": 1.108986767681186
+    }
+  ],
+  "identity_verified_frames": 1980,
+  "identity_max_abs_difference": 0,
+  "prior_reference": "MATCHED",
+  "precision": "Preserves printed rounded values; AP changes use directly printed change_pp. Calculated byte changes derive from rounded bytes.",
+  "observations": {
+    "max_abs_ap70_change_pp": 0.056831,
+    "max_ap70_drop_pp": 0.001925,
+    "max_application_bytes_increase_percent": 1.7231030960207727,
+    "smoke_translation_1m_drop_reproduced_in_full": false
+  },
+  "scope": "Only sender-consumed decoded summary alignment perturbed. Current sender features, their alignment, receiver actual decoder context, and GT remain exact. Content encoder and selector both see perturbed summary. Includes coarse summary interpolation/boundary effects. Point-estimate stability under tested ranges and seed is not statistical equivalence, full-pose robustness, or evidence of useful summary conditioning.",
+  "next_step_suggested_not_executed": "Frozen same-checkpoint summary controls (constant and spatial shuffle) to assess dependence before adding compensation or retraining."
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "nr-tb-reference-c5",
+  "files": {
+    "SCOPE.txt": "3ff9a392f0f4079509fd2d6e06ab2f81524e7d97ad9b9890be29851c1d636929",
+    "tb_reference.py": "d6bef5f020f21f85a13b56fe34a1309e07ba327382bf04063dfdaf94c142777a",
+    "test_tb_reference.py": "6fda705961fc7bb62c7ad3c3cafa561fe9330f98922011e40405452cc67c4da4",
+    "validate_reference.py": "d0bdf039cc725705d7913e8455bbfd0cc30b7e42ff6b53ce19fe4155de69f8ef",
+    "reference/mcs_table1.json": "713d293b7e7829d65e968ebe3845f22e061f0a8bb7f3c46b6f02a4ccdeee5bf2",
+    "reference/nr-mcs-tables.cc": "1bea7071494bb99bb5e48aa2ded6ead1846172b84dc033a7105250b32fd6d265",
+    "reference/nr-mcs-tables.html": "01b4c125cbd1c56c174deeb08f64c9e71efead1b3362990f5a386ef4474fe40a",
+    "LICENSE-GPL-2.0.txt": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+  }
+}

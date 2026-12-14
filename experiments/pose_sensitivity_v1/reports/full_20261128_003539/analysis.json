@@ -1,0 +1,136 @@
+{
+  "status": "DOWNLOADED_RESULTS_RECOMPUTED_OK",
+  "cases": 33,
+  "frames_per_case": 2170,
+  "source_sha256": {
+    "factor_summary.json": "02b54d832652f70bedffe7281e9463d1a4a2f2144e9964f642f5ec6cd716341e",
+    "partial_results.json": "605a1a7a67d9f96c9823a1ba654b6d7848303858563e8414a76216b74b59d98c",
+    "plan.json": "472816cb397458711fe6ac5860abcacfc6231b37bbcf4e4f8cac2abd6c794fda",
+    "suite_result.json": "7b73331339a99dd2aa05daa8df826e5498745041d39361f1240fac8f0b1e6889"
+  },
+  "clean_ap70": 0.9205481883348167,
+  "ego_ap70": 0.7598907912572518,
+  "groups": [
+    {
+      "factor": "xy",
+      "sigma": 0.1,
+      "ap50_mean": 0.9624813222315922,
+      "ap70_mean": 0.9078874671677215,
+      "ap70_std": 0.0009472589823617743,
+      "change_pp": -1.2660721167095157,
+      "gain_retention": 0.9211942842508359,
+      "seed_min": 0.9070829587836072,
+      "seed_max": 0.908931495677263,
+      "all_seeds_below_ego": false
+    },
+    {
+      "factor": "xy",
+      "sigma": 0.2,
+      "ap50_mean": 0.9574631909660856,
+      "ap70_mean": 0.8226419878795814,
+      "ap70_std": 0.0025257749260310094,
+      "change_pp": -9.790620045523523,
+      "gain_retention": 0.3905901487500981,
+      "seed_min": 0.8204111441447774,
+      "seed_max": 0.8253843827492583,
+      "all_seeds_below_ego": false
+    },
+    {
+      "factor": "xy",
+      "sigma": 0.5,
+      "ap50_mean": 0.7529303162961076,
+      "ap70_mean": 0.4647278801308001,
+      "ap70_std": 0.006838627989875089,
+      "change_pp": -45.582030820401656,
+      "gain_retention": -1.8372195522621844,
+      "seed_min": 0.45878133736338844,
+      "seed_max": 0.47220068533707144,
+      "all_seeds_below_ego": true
+    },
+    {
+      "factor": "xy",
+      "sigma": 1.0,
+      "ap50_mean": 0.4080904278819797,
+      "ap70_mean": 0.24610013695783603,
+      "ap70_std": 0.002192031338955149,
+      "change_pp": -67.44480513769805,
+      "gain_retention": -3.198051653054974,
+      "seed_min": 0.24448791472264864,
+      "seed_max": 0.24859608711783496,
+      "all_seeds_below_ego": true
+    },
+    {
+      "factor": "xy",
+      "sigma": 2.0,
+      "ap50_mean": 0.2787821753606872,
+      "ap70_mean": 0.20825618101764218,
+      "ap70_std": 0.0003081310760129899,
+      "change_pp": -71.22920073171744,
+      "gain_retention": -3.433608537634169,
+      "seed_min": 0.20793876250684304,
+      "seed_max": 0.20855409830713628,
+      "all_seeds_below_ego": true
+    },
+    {
+      "factor": "yaw",
+      "sigma": 0.1,
+      "ap50_mean": 0.9626494030836881,
+      "ap70_mean": 0.9164130147149292,
+      "ap70_std": 0.0008071490631951318,
+      "change_pp": -0.41351736198874667,
+      "gain_retention": 0.974260919851135,
+      "seed_min": 0.9155401720349144,
+      "seed_max": 0.9171324534610714,
+      "all_seeds_below_ego": false
+    },
+    {
+      "factor": "yaw",
+      "sigma": 0.2,
+      "ap50_mean": 0.9609918035314337,
+      "ap70_mean": 0.9023268036045392,
+      "ap70_std": 0.00028722762576731745,
+      "change_pp": -1.8221384730277457,
+      "gain_retention": 0.8865823481412423,
+      "seed_min": 0.9020712841571347,
+      "seed_max": 0.9026376809625711,
+      "all_seeds_below_ego": false
+    },
+    {
+      "factor": "yaw",
+      "sigma": 0.5,
+      "ap50_mean": 0.9343654301915502,
+      "ap70_mean": 0.8186060826182415,
+      "ap70_std": 0.00043553251076854603,
+      "change_pp": -10.194210571657514,
+      "gain_retention": 0.3654689571040553,
+      "seed_min": 0.8181958673665193,
+      "seed_max": 0.819063144909424,
+      "all_seeds_below_ego": false
+    },
+    {
+      "factor": "yaw",
+      "sigma": 1.0,
+      "ap50_mean": 0.8434223880177708,
+      "ap70_mean": 0.6720024207744872,
+      "ap70_std": 0.004607894241947564,
+      "change_pp": -24.85457675603294,
+      "gain_retention": -0.5470546148605427,
+      "seed_min": 0.6673291002481606,
+      "seed_max": 0.6765419759031932,
+      "all_seeds_below_ego": true
+    },
+    {
+      "factor": "yaw",
+      "sigma": 2.0,
+      "ap50_mean": 0.6880142760396312,
+      "ap70_mean": 0.49818455169452736,
+      "ap70_std": 0.0015054880636091133,
+      "change_pp": -42.23636366402893,
+      "gain_retention": -1.6289709924552898,
+      "seed_min": 0.4964471003292674,
+      "seed_max": 0.49910268764619986,
+      "all_seeds_below_ego": true
+    }
+  ],
+  "verification_scope": "Downloaded summaries cross-checked; zero prediction verification reported by server suite. Local prediction ZIPs and full pose audit files not downloaded."
+}

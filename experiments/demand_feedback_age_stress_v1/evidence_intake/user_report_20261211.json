@@ -1,0 +1,27 @@
+{
+  "schema": "demand-age-stress-user-report-v1",
+  "reported_date": "2026-12-11",
+  "source": "User-pasted server summary; full result.json not downloaded or verified locally in this turn",
+  "server_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/experiments/demand_feedback_age_stress_v1/runs/all_20261211_105204_324241",
+  "completed_frames_each_reported_case": 2090,
+  "settings_verified_locally": {"epoch": 26, "seed": 303, "translation_std_m_each_xyz_axis": 2.0, "rotation_std_deg_each_roll_yaw_pitch_axis": 5.0},
+  "reported_cases": {
+    "pose_age0": {"age_saved_frames": 0, "ap70_displayed": 0.919171, "change_vs_native_pp_displayed": -0.042102, "mask_flip_percent_displayed": 1.860},
+    "joint_age1": {"age_saved_frames": 1, "ap70_displayed": 0.918883, "change_vs_native_pp_displayed": -0.070944, "mask_flip_percent_displayed": 1.924},
+    "joint_age2": {"age_saved_frames": 2, "ap70_displayed": 0.919006, "change_vs_native_pp_displayed": -0.058587, "mask_flip_percent_displayed": 2.061},
+    "joint_age3": {"age_saved_frames": 3, "ap70_displayed": 0.918539, "change_vs_native_pp_displayed": -0.105296, "mask_flip_percent_displayed": 2.242},
+    "joint_age4": {"age_saved_frames": 4, "ap70_displayed": 0.918105, "change_vs_native_pp_displayed": -0.148737, "mask_flip_percent_displayed": 2.445},
+    "ego": {"age_saved_frames": null, "ap70_displayed": 0.762125, "change_vs_native_pp_displayed": -15.746722, "mask_flip_percent_displayed": null}
+  },
+  "derived_change_vs_pose_age0_pp_from_displayed_changes": {"joint_age1": -0.028842, "joint_age2": -0.016485, "joint_age3": -0.063194, "joint_age4": -0.106635},
+  "missing_from_pasted_excerpt": ["native_reference", "zero_identity"],
+  "reported_status": "DEMAND_AGE_STRESS_EVALUATE_OK",
+  "reported_zero_bitwise_frames": 2090,
+  "reported_reference": "MATCHED",
+  "reported_pipeline_status": "DEMAND_AGE_STRESS_PIPELINE_OK",
+  "reported_final_pipeline_marker": true,
+  "interpretation": "Under isolated demand-feedback perturbation, per-axis Gaussian pose std2m/5deg plus age4 saved observations lowers aggregate AP70 by0.148737 percentage points relative to the clean native reference. Relative to the same noisy-pose age0 control, age4 changes AP70 by approximately-0.106635 percentage points. No major detection collapse observed at tested levels. Age2 slightly exceeds age1, so no strict monotonicity or statistical significance claim. Final mask flip is measured against all remote spatial cells, not against originally selected cells or raw demand map cells.",
+  "scope_limitations": "Current remote features, confidence, actual feature/box alignment and late detections stay clean/current. This is not a remote-feature aging experiment, a physical-delay calibration, a queue/radio simulation, or proof of robustness for learned receiver summaries. Full-mask missed/extra rates, coverage and per-scene differences await complete artifact review.",
+  "local_full_artifact_verified": false,
+  "precision": "Keep separately rounded terminal AP and changes. Derived age contrasts subtract displayed percentage-point changes and remain approximate. No unreported result rows reconstructed."
+}

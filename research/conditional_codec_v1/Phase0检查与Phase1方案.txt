@@ -1,0 +1,105 @@
+任务导向条件通信：Phase0检查与Phase1最小实现
+日期：2026-12-01
+
+一、范围与来源
+本轮依据用户研究开发说明执行Phase0和Phase1，不扩展RVQ、信道、时空预测或多节点MAC。
+原版CoSDH、已有受控分支、位姿/年龄实验、PC5分支全部保留。
+新增文件仅位于cosdh_platform/research/conditional_codec_v1及构建用tmp脚本。
+下面明确区分：原论文/原版代码、历史本地扩展、本次新算法原型。
+新条件编码不是对PragComm、RDcomm或RVQ-CP的论文复现，也不因组合模块就声称创新已成立。
+
+二、Phase0：已检查的原始工程
+1. CoSDH-main/README.md明确作者模型为中期-晚期混合协同，安装依赖CoAlign/OpenCOOD。
+2. 实际主模型文件为opencood/models/point_pillar_comm_multiscale.py，不是point_pillar_cosdh.py。
+3. 当前配置pointpillar_cosdh.yaml：0.4×0.4×4m pillar、VFE64、三尺度64/128/256，原压缩比16。
+4. 本地epoch26权重存在于cosdh_reproduction/net_epoch26.pth，SHA256为
+   2561e74ba9cee60f867e3929ce4822eee7af967771ce9dffcb51745ea2af32f2。
+5. 用该真实权重严格加载原BaseBEVBackbone，CPU输入[1,64,192,704]验证输出：
+   [1,64,96,352]、[1,128,48,176]、[1,256,24,88]。
+   这是原骨干张量结构验证，不是点云检测或AP实验。审计报告：reports/phase0_inventory.json。
+6. 特征为各车LiDAR局部坐标的BEV网格。原normalize_pairwise_tfm及warp_affine_simple实现相对位姿采样。
+   原pairwise_t_matrix[i,j]描述i到j变换，而grid_sample取目标到源的映射；使用原函数和[ego,sender]项。
+7. 原模型流程：PillarVFE→scatter→BEV骨干→单车置信度→三尺度卷积压缩/解压→warp→供需掩码→MaxFusion→多尺度解码→384到256收缩→分类/回归/方向头。
+8. 原需求掩码在推理用点密度<4；供给置信度由logits sigmoid/anchor最大值及高斯平滑得到。
+   原训练按随机K选择top-k；推理阈值0.01。硬top-k/比较/索引不能视作可学习策略的平滑梯度。
+   原forward丢弃communication_rate返回值，该比例不等于实际无线资源消耗。
+9. 原NaiveCompressor：3×3降通道到4/8/16，再两层3×3恢复；eval可进行FP16往返，未实现实际网络传输。
+10. 原训练：早期模型参数迁移后训练CoSDH；配置Adam lr0.002、weight_decay1e-4、30轮。
+    文件train_ddp_fixed_backbone.py虽然名字含fixed，但是否冻结由实际requires_grad/配置决定，不能据文件名断言。
+11. 原PointPillarLoss：SigmoidFocal分类(alpha0.25,gamma2,权重1)、正样本SmoothL1回归(权重2)、方向CE(权重0.2)。当前配置没有IoU辅助项。
+12. 历史平台已有：精确FP16差分编码/已确认缓存、需求位图、UDP UF01 28B分片头、重组/CRC、ACK/NACK与有限重试。
+    相关文件incremental_codec.py、demand_incremental_transport.py、udp_fragments.py、reliable_incremental.py。
+    这些是工程扩展，不是由检测任务训练的接收端条件语义编码。
+13. 旧结果保留：epoch26完整测试参考AP50约0.963201、AP70约0.920548；位姿扫描已有33组；信息年龄已有2090共同帧单种子结果。
+    本Phase1只有两个智能体、原中期特征适配路径，没有晚期额外框，GT也来自同一对，不能直接与旧全体邻车AP比较。
+
+三、当前环境与阻塞
+本地Windows10、Intel i5-12400(6核12线程)，Python3.14.7、PyTorch2.14.0+cpu、CUDA不可用。
+本地默认环境缺yaml、spconv、open3d、icecream、pyquaternion；本地没有OPV2V train/validate/test目录。
+不自动安装依赖或改变已有环境。服务器cosdh环境与RTX5090的可运行性有历史记录，非本轮实时检测。
+因此本地不能完成正式点云训练或AP对照；本轮仅执行CPU模块级和真实冻结检测头梯度检查。
+
+四、与目标之间的差距
+原版以检测置信度/需求作为选择代理，编码不显式依赖接收端摘要；现有精确增量缓存不是条件任务压缩。
+没有本次目标的条件任务效用估计器、训练后量化索引、RVQ前缀监督或任务效用调度。
+这些后续功能本轮不抢先实现。先检验接收端摘要的额外收益是否值得反馈开销。
+
+五、本次Phase1结构及梯度
+所有方法共享冻结的同一PillarVFE/骨干/接收端原压缩器/BEV解码器/shrink/检测头。
+只训练本次新摘要/编码/解码模块，冻结模块保持eval，避免BN统计隐式变化。
+固定准确位姿、同步观测、理想无损数字消息；选最近的范围内邻居，距离并列按ID排序，不用GT选择。
+每样本一条定向A→B链路，batch1；没有可用邻居的样本对所有方法一致跳过，并保存索引清单。
+发送端根据已共享的相对位姿，在本地把FA映射到B网格；这不同于原版解码后warp，明确属于新编码对照路径。
+接收端FB采用原压缩器的本地恢复特征。三尺度都经新codec，不允许其他尺度免费传FA。
+
+ReceiverSummary：FB [1,C,H,W]→平均池化stride4→1×1 Conv C到4→tanh→uint8消息。
+Q尺寸：[1,4,24,88]、[1,4,12,44]、[1,4,6,22]；反馈载荷11088B，含三条32B头共11184B。
+ConditionalEncoder：Concat(FA,双线性上采样Q)→1×1(C+4到64)→ReLU→3×3(64到32)→ReLU→1×1(32到L)→tanh。
+IndependentEncoderBaseline：结构同类，摘要输入始终为零，不读取FB；不发送反馈。
+ConditionalDecoder：Concat(Z,FB)→3×3到64→ReLU→3×3到C→ReLU。
+independent对照的decoder用零FB；其本地FB仍参加最终MaxFusion，因此不是完全放弃本地感知。
+最后原BEV多尺度解码、收缩及检测头输出预测。
+
+8bit量化：tanh输出[-1,1]，round((x+1)*127.5)→uint8→真实封包→CRC检查→反量化。
+训练：前向严格使用实际解包值，反向STE为decoded+(x-x.detach())；真实字节链没有自动梯度。
+测试：只使用解包后的值，不使用STE，也没有测试GT作为codec/反馈输入。
+本轮端点在同一Python进程内按角色接口模拟，并非操作系统内存隔离或实际两机部署。
+只有接收端摘要函数读取完整FB；发送端函数签名只接收FA、已解包Q与记账器。
+预建立的一对节点/同步帧和静态配置视为已知；不声称完整路由、时间戳、握手、安全或无线协议开销已覆盖。
+检测头后处理/NMS只在评价阶段执行；训练损失作用于NMS前预测，避免不可微NMS断梯度。
+损失：只用原L_det，不加入常数码率惩罚；当前固定预算没有可优化码率项。
+
+六、固定总预算对照
+三组：independent、decoder_side、conditional。
+前两组latent通道[4,8,21]，条件组[4,8,16]。
+原因：条件组反馈不能免费，独立组用更大的特征载荷抵消其无反馈优势；剩余差额显式应用填充。
+在已核实分辨率下：
+independent/decoder_side：特征247104B+特征头96B+相对位姿96B=247296B。
+conditional：特征236544B+特征头96B+摘要11184B+相对位姿96B=247920B。
+三者填充至250000B/定向样本。填充实际创建字节，单独统计；它不是标准MAC填充。
+总预算单位是应用字节，不是Hz、吞吐量或空口资源。没有PHY、MAC、UDP/IP、重传开销。
+TC01每消息32B头，包含类型、维度、dtype、形状、尺度和CRC；权重、配置及码值范围预部署。
+密集全网格发送无需位置索引。后续若稀疏发送，必须另计位置索引；本轮不靠置零声称节省。
+此预算/通道分配是初始可复现实验选择，不是已证最佳配置；两组网络参数量也会略有差别并逐组记录。
+后续正式结论需多预算点/Pareto曲线与容量敏感性，单点结果不能证明普遍条件编码收益。
+
+七、对照与训练协议
+正式评价额外保留ego、无压缩dense full、cosdh_original三条参考。
+cosdh_original调用原模型的两车中期路径；不附加远端晚期框，且未测完整线缆/无线成本，成本字段为空而非0。
+dense full属于同网格MaxFusion参考，不是数学性能上界；它与原CoSDH推理顺序不同。
+三个学习组同权重起点、数据划分、配对规则、固定种子303、相同epoch/优化器、250000B总预算。
+默认10轮、Adam lr0.001、weight_decay0，仅为Phase1候选训练配置，不能用测试集选超参数。
+使用train训练、validate选择最佳检测loss；evaluate默认validate，明确--split test才评估test。
+每组独立训练codec，保存last/best、优化器、参数数目、梯度报告、种子、配对清单、源码/权重哈希和JSONL日志。
+正式评价保存AP50/AP70、样本/GT一致性、实际消息及填充字节。不会使用未训练codec生成“正式对照”结论。
+
+八、本地已经验证
+6项测试：消息CRC/长度、8bit前向与STE、发送端接口隔离、条件摘要影响编码、原检测损失梯度与冻结head、预算/反馈成本、配对不读GT。
+另外实际加载epoch26的原BEV解码器/shrink/分类/回归/方向head，用缩小合成BEV和合成标签反传原检测损失。
+三个模式encoder/decoder均有非零有限梯度；conditional的summary也有非零有限梯度；冻结模块无梯度且参数不变。
+报告reports/local_gradient_probe.json。合成loss值不作性能优劣比较，不是AP结果。
+
+九、下一项验收
+先服务器--task smoke：三个模式各1个train和1个validate有效批次，确认真实数据整链路可运行及梯度/预算。
+这个检查通过也不代表条件编码胜出。随后--task train才是完整训练，--task evaluate才会出真实AP对照。
+本轮尚无条件编码优于独立编码的实验证据，不自动启动Phase2。

@@ -1,0 +1,18 @@
+{
+  "schema": "original-cosdh-demand-feedback-age-stress-v1",
+  "epoch": 26,
+  "seed": 303,
+  "feedback_pose_std": {"x": 2.0, "y": 2.0, "z": 2.0, "roll": 5.0, "yaw": 5.0, "pitch": 5.0},
+  "pose_order": ["x", "y", "z", "roll", "yaw", "pitch"],
+  "history_ages": [1, 2, 3, 4],
+  "common_history_margin": 5,
+  "expected_full_frames": 2090,
+  "smoke_frames": 10,
+  "demand_points_threshold": 4,
+  "modes": ["native_reference", "zero_identity", "pose_age0", "joint_age1", "joint_age2", "joint_age3", "joint_age4", "ego"],
+  "stress_reference_run": "demand_feedback_stress_v1/runs/all_20261209_201754_406988",
+  "scope": "Only demand feedback is aged/misregistered. Original frozen CoSDH epoch26, threshold4; current voxels, features, confidence, actual feature alignment and late detections remain clean. No training or compensation. Previous branches immutable.",
+  "time_basis": "Age means source observation index t-k inside the same scene, not measured transport latency. No conversion to seconds without timestamp evidence. No queue, radio or feedback-induced waiting simulated.",
+  "geometry_scope": "Reuse original demand-v1 full4x4 backward composition and native BEV nearest sampling. Receiver source pose gets independent Gaussian world XYZ std2m and roll/yaw/pitch std5deg per axis, no clipping. Same seed303/current-index/stream17 error reused across all ages, scales and senders. This isolates increasing age at matched pose errors; it is not a temporal localization-drift model.",
+  "accounting": "Final mask counts are not wire bytes. Report demand disagreement, coverage loss, final-mask disagreement, missed original selection and extra selection. Keep positive, null and negative AP changes; no significance or monotonicity claim. Full communication-overhead evaluation remains separate."
+}

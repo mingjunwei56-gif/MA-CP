@@ -1,0 +1,461 @@
+{
+  "source": "E:\\MA-SemCom\\cosdh\\cosdh_platform\\evidence\\cv_extrapolation\\cv04_late_cv_audit.jsonl",
+  "sha256": "55857edf36d0abe91e60390259afef585e5097bdf52ce5019c95337becd6090e",
+  "overall": {
+    "messages": 3420,
+    "candidates": 262301,
+    "representatives": 62778,
+    "matched_representatives": 55776,
+    "shifted_candidates": 241934,
+    "matched_representative_fraction": 0.8884641116314632,
+    "shifted_candidate_fraction": 0.9223525644202653,
+    "messages_without_matched_representatives": 29,
+    "max_shift_m": 1.9993721803064097,
+    "message_max_shift_p50_m": 1.272388083578679,
+    "message_max_shift_p90_m": 1.7775716993385229,
+    "message_max_shift_p99_m": 1.9696625556513923,
+    "association_reasons": {
+      "no_consecutive_history": 29,
+      "mutual_nearest_centers": 3391
+    }
+  },
+  "scenes": {
+    "0": {
+      "messages": 60,
+      "candidates": 6463,
+      "representatives": 1362,
+      "matched_representatives": 1211,
+      "shifted_candidates": 5948,
+      "matched_representative_fraction": 0.8891336270190896,
+      "shifted_candidate_fraction": 0.9203156428902987,
+      "messages_without_matched_representatives": 1,
+      "max_shift_m": 1.9984038353727445,
+      "message_max_shift_p50_m": 1.444169726682115,
+      "message_max_shift_p90_m": 1.6910882477230578,
+      "message_max_shift_p99_m": 1.9729646663774283,
+      "association_reasons": {
+        "no_consecutive_history": 1,
+        "mutual_nearest_centers": 59
+      }
+    },
+    "1": {
+      "messages": 194,
+      "candidates": 30959,
+      "representatives": 6182,
+      "matched_representatives": 5774,
+      "shifted_candidates": 29378,
+      "matched_representative_fraction": 0.9340019411193788,
+      "shifted_candidate_fraction": 0.9489324590587551,
+      "messages_without_matched_representatives": 2,
+      "max_shift_m": 1.955812495719964,
+      "message_max_shift_p50_m": 1.4324594647416147,
+      "message_max_shift_p90_m": 1.7825825246484908,
+      "message_max_shift_p99_m": 1.9395072019741333,
+      "association_reasons": {
+        "no_consecutive_history": 2,
+        "mutual_nearest_centers": 192
+      }
+    },
+    "2": {
+      "messages": 256,
+      "candidates": 11289,
+      "representatives": 2996,
+      "matched_representatives": 2873,
+      "shifted_candidates": 10886,
+      "matched_representative_fraction": 0.9589452603471295,
+      "shifted_candidate_fraction": 0.9643015324652316,
+      "messages_without_matched_representatives": 2,
+      "max_shift_m": 1.9993721803064097,
+      "message_max_shift_p50_m": 1.5706209271234792,
+      "message_max_shift_p90_m": 1.827077140218051,
+      "message_max_shift_p99_m": 1.9784247697530732,
+      "association_reasons": {
+        "no_consecutive_history": 2,
+        "mutual_nearest_centers": 254
+      }
+    },
+    "3": {
+      "messages": 600,
+      "candidates": 52604,
+      "representatives": 13710,
+      "matched_representatives": 12269,
+      "shifted_candidates": 48185,
+      "matched_representative_fraction": 0.8948942377826404,
+      "shifted_candidate_fraction": 0.915994981370238,
+      "messages_without_matched_representatives": 4,
+      "max_shift_m": 1.998575784067514,
+      "message_max_shift_p50_m": 1.5848917170379313,
+      "message_max_shift_p90_m": 1.9294585700596838,
+      "message_max_shift_p99_m": 1.9857587169843602,
+      "association_reasons": {
+        "no_consecutive_history": 4,
+        "mutual_nearest_centers": 596
+      }
+    },
+    "4": {
+      "messages": 150,
+      "candidates": 3991,
+      "representatives": 1001,
+      "matched_representatives": 892,
+      "shifted_candidates": 3740,
+      "matched_representative_fraction": 0.8911088911088911,
+      "shifted_candidate_fraction": 0.9371084941117515,
+      "messages_without_matched_representatives": 1,
+      "max_shift_m": 1.8059363934065402,
+      "message_max_shift_p50_m": 1.0254432858997276,
+      "message_max_shift_p90_m": 1.2919883596162731,
+      "message_max_shift_p99_m": 1.7592295369742332,
+      "association_reasons": {
+        "no_consecutive_history": 1,
+        "mutual_nearest_centers": 149
+      }
+    },
+    "5": {
+      "messages": 140,
+      "candidates": 10723,
+      "representatives": 2301,
+      "matched_representatives": 2181,
+      "shifted_candidates": 10350,
+      "matched_representative_fraction": 0.9478487614080835,
+      "shifted_candidate_fraction": 0.9652149585004196,
+      "messages_without_matched_representatives": 2,
+      "max_shift_m": 1.9865085939284406,
+      "message_max_shift_p50_m": 1.156145370340581,
+      "message_max_shift_p90_m": 1.6275200360325346,
+      "message_max_shift_p99_m": 1.909866090615973,
+      "association_reasons": {
+        "no_consecutive_history": 2,
+        "mutual_nearest_centers": 138
+      }
+    },
+    "6": {
+      "messages": 103,
+      "candidates": 7894,
+      "representatives": 1982,
+      "matched_representatives": 1769,
+      "shifted_candidates": 7241,
+      "matched_representative_fraction": 0.8925327951564077,
+      "shifted_candidate_fraction": 0.9172789460349633,
+      "messages_without_matched_representatives": 1,
+      "max_shift_m": 1.94792330501282,
+      "message_max_shift_p50_m": 1.0384345463223612,
+      "message_max_shift_p90_m": 1.67510456421441,
+      "message_max_shift_p99_m": 1.9172802245698481,
+      "association_reasons": {
+        "no_consecutive_history": 1,
+        "mutual_nearest_centers": 102
+      }
+    },
+    "7": {
+      "messages": 166,
+      "candidates": 8966,
+      "representatives": 2116,
+      "matched_representatives": 1922,
+      "shifted_candidates": 8534,
+      "matched_representative_fraction": 0.9083175803402647,
+      "shifted_candidate_fraction": 0.9518179790318982,
+      "messages_without_matched_representatives": 1,
+      "max_shift_m": 1.709473283582122,
+      "message_max_shift_p50_m": 0.6988650634253143,
+      "message_max_shift_p90_m": 1.0022681650728944,
+      "message_max_shift_p99_m": 1.6348360166280993,
+      "association_reasons": {
+        "no_consecutive_history": 1,
+        "mutual_nearest_centers": 165
+      }
+    },
+    "8": {
+      "messages": 264,
+      "candidates": 18240,
+      "representatives": 4034,
+      "matched_representatives": 3681,
+      "shifted_candidates": 17306,
+      "matched_representative_fraction": 0.9124938026772434,
+      "shifted_candidate_fraction": 0.9487938596491228,
+      "messages_without_matched_representatives": 2,
+      "max_shift_m": 1.9542687754880108,
+      "message_max_shift_p50_m": 0.799751113361367,
+      "message_max_shift_p90_m": 1.2389256669955717,
+      "message_max_shift_p99_m": 1.7581507452617127,
+      "association_reasons": {
+        "no_consecutive_history": 2,
+        "mutual_nearest_centers": 262
+      }
+    },
+    "9": {
+      "messages": 202,
+      "candidates": 22194,
+      "representatives": 4587,
+      "matched_representatives": 4323,
+      "shifted_candidates": 21300,
+      "matched_representative_fraction": 0.9424460431654677,
+      "shifted_candidate_fraction": 0.9597188429305218,
+      "messages_without_matched_representatives": 2,
+      "max_shift_m": 1.9815804549041436,
+      "message_max_shift_p50_m": 1.529062191789438,
+      "message_max_shift_p90_m": 1.7972635111305661,
+      "message_max_shift_p99_m": 1.9256115821325026,
+      "association_reasons": {
+        "no_consecutive_history": 2,
+        "mutual_nearest_centers": 200
+      }
+    },
+    "10": {
+      "messages": 280,
+      "candidates": 25085,
+      "representatives": 6266,
+      "matched_representatives": 5133,
+      "shifted_candidates": 22123,
+      "matched_representative_fraction": 0.8191828917969997,
+      "shifted_candidate_fraction": 0.8819214670121587,
+      "messages_without_matched_representatives": 2,
+      "max_shift_m": 1.9829438796881451,
+      "message_max_shift_p50_m": 1.0553229249489908,
+      "message_max_shift_p90_m": 1.615855032640493,
+      "message_max_shift_p99_m": 1.9359631244806603,
+      "association_reasons": {
+        "no_consecutive_history": 2,
+        "mutual_nearest_centers": 278
+      }
+    },
+    "11": {
+      "messages": 152,
+      "candidates": 20825,
+      "representatives": 4912,
+      "matched_representatives": 4141,
+      "shifted_candidates": 18437,
+      "matched_representative_fraction": 0.8430374592833876,
+      "shifted_candidate_fraction": 0.8853301320528212,
+      "messages_without_matched_representatives": 2,
+      "max_shift_m": 1.9568765359339153,
+      "message_max_shift_p50_m": 1.2076620391531043,
+      "message_max_shift_p90_m": 1.6700687543629675,
+      "message_max_shift_p99_m": 1.9330228785047654,
+      "association_reasons": {
+        "no_consecutive_history": 2,
+        "mutual_nearest_centers": 150
+      }
+    },
+    "12": {
+      "messages": 311,
+      "candidates": 30836,
+      "representatives": 7589,
+      "matched_representatives": 6394,
+      "shifted_candidates": 27370,
+      "matched_representative_fraction": 0.8425352483858216,
+      "shifted_candidate_fraction": 0.887598910364509,
+      "messages_without_matched_representatives": 3,
+      "max_shift_m": 1.9980870801498192,
+      "message_max_shift_p50_m": 1.4793652782010247,
+      "message_max_shift_p90_m": 1.836317392903079,
+      "message_max_shift_p99_m": 1.9739725921108804,
+      "association_reasons": {
+        "no_consecutive_history": 3,
+        "mutual_nearest_centers": 308
+      }
+    },
+    "13": {
+      "messages": 150,
+      "candidates": 4183,
+      "representatives": 1242,
+      "matched_representatives": 994,
+      "shifted_candidates": 3680,
+      "matched_representative_fraction": 0.8003220611916264,
+      "shifted_candidate_fraction": 0.8797513746115229,
+      "messages_without_matched_representatives": 2,
+      "max_shift_m": 1.9587396505885273,
+      "message_max_shift_p50_m": 1.2395659451934753,
+      "message_max_shift_p90_m": 1.5189924627896259,
+      "message_max_shift_p99_m": 1.8096046609635406,
+      "association_reasons": {
+        "no_consecutive_history": 2,
+        "mutual_nearest_centers": 148
+      }
+    },
+    "14": {
+      "messages": 219,
+      "candidates": 3445,
+      "representatives": 1166,
+      "matched_representatives": 1012,
+      "shifted_candidates": 3155,
+      "matched_representative_fraction": 0.8679245283018868,
+      "shifted_candidate_fraction": 0.9158200290275762,
+      "messages_without_matched_representatives": 1,
+      "max_shift_m": 1.9619587208220282,
+      "message_max_shift_p50_m": 1.1378052605641134,
+      "message_max_shift_p90_m": 1.4828855107864123,
+      "message_max_shift_p99_m": 1.8640337718131077,
+      "association_reasons": {
+        "no_consecutive_history": 1,
+        "mutual_nearest_centers": 218
+      }
+    },
+    "15": {
+      "messages": 173,
+      "candidates": 4604,
+      "representatives": 1332,
+      "matched_representatives": 1207,
+      "shifted_candidates": 4301,
+      "matched_representative_fraction": 0.9061561561561562,
+      "shifted_candidate_fraction": 0.9341876629018245,
+      "messages_without_matched_representatives": 1,
+      "max_shift_m": 1.8621161627872127,
+      "message_max_shift_p50_m": 0.8098501621612211,
+      "message_max_shift_p90_m": 1.186107968999219,
+      "message_max_shift_p99_m": 1.5599987455596573,
+      "association_reasons": {
+        "no_consecutive_history": 1,
+        "mutual_nearest_centers": 172
+      }
+    }
+  },
+  "anomaly_count": 0,
+  "anomalies": [],
+  "largest_message_shifts": [
+    {
+      "frame": 405,
+      "scenario_index": 2,
+      "sender": "632",
+      "source_frame": 128,
+      "target_frame": 129,
+      "candidates": 42,
+      "representatives": 13,
+      "matched_representatives": 13,
+      "shifted_candidates": 42,
+      "max_shift_m": 1.9993721803064097,
+      "association_reason": "mutual_nearest_centers",
+      "mode": "constant_velocity"
+    },
+    {
+      "frame": 570,
+      "scenario_index": 3,
+      "sender": "3504",
+      "source_frame": 146,
+      "target_frame": 147,
+      "candidates": 83,
+      "representatives": 21,
+      "matched_representatives": 18,
+      "shifted_candidates": 74,
+      "max_shift_m": 1.998575784067514,
+      "association_reason": "mutual_nearest_centers",
+      "mode": "constant_velocity"
+    },
+    {
+      "frame": 29,
+      "scenario_index": 0,
+      "sender": "1054",
+      "source_frame": 28,
+      "target_frame": 29,
+      "candidates": 115,
+      "representatives": 25,
+      "matched_representatives": 22,
+      "shifted_candidates": 103,
+      "max_shift_m": 1.9984038353727445,
+      "association_reason": "mutual_nearest_centers",
+      "mode": "constant_velocity"
+    },
+    {
+      "frame": 1613,
+      "scenario_index": 12,
+      "sender": "139",
+      "source_frame": 75,
+      "target_frame": 76,
+      "candidates": 136,
+      "representatives": 29,
+      "matched_representatives": 24,
+      "shifted_candidates": 119,
+      "max_shift_m": 1.9980870801498192,
+      "association_reason": "mutual_nearest_centers",
+      "mode": "constant_velocity"
+    },
+    {
+      "frame": 572,
+      "scenario_index": 3,
+      "sender": "3486",
+      "source_frame": 148,
+      "target_frame": 149,
+      "candidates": 77,
+      "representatives": 21,
+      "matched_representatives": 17,
+      "shifted_candidates": 62,
+      "max_shift_m": 1.9973841072900158,
+      "association_reason": "mutual_nearest_centers",
+      "mode": "constant_velocity"
+    },
+    {
+      "frame": 368,
+      "scenario_index": 2,
+      "sender": "632",
+      "source_frame": 91,
+      "target_frame": 92,
+      "candidates": 39,
+      "representatives": 12,
+      "matched_representatives": 12,
+      "shifted_candidates": 39,
+      "max_shift_m": 1.996588359457681,
+      "association_reason": "mutual_nearest_centers",
+      "mode": "constant_velocity"
+    },
+    {
+      "frame": 561,
+      "scenario_index": 3,
+      "sender": "3513",
+      "source_frame": 137,
+      "target_frame": 138,
+      "candidates": 65,
+      "representatives": 25,
+      "matched_representatives": 22,
+      "shifted_candidates": 58,
+      "max_shift_m": 1.9961136039024527,
+      "association_reason": "mutual_nearest_centers",
+      "mode": "constant_velocity"
+    },
+    {
+      "frame": 493,
+      "scenario_index": 3,
+      "sender": "3513",
+      "source_frame": 69,
+      "target_frame": 70,
+      "candidates": 145,
+      "representatives": 35,
+      "matched_representatives": 31,
+      "shifted_candidates": 137,
+      "max_shift_m": 1.9927127085459184,
+      "association_reason": "mutual_nearest_centers",
+      "mode": "constant_velocity"
+    },
+    {
+      "frame": 542,
+      "scenario_index": 3,
+      "sender": "3486",
+      "source_frame": 118,
+      "target_frame": 119,
+      "candidates": 56,
+      "representatives": 14,
+      "matched_representatives": 13,
+      "shifted_candidates": 50,
+      "max_shift_m": 1.9923761004413958,
+      "association_reason": "mutual_nearest_centers",
+      "mode": "constant_velocity"
+    },
+    {
+      "frame": 558,
+      "scenario_index": 3,
+      "sender": "3486",
+      "source_frame": 134,
+      "target_frame": 135,
+      "candidates": 64,
+      "representatives": 19,
+      "matched_representatives": 17,
+      "shifted_candidates": 57,
+      "max_shift_m": 1.991721446003264,
+      "association_reason": "mutual_nearest_centers",
+      "mode": "constant_velocity"
+    }
+  ],
+  "limitations": [
+    "Maxima are per-message maxima, not a per-box displacement distribution.",
+    "No association ground truth or per-scene AP; cannot validate identity correctness or attribute AP benefit to particular scenes.",
+    "The 2m bound follows the chosen association gate and one-frame horizon; not a physical plausibility guarantee."
+  ]
+}

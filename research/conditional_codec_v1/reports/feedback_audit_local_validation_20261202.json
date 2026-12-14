@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-02",
+  "status": "LOCAL_CHECKS_PASSED_NOT_REAL_DATA_AP",
+  "new_cpu_tests": 6,
+  "existing_phase1_cpu_tests": 6,
+  "normal_codec_bitwise_test": "PASS on synthetic inputs",
+  "baseline_protected_files": 348,
+  "baseline_changes": [],
+  "release_hash_files": 5,
+  "entrypoint_help": "PASS",
+  "powershell_upload_parser": "PASS",
+  "real_data_AP": "NOT_RUN_LOCALLY: no OPV2V dataset or CUDA runtime available",
+  "source_sha256": {
+    "audit_codec.py": "99199432010b8cb316d95647b1b8fe3dd7d4a57cc79f6967cde913d29e443084",
+    "evaluate_feedback.py": "71b256f3565a2c083fc592e08b3990de643785ab82601bf97ad5ad55ce568143",
+    "test_audit.py": "c3e4b2d5fdb85feb7d225e2905a8be702905f2162ed0f50116b940b9783c766b",
+    "upload.ps1": "9b8d440c9d0683f2bc106f536b4fd2a54ddaa500e5f40c8e2feaa56fe7f2971b",
+    "README.txt": "b0a9e482ec256383154457035efd7ffdc34de0c15048b90ce40780d695be1c20"
+  }
+}

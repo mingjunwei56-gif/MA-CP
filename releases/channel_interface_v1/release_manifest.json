@@ -1,0 +1,17 @@
+{
+  "tag": "channel_interface_v1",
+  "release_files": {
+    "evaluate_interface.py": "bb3a8583e900d5be549c08731cd4cd7f4159c4297c14345072d576ab1e5a4da7",
+    "interface.py": "a40eb1ffe466273bbbc535245c65885f31c1eefcf378be996106cfd5d7b72f31",
+    "SCOPE.txt": "1bb46e758b080bf9ee30b63ed5563ca585beb23d31411a23e40cdd33d2176477",
+    "test_interface.py": "a33749065bfaab8a3db882c122a62ddbb46fea49d6a8e101431234b4f8f94717",
+    "test_wire.py": "fcd2e924927253b3c248de45d588a8c4cc28ffd6150ff40f1c27aeb6772daa0b",
+    "verify_release.py": "e03a0c916e63d5038a009e0252e9e193a31e382922cfaa0c8e21793c08cd48d1",
+    "wire.py": "80b74db7c71988d5c131bedbb6f01a2053bd3da68f90788add9fd71fd7c34681"
+  },
+  "baseline_imports": {
+    "demand_incremental_transport.py": "01cb53fe9d84aab5ed57ede2451cadce47cebec6d92c99a7a4b23b30ec4fbd83",
+    "incremental_codec.py": "54d199e384014549b4fb1abff55184bd1f4f19c3a478fd6174784bcb99df7c7a"
+  },
+  "scope": "New isolated development release; baseline imports must match synchronized executed baseline; no old root file overwritten."
+}

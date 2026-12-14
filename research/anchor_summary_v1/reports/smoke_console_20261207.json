@@ -1,0 +1,46 @@
+{
+  "schema": "user-reported-anchor-geometry-smoke-v1",
+  "recorded_date": "2026-12-07",
+  "evidence_source": "User-pasted server console; full result.json and frames.jsonl not downloaded or independently checked locally",
+  "reported_status": "ANCHOR_GEOMETRY_SMOKE_COMPLETED",
+  "performance_assessment": "MIXED_RESULTS_CLEAN_POSE_DEGRADATION_RECORDED",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/anchor_summary_v1/runs/smoke_20261207_022644",
+  "precision": "Values retain console rounding",
+  "results": {
+    "clean_age0": {
+      "accepted": 7,
+      "checked_agent_frames": 10,
+      "mean_xy_before_m": 0.0,
+      "mean_xy_after_m": 0.188782,
+      "mean_yaw_before_deg": 0.0,
+      "mean_yaw_after_deg": 0.153625,
+      "reasons": {"accepted": 7, "no_fit_improvement": 3},
+      "unicast_feedback_bytes": 33610,
+      "returned_correction_bytes": 2105
+    },
+    "noisy_age0": {
+      "accepted": 9,
+      "checked_agent_frames": 10,
+      "mean_xy_before_m": 0.306581,
+      "mean_xy_after_m": 0.212729,
+      "mean_yaw_before_deg": 0.487745,
+      "mean_yaw_after_deg": 0.218437,
+      "reasons": {"correction_limit": 1, "accepted": 9},
+      "unicast_feedback_bytes": 33610,
+      "returned_correction_bytes": 2105
+    },
+    "noisy_age1": {
+      "accepted": 9,
+      "checked_agent_frames": 10,
+      "mean_xy_before_m": 0.306581,
+      "mean_xy_after_m": 0.287094,
+      "mean_yaw_before_deg": 0.487745,
+      "mean_yaw_after_deg": 0.285606,
+      "reasons": {"correction_limit": 1, "accepted": 9},
+      "unicast_feedback_bytes": 33610,
+      "returned_correction_bytes": 2105
+    }
+  },
+  "scope": "Each condition uses10 common initial frames, seed303. No AP evaluated, no temporal correction, no full network/air-interface or net savings accounting. Accepted means descriptor-fit and engineering gates passed, not improved true pose.",
+  "decision": "Keep prototype and negative result unchanged. Inspect existing per-frame matching/fit/error evidence before changing gates or running AP. No training or parameter sweep launched."
+}

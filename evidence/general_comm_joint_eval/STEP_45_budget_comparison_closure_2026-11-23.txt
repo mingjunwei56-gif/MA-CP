@@ -1,0 +1,22 @@
+Budget accounting audit closure — user-reported remote console evidence
+
+Remote result: runs/channel16_allocated_delivery/result.json
+Status: ALLOCATED_DELIVERY_COMPARISON_OK
+Full remote result files have not been inspected/downloaded locally.
+
+LOS MCS10: verified10 pending0; TBLER_changed0 delivery_changed0 trial_changed0.
+LOS MCS20: verified10 pending0; TBLER_changed0 delivery_changed0 trial_changed0.
+NLOS MCS10: verified10 pending0; TBLER_changed0 delivery_changed0 trial_changed0.
+NLOS MCS20: verified0 pending10; TBLER_changed0 delivery_changed0 trial_changed0.
+Total40 paired fixture trials; all reference probabilities and full trial
+records unchanged under the allocated-budget substitution.
+
+Conclusion: explicit10RB power/noise accounting adds provenance and internal
+consistency but does not change delivery in these conditions. Original full-
+bandwidth budget was not demonstrated erroneous. SNR shift+0.043648dB is
+insufficient to enter the selected reference curves' sampled domains.
+Do not tune power/MCS merely to produce a different result. This bounded
+accounting investigation is closed; retain original and allocated evidence.
+No actual temporal CoSDH traffic, physical latency, AP or calibrated PC5
+reliability claim follows from these independent diagnostic fixture sessions.
+No further budget-only or queue experiments required by this conclusion.

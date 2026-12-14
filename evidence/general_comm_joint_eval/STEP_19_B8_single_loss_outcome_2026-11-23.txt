@@ -1,0 +1,29 @@
+B8 console result received after user questioned duplication with prior loss
+experiments. Preserve completed result; no rerun or loss-rate expansion planned.
+
+10frames,epoch26,factor2=105.360928Mbps,period/deadline100ms,no pose/additionaldelay.
+AP30 .99821726,AP50 .99346084,AP70 .88166225 (rounded console values).
+Reported AP70 change vs clean baseline -3.762113 percentage points.
+Feature inputs20used/10excluded;late10used/0excluded.101/102messages delivered,
+1lost;dependency checkTrue;received requested feature maxdifference0.
+Lost one complete feature update,logical workload322898UDPpayloadbytes.
+Delivered UDPpayload4306113bytes. This smaller delivered total is NOT an
+efficiency gain; same-scale successors are withheld awaiting ACK without retry.
+Per sender actor design, loss of first scale0 update should block that route;
+20/30 input usage is consistent with this, but per-scale/route JSONL not yet
+downloaded and independently audited. Remote reports33file release hash success;
+no local full-result/hash comparison yet. GT hash matches first10 baseline.
+
+Interpretation: single erasure + no timeout recovery can amplify one transport
+fault into repeated missing-scale inputs. This is a protocol-integration fault
+baseline, NOT independent random packet-loss sensitivity or actual radio loss.
+Prior probabilistic erasure AP experiments and UDP ACK-retry tests remain valid
+in their own scopes; do not repeat them or imply they did not exist.
+Shapely invalid-intersection warning persists; unresolved,not suppressed.
+
+Decision: close this bounded fault test. Do not extend queue/loss sweeps. If
+unifying recovery later,reuse prior reliable endpoint ideas with causal ACK,
+explicit timeout,duplicates and charged retry bytes; cannot claim currentB8
+already recovers. No new implementation or further experiment authorized by
+this result message alone; mainline remains perception impacts of communication,
+message age and pose error with isolated versions and practical scope labels.

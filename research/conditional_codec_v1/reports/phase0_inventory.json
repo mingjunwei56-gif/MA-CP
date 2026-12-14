@@ -1,0 +1,65 @@
+{
+  "phase": "Phase0",
+  "environment": {
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "torch": "2.14.0+cpu",
+    "cuda": false,
+    "gpu_count": 0,
+    "optional_dependencies": {
+      "yaml": false,
+      "spconv": false,
+      "open3d": false,
+      "icecream": false,
+      "pyquaternion": false
+    }
+  },
+  "checkpoint": "E:\\MA-SemCom\\cosdh\\cosdh_reproduction\\net_epoch26.pth",
+  "checkpoint_sha256": "2561e74ba9cee60f867e3929ce4822eee7af967771ce9dffcb51745ea2af32f2",
+  "actual_frozen_backbone_output_shapes": [
+    [
+      1,
+      64,
+      96,
+      352
+    ],
+    [
+      1,
+      128,
+      48,
+      176
+    ],
+    [
+      1,
+      256,
+      24,
+      88
+    ]
+  ],
+  "shape_scope": "Original backbone loaded strictly with epoch26; synthetic zero scatter input, not a point-cloud/detection test.",
+  "original_encoder_weight_shapes": {
+    "naive_compressor_list.0.encoder.0.weight": [
+      4,
+      64,
+      3,
+      3
+    ],
+    "naive_compressor_list.1.encoder.0.weight": [
+      8,
+      128,
+      3,
+      3
+    ],
+    "naive_compressor_list.2.encoder.0.weight": [
+      16,
+      256,
+      3,
+      3
+    ]
+  },
+  "local_dataset_present": false,
+  "limitations": [
+    "No CUDA or local OPV2V training data. Full OpenCOOD inference unavailable in current environment.",
+    "Existing server environment evidence is historical, not a current live inspection."
+  ]
+}

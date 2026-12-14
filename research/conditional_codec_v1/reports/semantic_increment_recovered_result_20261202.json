@@ -1,0 +1,17 @@
+{
+  "source": "User supplied server console output; AP and byte fields preserve printed precision. Full remote result.json and its hashes have not been downloaded locally.",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/semantic_increment_v1/runs/recovery_20261202_155408/corrected_evaluation",
+  "remote_status": "SEMANTIC_INCREMENT_EVALUATE_COMPLETED",
+  "recovery_status": "SEMANTIC_INCREMENT_EVALUATION_RECOVERED",
+  "split": "validate",
+  "results": {
+    "ego": {"frames": 1980, "ap50": 0.773149, "ap70": 0.679247, "mean_application_bytes": 0.0, "selected_percent": 0.0},
+    "dense_conditional": {"frames": 1980, "ap50": 0.913032, "ap70": 0.810481, "mean_application_bytes": 247920.0, "selected_percent": 100.0},
+    "semantic_increment": {"frames": 1980, "ap50": 0.894850, "ap70": 0.802051, "mean_application_bytes": 76555.3, "selected_percent": 34.36}
+  },
+  "net_application_saving_fraction": 0.6912097907112428,
+  "ap70_change_vs_dense_pp": -0.8429843867690967,
+  "reference_validation": "Completion status implies strict reference checks passed for this full evaluation; detailed remote reference_check.json has not been inspected locally.",
+  "scope": "Synchronous ideal link, nearest-neighbor directed pair, frozen conditional codec/perception, selector trained one additional epoch, seed303. Bytes include selected vectors, position bitmap, headers, summary feedback and relative pose. No application padding; no PHY/MAC/UDP-IP/ACK/retransmission or late-box costs.",
+  "conclusion": "Observed substantial net application-byte reduction with a modest AP70 loss, retaining a positive benefit over ego. Does not establish causal benefit of receiver summary, optimality, convergence, statistical significance or removal of only redundant observations."
+}

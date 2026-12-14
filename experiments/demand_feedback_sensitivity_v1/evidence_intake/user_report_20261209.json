@@ -1,0 +1,31 @@
+{
+  "schema": "demand-feedback-user-report-v1",
+  "source": "User-pasted server summary; full result.json not yet downloaded locally",
+  "reported_date": "2026-12-09",
+  "server_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/experiments/demand_feedback_sensitivity_v1/runs/all_20261209_174207_239809",
+  "completed_frames": 2090,
+  "case_AP70_displayed": {
+    "native_reference": 0.919592,
+    "zero_identity": 0.919592,
+    "feedback_pose": 0.919568,
+    "feedback_age1": 0.919513,
+    "feedback_joint": 0.919790,
+    "ego": 0.762125
+  },
+  "case_change_pp_displayed": {
+    "native_reference": 0.0,
+    "zero_identity": 0.0,
+    "feedback_pose": -0.002444,
+    "feedback_age1": -0.007897,
+    "feedback_joint": 0.019761,
+    "ego": -15.746722
+  },
+  "reported_status": "DEMAND_FEEDBACK_EVALUATE_OK",
+  "reported_zero_bitwise_frames": 2090,
+  "reported_reference": "MATCHED",
+  "reported_pipeline_status": "DEMAND_FEEDBACK_PIPELINE_OK",
+  "reported_pipeline_marker": true,
+  "interpretation": "At one-saved-observation feedback age and per-axis xyz std0.2m / roll-yaw-pitch std0.5deg, seed303, isolated demand-feedback damage produced almost unchanged aggregate AP70. Do not infer robustness of stale/misaligned remote features, other uncertainty levels, learned summaries, or actual radio feedback. Mechanism awaits recorded demand/mask statistics; joint improvement is not evidence of a compensation benefit or statistical significance.",
+  "precision": "AP70 and changes are separately rounded terminal values; retain reported changes rather than recomputing them from rounded AP70.",
+  "local_full_artifact_verified": false
+}

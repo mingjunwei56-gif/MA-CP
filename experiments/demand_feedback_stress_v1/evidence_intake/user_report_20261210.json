@@ -1,0 +1,32 @@
+{
+  "schema": "demand-stress-user-report-v1",
+  "source": "User-pasted partial terminal summary; stress result.json not locally downloaded or verified in this turn",
+  "reported_date": "2026-12-10",
+  "server_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/experiments/demand_feedback_stress_v1/runs/all_20261209_201754_406988",
+  "completed_frames_each_reported_case": 2090,
+  "epoch_from_local_settings": 26,
+  "seed_from_local_settings": 303,
+  "profile_std_translation_m_each_rotation_deg_each": {
+    "t05_r1": [0.5, 1.0],
+    "t1_r2": [1.0, 2.0],
+    "t2_r5": [2.0, 5.0]
+  },
+  "reported_cases": {
+    "joint_t05_r1": {"ap70_displayed": 0.919750, "change_pp_displayed": 0.015772, "mask_flip_percent_displayed": 0.977},
+    "pose_t1_r2": {"ap70_displayed": 0.919299, "change_pp_displayed": -0.029313, "mask_flip_percent_displayed": 1.112},
+    "joint_t1_r2": {"ap70_displayed": 0.919328, "change_pp_displayed": -0.026409, "mask_flip_percent_displayed": 1.220},
+    "pose_t2_r5": {"ap70_displayed": 0.919171, "change_pp_displayed": -0.042102, "mask_flip_percent_displayed": 1.860},
+    "joint_t2_r5": {"ap70_displayed": 0.918883, "change_pp_displayed": -0.070944, "mask_flip_percent_displayed": 1.924},
+    "ego": {"ap70_displayed": 0.762125, "change_pp_displayed": -15.746722, "mask_flip_percent_displayed": null}
+  },
+  "not_in_pasted_excerpt": ["native_reference", "zero_identity", "feedback_age1", "pose_t05_r1"],
+  "reported_status": "DEMAND_STRESS_EVALUATE_OK",
+  "reported_zero_bitwise_frames": 2090,
+  "reported_reference": "MATCHED",
+  "reported_pipeline_status": "DEMAND_STRESS_PIPELINE_OK",
+  "reported_final_pipeline_marker": true,
+  "interpretation": "Among reported stress cases, isolated demand-feedback uncertainty up to independent per-axis xyz std2m and roll/yaw/pitch std5deg plus one saved-observation feedback age reduced aggregate AP70 by at most 0.070944 percentage points. Current features, confidence, actual feature alignment and late boxes remain clean. No failure boundary reached within this tested scope; no claim about remote-feature alignment robustness, actual radio timing, learned prior summaries, or statistical significance.",
+  "mask_denominator": "Aggregate remote spatial positions across scales; final selection-mask disagreement, not raw demand-map disagreement or fraction of originally selected positions lost",
+  "precision": "Preserve independently rounded reported AP70 and change values; do not reconstruct missing rows from rounded numbers",
+  "local_full_artifact_verified": false
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02",
+  "status": "LOCAL_MODULE_CHECKS_PASSED_NOT_REAL_DATA_AP",
+  "cpu_tests_passed": 8,
+  "gradient_scope": "Original detection loss with synthetic small features and frozen synthetic heads; no real point-cloud or AP claim",
+  "entrypoint": "plan and frozen parent release hash verification passed",
+  "upload_powershell_syntax": "PASS",
+  "protected_baseline_files": 348,
+  "baseline_changes": [],
+  "source_sha256": {
+    "sparse_wire.py": "7f4d91f7f2733f212767d80f8881bf408b49496d4546a6140834128a0a760f55",
+    "increment_codec.py": "8d51fcbd924ab1387f76f04e8a60257af3f502bf015787d1069833e691ac5da6",
+    "run_increment.py": "492d1432f037b6ea81dc09eaef5f6646befe3d40337e73fc2cc2f5c64c0cdb28",
+    "settings.json": "4969d6d3aba0db93f1d79b6fb0efb9aaea80e36715aa0b5f0b0e66f8ae1ee9bf",
+    "test_increment.py": "1507b50bb3511fa934e212ea9c7b1fa0397d0bdbeb5420620a736ef482402749",
+    "upload.ps1": "542d8d74a6d17bdbfa840cd06818c38436111871da6d8628c5952daf596afccb",
+    "README.txt": "8c56b5defcc834d9485f70c5e9aa9ac71020f7aeb950369b6a603c1d21dd5a81"
+  }
+}

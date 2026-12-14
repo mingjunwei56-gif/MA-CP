@@ -1,0 +1,153 @@
+{
+  "status": "B4_PASTED_RESULT_CHECKS_OK",
+  "attachment_sha256": "4bee658738665547eb20ca4e0cb33992f451797333163c97f2aac21962c2af2c",
+  "source_hashes_matched": 22,
+  "result": {
+    "schema": "real-model-frame-clock-unlimited-v1",
+    "frame_clock": {
+      "frames": 10,
+      "period_ms": 100.0,
+      "deadline_ms": 100.0,
+      "stopped_ms": 1000.0,
+      "network": {
+        "logical_now_ms": 1000.0,
+        "submitted": 121,
+        "delivered": 121,
+        "states": {
+          "delivered": 121
+        },
+        "started_message_udp_payload_bytes": 6585058,
+        "completed_message_udp_payload_bytes": 6585058,
+        "scope": "One shared bidirectional FIFO, whole-message nonpreemptive service, zero propagation/compute delay. Unlimited or configured effective payload service budget; no physical radio, loss/retry/deadline policy or detector integration. Carrier wall time excluded from logical clock."
+      }
+    },
+    "completed_frames": 10,
+    "epoch": 26,
+    "prediction_verified_frames": 10,
+    "prediction_max_abs_difference": 0.0,
+    "max_requested_feature_difference": 0.0,
+    "gt_sha256": "ef6691f834eb429b4a38b258cfe298806e85b57f5f5e8b01569b51dbafd278b0",
+    "ap30": 0.9986224667919098,
+    "ap50": 0.9986224667919098,
+    "ap70": 0.919283372329926,
+    "config_sha256": "ccd0adba7b66129ab7d3b8f6a3eec206ec7e7a0d441691b067a856b101c19afd",
+    "checkpoint_sha256": "2561e74ba9cee60f867e3929ce4822eee7af967771ce9dffcb51745ea2af32f2",
+    "network": {
+      "logical_now_ms": 1000.0,
+      "submitted": 121,
+      "delivered": 121,
+      "states": {
+        "delivered": 121
+      },
+      "started_message_udp_payload_bytes": 6585058,
+      "completed_message_udp_payload_bytes": 6585058,
+      "scope": "One shared bidirectional FIFO, whole-message nonpreemptive service, zero propagation/compute delay. Unlimited or configured effective payload service budget; no physical radio, loss/retry/deadline policy or detector integration. Carrier wall time excluded from logical clock."
+    },
+    "all_dependencies_delivered_before_send": true,
+    "message_counts_and_bytes": {
+      "receiver_pose": {
+        "messages": 10,
+        "application_bytes": 3338,
+        "payload_bytes": 480,
+        "udp_payload_bytes": 3618
+      },
+      "sender_pose_alignment": {
+        "messages": 10,
+        "application_bytes": 4868,
+        "payload_bytes": 1120,
+        "udp_payload_bytes": 5148
+      },
+      "session_config": {
+        "messages": 1,
+        "application_bytes": 431,
+        "payload_bytes": 129,
+        "udp_payload_bytes": 459
+      },
+      "demand_feedback": {
+        "messages": 10,
+        "application_bytes": 172628,
+        "payload_bytes": 169040,
+        "udp_payload_bytes": 176828
+      },
+      "supply_confidence_logits": {
+        "messages": 10,
+        "application_bytes": 2706398,
+        "payload_bytes": 2703360,
+        "udp_payload_bytes": 2771078
+      },
+      "request_alignment_context": {
+        "messages": 10,
+        "application_bytes": 3548,
+        "payload_bytes": 480,
+        "udp_payload_bytes": 3828
+      },
+      "late_detection_candidates": {
+        "messages": 10,
+        "application_bytes": 39166,
+        "payload_bytes": 35328,
+        "udp_payload_bytes": 40286
+      },
+      "feature_update": {
+        "messages": 30,
+        "application_bytes": 3490141,
+        "payload_bytes": 3479784,
+        "udp_payload_bytes": 3573973
+      },
+      "feature_ack": {
+        "messages": 30,
+        "application_bytes": 9000,
+        "payload_bytes": 600,
+        "udp_payload_bytes": 9840
+      }
+    },
+    "total_application_bytes": 6429518,
+    "total_udp_payload_bytes": 6585058,
+    "total_udp_datagrams": 5555,
+    "imported_sources": {
+      "deadline_fusion.py": "400a455fb8703f5ef0b737c09e8f7fa2042b0f79753ef90732bda80c45122e21",
+      "demand_incremental_transport.py": "01cb53fe9d84aab5ed57ede2451cadce47cebec6d92c99a7a4b23b30ec4fbd83",
+      "incremental_codec.py": "54d199e384014549b4fb1abff55184bd1f4f19c3a478fd6174784bcb99df7c7a",
+      "releases/channel_interface_udp_v1/udp_wire.py": "a79fb1bb5ae01ad1805e0b7df97251b1395e9a805ba2fb202038fcb47acdaaea",
+      "releases/channel_interface_v1/interface.py": "a40eb1ffe466273bbbc535245c65885f31c1eefcf378be996106cfd5d7b72f31",
+      "releases/channel_interface_v1/wire.py": "80b74db7c71988d5c131bedbb6f01a2053bd3da68f90788add9fd71fd7c34681",
+      "releases/general_comm_events_v1/event_network.py": "a60b1d39263d4418fa933ea9ac8f59c97c26b03adb2c6c7c0bf551fbfbb7ec53",
+      "releases/general_comm_flow_b2/message_flow.py": "a735ec558f830171399206cbbacb34a4adba057aa942b41f883b25107512bfe1",
+      "releases/general_comm_model_b3/evaluate_model_flow.py": "fc33157bcd7a84fc0b2ea492b6e937d96796caa6c9accf95aafd5de6f0c49a99",
+      "releases/general_comm_model_b3/model_bridge.py": "f3b969b25603a0e079b6bc36f67bd1da1f3a99c837432c16290cf124a7df7a70",
+      "releases/general_comm_model_b3/SCOPE.txt": "a0a7d81108befbe686c6deb0a2fd49504f758d55e0d14f9153e0c9dbbd6ee44e",
+      "releases/general_comm_model_b3/test_model_bridge.py": "7ef8f1918f770ce7dd575095470ee02a255b874bdc29b50bcd224858a29722e8",
+      "releases/general_comm_model_b3/verify_model_release.py": "d77febd5ae06330e57f9a7e002639769839f22a88ff4724e53a5bf7e894d7b20",
+      "releases/general_comm_sender_b1/async_feature_link.py": "8a6be4ca3c4e1be2324af771c5f10aa7195207d030c23cd7792bf2bb45ca56d3",
+      "udp_fragments.py": "7944061e6d708e43763ce946523dc939b6cc75e3aad53fb15a68d443aae828ce",
+      "releases/general_comm_frames_b4/evaluate_frame_flow.py": "a0bee1efa01abec466b5b2201a4a45410c647ef0c580623b8b560663dcf795b0",
+      "releases/general_comm_frames_b4/frame_clock.py": "d5c82aaefce250e4b038522ccbebfe418ed6b86f4900ae10d0ffe8456442f88c",
+      "releases/general_comm_frames_b4/frame_model_bridge.py": "764ba656456dad81f181bfa033db19765dadb7371dde63daf4f8f8a008164c38",
+      "releases/general_comm_frames_b4/SCOPE.txt": "715444ec229a5b20cca37c81b097df7f1d5e9da8181a0a7d092b22b0a78cee7f",
+      "releases/general_comm_frames_b4/test_frame_bridge.py": "8471d317fcff26f033aff456ef8d4ce50f83896016b992150917a1b9cd182992",
+      "releases/general_comm_frames_b4/test_frame_clock.py": "9cb40b19c8f3279c5c531ae3c180bf7a57cc344e1ac3c72025d70e087119c488",
+      "releases/general_comm_frames_b4/verify_frame_release.py": "b3e7574c3aed13b278620f45c7bbde7e89a9c5abd728beba1556cca783a8e73f"
+    },
+    "upstream_source_sha256": {
+      "opencood/models/point_pillar_comm_multiscale.py": "fa24ab38f7c30a4abb578c08d6be50ef4f5b33f8ea37de930de61fc048ab8f69",
+      "opencood/models/fuse_modules/fusion_in_one.py": "037a8e53bc65f1a11d7efc2086268384b57df15dcab849faa6060a8ed7110d51",
+      "opencood/models/comm_modules/where2comm.py": "e0fc6940e5f8f91a118aa8a0360ccfe716a989d4cd10c736a91b571478808384",
+      "opencood/data_utils/post_processor/voxel_postprocessor.py": "aac83aec7e3efd80f8c9a0e1f539038863e2d519ab45816dca265d53996666d9"
+    },
+    "arguments": {
+      "upstream_root": "../CoSDH-main",
+      "model_dir": "../CoSDH-main/opencood/logs/opv2v_cosdh_repro_gpu1_2026_11_16_00_54_18",
+      "epoch": 26,
+      "frames": 10,
+      "output_dir": "runs/events04_frameclock_unlimited",
+      "reference_result": "runs/interface02_complete_udp_smoke/result.json",
+      "udp_datagram_bytes": 1200,
+      "udp_safety_timeout_s": 30.0,
+      "frame_period_ms": 100.0,
+      "deadline_ms": 100.0
+    },
+    "reference_result_sha256": "669f6c21b204ce00e0457c2acf6a720bd955eb0db1cdbc97d75e8f1811396db5",
+    "scope": "Actual CoSDH source capture, original demand reverse-warp/decoder halo selector, full asynchronous control/data graph and UDP, then receiver-only restored-input ego replay. Unlimited logical budget; zero source compute/propagation delay. Model centralized; second ego pass is a correctness prototype, no speed claim. Explicit logical frame period/deadline, not measured acquisition or deployment timing. No finite-budget AP, loss/retry, radio or PC5. Async envelope metadata/order differs from stage 1; compare like-for-like within this release.",
+    "reference_comparison": "AP/GT, config/weights, per-kind message counts and numeric payload bytes match; envelope bytes are new async protocol scope"
+  },
+  "limitation": "Paste omitted final closing brace; appended for parsing only. Remote JSONL files not downloaded or independently audited."
+}

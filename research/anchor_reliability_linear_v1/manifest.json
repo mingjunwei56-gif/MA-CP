@@ -1,0 +1,9 @@
+{
+  "linear_guard.py": "cbdded5bbf8cbf84c91815f4b969100fd3b4942d4d2211b23f30740225dd739f",
+  "README.txt": "1b6990ab1c04bfee2ad169e6d0d49a477d84e9357b8115b13d39f67a329b7db5",
+  "run_local.py": "e1cfef6160f624d3148e4045abd5e40748fc9998e3916e2679ee9e5739dc4eb8",
+  "test_linear.py": "9cd0c19d721a5cc25ef1470eb08836f6da0255025014cc048f15eedcdf9f36e9",
+  "validate_local.py": "841eae7a25e9acbae97acab43ffdf558644f2c46e840c74891ef3f0bae2acdcb",
+  "../anchor_reliability_data_v1/analysis_v1/analyze.py": "d6e75d98f3a6661a7457964e097ecda3a60055109a02a072f5a73542099b14f5",
+  "../anchor_reliability_data_v1/analysis_v1/manifest.json": "9676944328c087485fbafd36b4ccb51738be733947cc3df4ceffeb46378b8136"
+}

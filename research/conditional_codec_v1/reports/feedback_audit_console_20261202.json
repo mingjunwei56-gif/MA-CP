@@ -1,0 +1,14 @@
+{
+  "source": "User supplied console output; six-decimal AP values retained without invented precision. Remote full result.json not downloaded.",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/feedback_audit_v1/runs/validate_20261201_212157",
+  "frames_per_variant": 1980,
+  "normal_reference": "MATCHED",
+  "normal_bitwise_verified_frames": 1980,
+  "results": {
+    "normal": {"ap50": 0.913032, "ap70": 0.810481, "feature_changed_percent": 0.0},
+    "constant_128": {"ap50": 0.917405, "ap70": 0.809604, "feature_changed_percent": 77.543123},
+    "spatial_shuffle": {"ap50": 0.913929, "ap70": 0.807825, "feature_changed_percent": 74.198746}
+  },
+  "interpretation": "Summary affects most quantized feature codes, while AP70 dependence is small on this checkpoint. Interventions are out of distribution; feedback remains paid. No inference that feedback is necessary or that it yields net communication savings.",
+  "next_step": "One additional total budget of 130000 application bytes; independent/decoder_side/conditional each trained one epoch, seed303, then full validation. Preserve all current evidence."
+}

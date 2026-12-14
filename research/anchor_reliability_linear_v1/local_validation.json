@@ -1,0 +1,30 @@
+{
+  "status": "LINEAR_GUARD_LOCAL_VALIDATION_OK",
+  "tests": 8,
+  "records": [
+    {
+      "command": [
+        "C:\\Users\\wmj\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "E:\\MA-SemCom\\cosdh\\cosdh_platform\\research\\anchor_reliability_linear_v1",
+        "-p",
+        "test_linear.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "output": "test_all_reject_is_not_perfect_precision (test_linear.LinearTests.test_all_reject_is_not_perfect_precision) ... ok\ntest_constant_features_are_supported (test_linear.LinearTests.test_constant_features_are_supported) ... ok\ntest_guard_never_expands_gate_or_accepts_missing_candidate (test_linear.LinearTests.test_guard_never_expands_gate_or_accepts_missing_candidate) ... ok\ntest_holdout_labels_cannot_change_model_or_prediction (test_linear.LinearTests.test_holdout_labels_cannot_change_model_or_prediction) ... ok\ntest_missing_scaler_is_fit_only_and_no_input_mutation (test_linear.LinearTests.test_missing_scaler_is_fit_only_and_no_input_mutation) ... ok\ntest_no_calibration_or_holdout_fit (test_linear.LinearTests.test_no_calibration_or_holdout_fit) ... ok\ntest_predictions_need_only_observables (test_linear.LinearTests.test_predictions_need_only_observables) ... ok\ntest_scene_leaveout_excludes_all_same_scene_samples (test_linear.LinearTests.test_scene_leaveout_excludes_all_same_scene_samples) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.025s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\wmj\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "E:\\MA-SemCom\\cosdh\\pc5_deployment\\guard_baseline.py"
+      ],
+      "returncode": 0,
+      "output": "{\n  \"status\": \"BASELINE_SOURCE_UNCHANGED\",\n  \"protected_files\": 348,\n  \"changed\": [],\n  \"missing\": [],\n  \"scope\": \"Local existing source/config snapshot only; excludes datasets, checkpoints, runs, reference evidence, dependencies, caches and archived development. No source edits performed.\"\n}\n"
+    }
+  ],
+  "scope": "Synthetic regression/leakage/gate checks and original source guard, not task-AP validation."
+}

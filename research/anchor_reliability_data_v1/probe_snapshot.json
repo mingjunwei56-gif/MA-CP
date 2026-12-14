@@ -1,0 +1,5 @@
+{
+  "source": "../anchor_reliability_probe_v1/spatial_probe.py",
+  "source_sha256": "a25eac0cb3f61a798ec70b86c008a4e991bb107dac780e5059d47dd2da2dea93",
+  "purpose": "Frozen observable-only helper bundled because original probe was local-only; no server dependency or rule changes"
+}

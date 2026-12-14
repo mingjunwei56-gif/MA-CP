@@ -1,0 +1,26 @@
+{
+  "schema": "user-reported-summary-spatial-smoke-v1",
+  "recorded_date": "2026-12-05",
+  "evidence_source": "User-pasted server console; full remote artifacts not independently downloaded or checked",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/summary_spatial_error_v1/runs/smoke_20261205_230749",
+  "status": "SUMMARY_SPATIAL_SMOKE_COMPLETED",
+  "frames": 10,
+  "architecture": "separate",
+  "threshold": 0.5,
+  "seed": 303,
+  "results": {
+    "zero": {"ap70": 0.880741, "change_pp": 0.0, "mean_application_bytes": 21116.8, "selected_percent": 3.11, "mask_flip_percent": 0.0},
+    "xy_02": {"ap70": 0.880430, "change_pp": -0.031153, "mean_application_bytes": 21187.6, "selected_percent": 3.15, "mask_flip_percent": 0.07},
+    "xy_05": {"ap70": 0.878829, "change_pp": -0.191173, "mean_application_bytes": 21282.4, "selected_percent": 3.20, "mask_flip_percent": 0.19},
+    "xy_10": {"ap70": 0.862099, "change_pp": -1.864240, "mean_application_bytes": 21388.0, "selected_percent": 3.26, "mask_flip_percent": 0.37},
+    "yaw_02": {"ap70": 0.880873, "change_pp": 0.013209, "mean_application_bytes": 21158.0, "selected_percent": 3.13, "mask_flip_percent": 0.04},
+    "yaw_05": {"ap70": 0.879956, "change_pp": -0.078525, "mean_application_bytes": 21212.4, "selected_percent": 3.16, "mask_flip_percent": 0.10},
+    "yaw_10": {"ap70": 0.879266, "change_pp": -0.147517, "mean_application_bytes": 21302.4, "selected_percent": 3.21, "mask_flip_percent": 0.19}
+  },
+  "identity_verified_frames": 10,
+  "identity_max_abs_difference": 0.0,
+  "prior_reference": "PARTIAL_IDENTITY_AND_SAMPLE_PREFIX_ONLY",
+  "precision": "Metrics retain console rounding. change_pp retains the directly printed value rather than recomputation from rounded AP.",
+  "scope": "10-frame functional smoke only. Summary alignment is perturbed for both sender content encoder and selector; current sender features and decoder local context remain exact. Not full-pose robustness or an independently established failure boundary.",
+  "next_step": "Run the existing unchanged evaluator on all eligible validation frames; require full input/GT/AP/bytes reference match. No retraining or parameter changes."
+}

@@ -1,0 +1,20 @@
+{
+  "source": "User supplied server console output. Rounded metrics preserved as printed; remote result.json not independently downloaded or inspected.",
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/selector_rate_audit_v1/runs/thresholds_20261202_081227",
+  "status_reported": "SELECTOR_RATE_AUDIT_COMPLETED",
+  "reference_0_50_reported": "MATCHED",
+  "frames": 1980,
+  "split": "validate",
+  "with_policy_summary_reference": {"threshold": 0.50, "ap70": 0.802051, "mean_application_bytes": 76555.3, "selected_percent": 34.36},
+  "without_policy_summary_rows": [
+    {"threshold": 0.50, "ap70": 0.805404, "mean_application_bytes": 117465.1, "selected_percent": 57.42},
+    {"threshold": 0.55, "ap70": 0.803693, "mean_application_bytes": 57956.6, "selected_percent": 23.88},
+    {"threshold": 0.60, "ap70": 0.793205, "mean_application_bytes": 42264.3, "selected_percent": 15.03},
+    {"threshold": 0.70, "ap70": 0.764478, "mean_application_bytes": 24534.5, "selected_percent": 5.04}
+  ],
+  "reported_comparison": {"nearest_threshold": 0.55, "rate_status": "NOT_RATE_MATCHED", "byte_difference_percent": -24.29447815848789, "ap70_change_pp": 0.16418208316060223},
+  "conclusion": "The measured no-policy-summary point at threshold 0.55 dominates the existing summary-policy point at threshold 0.50 in mean application bytes and AP70 on this validation set. This is not an equal-rate comparison and does not establish dominance over the entire summary-policy rate-accuracy curve. Current evidence does not establish benefit from giving the summary to the spatial selector.",
+  "scope": "Only spatial policy summary access is ablated. Conditional encoder still receives real summary and feedback remains charged. Frozen checkpoints, one training epoch and seed303, validation threshold sweep. No statistical significance or independent-test generalization claim.",
+  "interpretation_update": "Earlier same-threshold byte reduction must not be attributed to superior redundancy identification: differing score calibration/operating thresholds can explain different selected amounts. Mechanism not established by this audit.",
+  "next_proposed_not_executed": "Stop extending this audit by default; retain threshold0.55 no-policy-summary as a provisional validation reference. If assessing policy-summary utility further, first compare the summary-policy curve under the same threshold-search protocol, then evaluate locked settings on an independent test set. No retraining automatically launched."
+}

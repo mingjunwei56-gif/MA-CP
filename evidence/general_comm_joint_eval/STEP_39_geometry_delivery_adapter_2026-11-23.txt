@@ -1,0 +1,10 @@
+Step 39: C3 geometry/link-budget evidence -> reference TB errors -> delivery
+New isolated release: releases/geometry_delivery_c11
+Three local input-validation tests passed. No real budget trial run locally:
+runs/channel03_link_budget/result.json and link_budgets.jsonl are absent.
+No geometry/delivery result was fabricated from rounded console values.
+Run remotely against the existing C3 output. Result and detailed JSONL
+preserve every favorable/unfavorable independent fixture outcome.
+Full-bandwidth noise-only SNR is only a flat effective SINR approximation;
+not calibrated PC5, resource-level SINR, physical timing or AP evaluation.
+Local and remote are not claimed synchronized until upload is verified.

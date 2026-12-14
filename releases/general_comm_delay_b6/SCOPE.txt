@@ -1,0 +1,23 @@
+B6: additional one-way application-message delivery delay
+
+Isolated release, inherits unchanged B5 model/receiver gating, B4 frame clock,
+B2 control flow and B1 ACK-cache actors. All messages including feedback and ACK
+finish FIFO serialization first, release the service resource, then arrive after
+additional_delay_ms. Receiver callbacks/dependencies fire only on arrival.
+This preserves causal round trips. No repeated GPU/source delay modeled.
+
+Four CPU tests passed: zero-delay core event equivalence, overlapping in-flight
+messages after service release, delayed ACK causality, arrival-based deadline.
+Remote model validation pending. Existing baseline files remain unchanged.
+
+First bounded sensitivity pilot: 10 frames, factor2 service budget105.360928Mbps,
+period/deadline100ms; fixed additional one-way10ms for each complete message.
+10ms is an explicit synthetic sensitivity setting, NOT measured network latency,
+speed-of-light propagation, PC5 guarantee or a deployment recommendation. A
+request-response chain accumulates multiple one-way delays. No random jitter,
+packet loss, stale-information reuse, pose noise, path loss/fading/interference,
+MAC scheduling or physical C-V2X simulation is included. Do not claim real-time
+socket pacing: actual localhost UDP is invoked at logical scheduled arrival.
+
+No further queue tuning or full-vs-incremental expansion in this step. Preserve
+positive/negative results and compare against factor2 zero-additional-delay B5.

@@ -1,0 +1,15 @@
+{
+  "schema": "sixdof-user-reported-result-v1",
+  "reported_date": "2026-12-09",
+  "source": "User-pasted server terminal output; full suite artifact not yet downloaded locally",
+  "case": "age1_sixdof",
+  "case_status": "ORIGINAL_COSDH_SIXDOF_CASE_OK",
+  "completed_frames": 2090,
+  "ap50_displayed": 0.778292,
+  "ap70_displayed": 0.456815,
+  "final_pipeline_marker_reported": true,
+  "precision_note": "AP values are the six-decimal terminal display, not full-precision JSON values.",
+  "scope": "Historical one-saved-frame remote observations plus per-axis world x/y/z standard deviations 0.2m and CARLA roll/yaw/pitch standard deviations 0.5 degrees, seed303. Original frozen CoSDH epoch26.",
+  "interpretation": "This condition completed evaluation with strongly reduced detection performance. Comparison of all individual axes and verification details awaits the full suite_result.json. Do not infer negligible z/roll/pitch effects from this one joint condition.",
+  "local_full_suite_artifact_verified": false
+}

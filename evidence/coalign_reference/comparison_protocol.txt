@@ -1,0 +1,43 @@
+ICP vs CoAlign-style unweighted correction -- 2026-11-22
+
+Retain both methods. No new ICP variant is substituted for the tested XY core.
+Compare unchanged erroneous pose / existing XY ICP / official CoAlign equal-weight
+agent-object graph on identical frames and injected-noise seeds.
+Use both clean and noisy controls, no delay/loss/CV compensation initially.
+
+Important discovery: existing CoSDH checkout already contains the official
+box_align_v2.py and pose_graph_optim.py, byte-identical to inspected upstream:
+009ba6fcb0fbc637957f00247d54c2953271c7e90bbc7ed17b8fb0702879a085
+590f215faaaf891f63d1c5983dd6ed137f189ace88929efb8131e155a00cdff1
+These files are imported read-only, not modified or newly vendored.
+
+New files:
+check_coalign_backend.py: read-only dependency check + synthetic official graph test.
+probe_pose_comparison.py: paired real-data geometric comparison; no AP yet.
+
+CoAlign adaptation:
+- Existing trained CoSDH model produces independent boxes for every agent,
+  INCLUDING independent ego detection. Already fused ego boxes are not used.
+- Decode local-frame boxes with original single-agent postprocessor/NMS.
+- Official box_alignment_relative_sample_np with use_uncertainty=False,
+  uncertainty_list=None. Classification confidence is NOT used as covariance.
+- Fixed ego, source-documented default clustering distance 1.5 m; initial probe
+  uses 100 optimization iterations (explicit change from official default 1000).
+- Restrict optimization to ego-connected agents based on potential object links;
+  isolated agents retain input pose. This is an explicit safety wrapper.
+- Both methods use identical user-provided correction limits; rejected updates
+  fall back to the same input erroneous pose. Log acceptance and failure reasons.
+- Clean transforms are accessed only after both methods for scoring.
+- No new detector training, no learned uncertainty head; not full CoAlign model
+  reproduction. Call it official unweighted graph with CoSDH detections.
+
+Metrics: XY/yaw error, fraction worsened, acceptance/fallback, optimization time.
+Record independent detection time separately; graph timings repeated per sender
+in the audit must not be summed as independent per-agent computation.
+ICP needs additional remote coordinates; graph needs local boxes/estimated pose.
+Coordinate/box sizes are simple input byte estimates, not serialized radio cost.
+
+Local checks: new files compile. Local g2o import is unavailable, so official
+synthetic graph and real-data comparison have NOT run here. Remote readiness
+must be checked before any environment change or real-model comparison.
+Original CoSDH files and existing evaluator entry points remain untouched.

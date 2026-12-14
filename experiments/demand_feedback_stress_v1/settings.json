@@ -1,0 +1,23 @@
+{
+  "schema": "original-cosdh-demand-feedback-stress-v1",
+  "epoch": 26,
+  "seed": 303,
+  "feedback_age_frames": 1,
+  "feedback_pose_std": {"x": 0.2, "y": 0.2, "z": 0.2, "roll": 0.5, "yaw": 0.5, "pitch": 0.5},
+  "pose_order": ["x", "y", "z", "roll", "yaw", "pitch"],
+  "common_history_margin": 5,
+  "expected_full_frames": 2090,
+  "smoke_frames": 10,
+  "demand_points_threshold": 4,
+  "weak_result_sha256": "cf3cbe35d25673ed467ab0eed916980d977bfbc70f7ba794b5f21222b7ae2d68",
+  "profiles": [
+    {"tag": "t05_r1", "translation_std_m_each": 0.5, "rotation_std_deg_each": 1.0},
+    {"tag": "t1_r2", "translation_std_m_each": 1.0, "rotation_std_deg_each": 2.0},
+    {"tag": "t2_r5", "translation_std_m_each": 2.0, "rotation_std_deg_each": 5.0}
+  ],
+  "modes": ["native_reference", "zero_identity", "feedback_age1", "pose_t05_r1", "joint_t05_r1", "pose_t1_r2", "joint_t1_r2", "pose_t2_r5", "joint_t2_r5", "ego"],
+  "scope": "Larger-error demand-only sensitivity scan. Original frozen CoSDH epoch26, threshold4, current voxels/confidence/features/alignment/late outputs unchanged. Existing weak-error experiment/results immutable. No retraining or compensation; no outcome-dependent parameter changes.",
+  "time_basis": "Only feedback source age0 or age1 saved observation. Current features/late boxes are not delayed. Age1 does not assert100ms or actual feedback transport.",
+  "geometry_scope": "Same original demand adapter: uncertainty only on feedback receiver pose, independent Gaussian world xyz meters and CARLA roll/yaw/pitch degrees. Shared seed303/index/stream17 normal draws reused across profiles, ages, scales and senders; only per-axis standard deviations grow. No hard clipping. Full4x4 backward composition, native BEV reduction, nearest sampling, zeros padding with coverage audit.",
+  "accounting": "Controlled stress levels, not device accuracy specifications. Selection counts are not radio bytes; BEV AP is not volumetric3D AP. Missing demand coverage audited separately. No monotonicity, significance or failure assumed. Keep all results even if AP stays stable."
+}

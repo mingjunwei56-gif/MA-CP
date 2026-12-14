@@ -1,0 +1,16 @@
+Step54 all declared communication kinds join live model TB receipt gate
+Release releases/complete_channel_c21; expected runs/channel21_complete_channel.
+Isolated C20-derived evaluator/network; frozen originals unchanged.
+Full flow local CPU integration test passes TBLER0 and1. Clean exercises
+all currently generated kinds including control_ACK and late candidates.
+Total loss: only receiver_pose attempts3, no receipt, no dependent features/
+late generated; explicit control timeout failure retained. NACK is allowed
+and gated but not naturally generated in clean/full-loss boundary cases.
+Evaluator asserts no remote late input on complete erasure, plus network
+zero-receipt/feature use checks. Clean exact predictions/recovery required.
+Counts split true control retry exhaustion, feature enqueue rejection and
+pending control transfers. Expected no feature routes if controls fail first.
+Still separate effective FIFO service budget versus TB byte accounting.
+No radio airtime/PC5 calibration or complete deployed-system overhead claim.
+Remote GPU run/source synchronization pending. Preserve C20 feature-only
+result as distinct comparison; no parameter expansion or result overwrite.

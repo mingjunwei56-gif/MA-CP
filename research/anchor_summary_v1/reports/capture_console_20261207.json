@@ -1,0 +1,9 @@
+{
+  "schema": "user-reported-anchor-capture-completion-v1",
+  "reported_status": "ANCHOR_CORRESPONDENCE_CAPTURE_OK",
+  "captured_agent_frames": 30,
+  "original_frames_result_bytewise_equal": true,
+  "original_summary_packets_bitwise_verified": 30,
+  "remote_run": "/data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/anchor_summary_v1/capture_v1/runs/capture_20261207_025123",
+  "evidence_source": "User-pasted server console; actual captured correspondence evidence not yet downloaded locally"
+}

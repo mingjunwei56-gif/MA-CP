@@ -1,0 +1,30 @@
+C5 pinned generic NR reference TB abstraction, not scheduler/PC5 conformance
+
+Source CTTC5G-LENA nr-v5.2-1-g7ae5da15 documentation snapshots, GPL-2.0-only.
+C4 retains original error-model source/copyright/license. C5adds pinned original
+nr-mcs-tables source and effectivecoderates table1. Python adaptation uses this
+reference's BGselection,payload+24CRC,strictlifting selection,CB-sizefloor/SINR
+floor and1-(1-CBLER)^C aggregation behavior. These source conventions are
+intentionally reproduced,not labeled a complete TS38.212 conformance audit.
+No HARQhistory or frequencyselective EESM: input is flat effective SINR.
+
+Validation script builds original BG/segmentation functions from retained C4
+source in a minimal C++ harness,compares48 payload/MCS cases againstPython.
+Compiled checks exclude curve/CBaggregation functions; those have localunit
+tests only. C++compiler required; no software installed automatically.
+Local compiler unavailable;remote compiledvalidation pending.
+Local3tests passed,BG byte-boundary fixture initiallyoffbyone corrected:
+3824bits=478bytes;aboveboundary starts479bytes.
+
+TB payload256,1024,4096bytes andMCS10/20 are explicit algorithm test inputs.
+They are NOT scheduler-derived TBS,UDPpayloads or a chosen radio resourcepool.
+3840bitCB fromC4 no longer manuallyfixed;resulting graph/CBsize/count are derived
+from each TBinput using reference routines. ExactPHYTB/radioresourcemapping
+remains outstanding and must be specified beforepacketdelivery integration.
+TS38.214V16.16.0 section8.1.3.2 requires PSSCH REaccounting includingSCI/DMRS/
+PSFCH/resourceallocation;channelbandwidth20MHz alone doesnot determineTBS.
+https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/16.16.00_60/ts_138214v161600p.pdf
+
+No channelpacket/PER/rate/APchange. This closes a reference-codeblock-to-TB
+calculation check only. Keep PC5hardwareselection paused and originalsource
+unchanged. Outputhashes andgeneratedC++harness retained forreview/reproduction.

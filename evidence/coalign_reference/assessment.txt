@@ -1,0 +1,42 @@
+CoAlign reference assessment -- 2026-11-22
+
+Existing pose_icp.py is a custom simplified point-to-point planar ICP baseline.
+It is not a reproduction of CoAlign or of the user's C-V2X thesis.
+Its clean/noisy 10-frame tests showed bias; stop expanding this baseline now.
+
+Primary references:
+https://arxiv.org/html/2211.07214 (ICRA 2023, Sections IV-B and IV-C)
+https://github.com/yifanlu0227/CoAlign
+https://raw.githubusercontent.com/yifanlu0227/CoAlign/main/opencood/models/sub_modules/box_align_v2.py
+https://raw.githubusercontent.com/yifanlu0227/CoAlign/main/opencood/models/sub_modules/pose_graph_optim.py
+
+Mechanism: single-agent boxes with estimated center/yaw uncertainty; spatial
+clustering of cross-agent detections into object landmarks; agent-object pose
+graph optimization with ego fixed; corrected relative poses used for feature warp.
+No raw remote point cloud is needed by this correction module.
+Graph optimization uses local detections as agent-to-object measurements.
+The uncertainty estimates are learned detection regression uncertainties,
+not classification confidence and not the known injected pose-noise sigma.
+
+Official code permits uncertainty_list=None and use_uncertainty=False; edges
+then use identity information matrices. This is an available unweighted setting,
+not equivalent to the paper's full learned-uncertainty system.
+Official optimizer uses g2o Python bindings and 2D SE2 agent/object vertices.
+Original source license headers retained in the downloaded .reference files;
+reference-only copies, not imported or installed, no upstream edits.
+
+Proposed narrowly scoped integration:
+1. Use existing CoSDH single-agent outputs for ALL agents, including ego-only
+   detection (not ego's already fused prediction) to avoid circular correction.
+2. Prepare local-frame boxes and available erroneous poses; no GT as input.
+3. Check official graph alignment dependencies and its unweighted option first.
+4. Apply corrected relative transforms consistently to intermediate features and
+   late boxes; retain current ego/GT and original link selection.
+5. Initially synchronous input, no delay/loss; keep this separate from CV.
+6. Record any extra detection pass, message ordering/round and payload changes.
+
+Label adapted experiment CoSDH + CoAlign-style pose correction (unweighted)
+unless full learned uncertainty detector and original protocol are reproduced.
+Do not silently substitute class scores for localization covariance, or claim
+the CoAlign method inherently resolves asynchronous moving-object misalignment.
+No new ICP revision, g2o installation, model training or AP run performed here.

@@ -1,0 +1,738 @@
+[
+  {
+    "number": 1,
+    "phase": "一、建立复现基线与通信统计",
+    "title": "完成模型训练与基准评估",
+    "action": "完成早期融合初始化、CoSDH参数迁移和30轮训练；测试epoch26及epoch30，作为后续通信评估的固定模型。",
+    "source": "对话：全测试集epoch26/30评估输出",
+    "effect": "2170帧：epoch26 AP50=0.963190、AP70=0.920636；epoch30 AP50=0.962557、AP70=0.919847。后续主要固定epoch26。"
+  },
+  {
+    "number": 2,
+    "phase": "一、建立复现基线与通信统计",
+    "title": "估算多尺度特征通信量",
+    "action": "先运行10帧探针，再统计全测试集；区分模型特征量估计与真实序列化字节。",
+    "source": "repro_logs/22_comm_probe.json；23_comm_fulltest.json（对话记录）",
+    "effect": ""
+  },
+  {
+    "number": 3,
+    "phase": "一、建立复现基线与通信统计",
+    "title": "检查非零通道及尺度2退化",
+    "action": "逐尺度统计latent非零率，检查ReLU前后及FP16转换；尺度2数值约1e-40，转换后归零。",
+    "source": "repro_logs/24_encoder_probe.json及后续探针（对话记录）",
+    "effect": ""
+  },
+  {
+    "number": 4,
+    "phase": "一、建立复现基线与通信统计",
+    "title": "调查退化原因并做尺度消融",
+    "action": "检查训练脚本、迁移、优化器和权重衰减，运行有/无衰减对照；评估将融合后尺度2置零。",
+    "source": "对话：decay/no_decay探针、ablate_fused_scale2",
+    "effect": "自训练epoch26尺度2消融：AP50=0.962430、AP70=0.919969；相对原epoch26 AP70约-0.0667个百分点。官方权重消融结果单独记录，不能混为同权重对照。"
+  },
+  {
+    "number": 5,
+    "phase": "一、建立复现基线与通信统计",
+    "title": "冻结当前复现结果",
+    "action": "接受当前训练权重作为复现基线，暂停追溯与官方权重差异，继续通信评估。",
+    "source": "对话：以当前代码和训练结果为复现结果",
+    "effect": ""
+  },
+  {
+    "number": 6,
+    "phase": "一、建立复现基线与通信统计",
+    "title": "验证特征编解码往返",
+    "action": "实现实际特征打包/恢复，检查逐元素一致性；讨论完整通道向量加位置索引的开销。",
+    "source": "repro_logs/36_transport_roundtrip.json（对话记录）",
+    "effect": ""
+  },
+  {
+    "number": 7,
+    "phase": "二、隔离平台与独立丢包实验",
+    "title": "隔离原版与扩展代码",
+    "action": "建立cosdh_platform独立入口，保留CoSDH原版源码；构建测试帧清单与GT哈希。",
+    "source": "cosdh_platform/ISOLATION.txt；runs/001_test_manifest",
+    "effect": ""
+  },
+  {
+    "number": 8,
+    "phase": "二、隔离平台与独立丢包实验",
+    "title": "建立单车与理想协同参考",
+    "action": "同一合并GT分别评估ego-only和协同路径，先10帧后2170帧。",
+    "source": "runs/004_ego_full；005_collaborative_full",
+    "effect": "2170帧：ego AP70=0.759891；协同AP70=0.920548，差16.0657个百分点。"
+  },
+  {
+    "number": 9,
+    "phase": "二、隔离平台与独立丢包实验",
+    "title": "全测试集特征往返验证",
+    "action": "三尺度编码器latent进入序列化恢复路径；检查2170帧恢复误差。",
+    "source": "runs/007_feature_roundtrip_full/result.json",
+    "effect": "2170帧：AP50=0.963201；AP70=0.920548。往返最大差0；此版本序列化特征约19.737亿字节。"
+  },
+  {
+    "number": 10,
+    "phase": "二、隔离平台与独立丢包实验",
+    "title": "引入独立特征分片擦除",
+    "action": "CF02分片≤1200字节、32字节应用头；先检查零丢包及10%丢包10帧，缺失latent位置补零，晚期结果理想。",
+    "source": "runs/008_packet_zero_smoke；009_packet_loss10_smoke",
+    "effect": "10%丢包10帧：AP70=0.920188。样本小，不与全测试集结果混算。"
+  },
+  {
+    "number": 11,
+    "phase": "二、隔离平台与独立丢包实验",
+    "title": "10%特征丢包全测试集",
+    "action": "固定随机种子303，评估独立分片擦除；供需元信息和晚期检测结果仍理想。",
+    "source": "runs/010_packet_loss10_full/result.json",
+    "effect": "2170帧：AP50=0.962550；AP70=0.915606。"
+  },
+  {
+    "number": 12,
+    "phase": "二、隔离平台与独立丢包实验",
+    "title": "30%特征丢包全测试集",
+    "action": "在相同框架将独立分片擦除概率改为0.3，种子303。",
+    "source": "runs/011_packet_loss30_full/result.json",
+    "effect": "2170帧：AP50=0.959446；AP70=0.904758。"
+  },
+  {
+    "number": 13,
+    "phase": "二、隔离平台与独立丢包实验",
+    "title": "更换种子重复丢包实验",
+    "action": "用种子304重复10%与30%特征丢包，检查随机结果变化。",
+    "source": "runs/012_packet_loss10_seed304；013_packet_loss30_seed304",
+    "effect": "2170帧：10% AP70=0.914995；30% AP70=0.904694。仅两个种子，不构成充分统计置信区间。"
+  },
+  {
+    "number": 14,
+    "phase": "二、隔离平台与独立丢包实验",
+    "title": "单独损伤晚期检测消息",
+    "action": "实现非ego晚期检测结果整消息擦除；先零损伤校验与10帧测试，再30%全测试集。",
+    "source": "runs/016_late_loss30_full/result.json",
+    "effect": "2170帧：AP50=0.961450；AP70=0.917046。特征路径保留；不是特征分片丢包。"
+  },
+  {
+    "number": 15,
+    "phase": "二、隔离平台与独立丢包实验",
+    "title": "联合损伤特征和晚期消息",
+    "action": "特征分片30%、晚期整消息30%，种子303。",
+    "source": "runs/017_joint_loss30_full/result.json",
+    "effect": "2170帧：AP50=0.949987；AP70=0.889716。"
+  },
+  {
+    "number": 16,
+    "phase": "二、隔离平台与独立丢包实验",
+    "title": "重复联合损伤实验",
+    "action": "保持联合损伤条件，改用种子304。",
+    "source": "runs/018_joint_loss30_seed304/result.json",
+    "effect": "2170帧：AP50=0.948901；AP70=0.888441。"
+  },
+  {
+    "number": 17,
+    "phase": "三、消息过时、位姿误差与逻辑带宽",
+    "title": "引入历史帧消息",
+    "action": "保持当前ego和GT，远端点云/位姿改为上一采样帧；先零延迟/延迟1帧10帧测试。",
+    "source": "runs/019_history_zero_smoke；020_history_delay1_smoke",
+    "effect": "10帧：同步AP70=0.919283；延迟1帧AP70=0.871678。延迟按采样帧计，未直接认定为100ms。"
+  },
+  {
+    "number": 18,
+    "phase": "三、消息过时、位姿误差与逻辑带宽",
+    "title": "历史延迟全测试集",
+    "action": "远端延迟1帧，保留中期和晚期融合；场景开始用ego预热回退。",
+    "source": "runs/021_history_delay1_full/result.json",
+    "effect": "2170帧：AP50=0.917810；AP70=0.606943。预热16帧；原合并GT不变。"
+  },
+  {
+    "number": 19,
+    "phase": "三、消息过时、位姿误差与逻辑带宽",
+    "title": "关闭晚期融合做时延消融",
+    "action": "单独检查中期特征同步/延迟1帧；先10帧再全测试集。",
+    "source": "runs/022至025",
+    "effect": "2170帧：中期同步AP70=0.913995；中期延迟1帧AP70=0.682019。与完整融合是不同评估配置。"
+  },
+  {
+    "number": 20,
+    "phase": "三、消息过时、位姿误差与逻辑带宽",
+    "title": "核查时延几何和目标运动",
+    "action": "保存逐帧诊断，核查历史位姿、变换和运动；重跑延迟结果并保存诊断以排除实现混淆。",
+    "source": "runs/026_history_geometry；027_object_motion；028/029诊断",
+    "effect": "完整融合延迟1帧重跑AP70=0.606943，与已有结果一致。"
+  },
+  {
+    "number": 21,
+    "phase": "三、消息过时、位姿误差与逻辑带宽",
+    "title": "独立注入位姿误差",
+    "action": "远端x/y高斯σ=0.2m、yaw高斯σ=0.2°，种子303；相同误差同时用于特征和晚期变换。先10帧再全测试集。",
+    "source": "runs/032_pose02_full/result.json",
+    "effect": "2170帧：AP50=0.952737；AP70=0.802654。自车、原点云、GT与原链路范围保持固定。"
+  },
+  {
+    "number": 22,
+    "phase": "三、消息过时、位姿误差与逻辑带宽",
+    "title": "验证联合接口零损伤和组合损伤",
+    "action": "检查多种扰动接口的零条件一致性，并运行组合扰动小样本；不将它解释成真实无线链路。",
+    "source": "runs/034_joint_zero_smoke；035_joint_all_smoke",
+    "effect": "10帧零条件AP70=0.919283、往返最大差0；组合条件AP70=0.640829。组合条件不用于单因素归因。"
+  },
+  {
+    "number": 23,
+    "phase": "三、消息过时、位姿误差与逻辑带宽",
+    "title": "导出通信消息轨迹",
+    "action": "记录多尺度消息字节，建立消息级发送量与生成事件轨迹。",
+    "source": "runs/036_message_trace_smoke",
+    "effect": ""
+  },
+  {
+    "number": 24,
+    "phase": "三、消息过时、位姿误差与逻辑带宽",
+    "title": "离线FIFO排队试验",
+    "action": "对轨迹施加速率、周期和截止假设；低预算10帧无按时消息，较高预算可全部按时；尚未联合检测。",
+    "source": "runs/037_queue_trace_smoke；038_queue108_smoke",
+    "effect": ""
+  },
+  {
+    "number": 25,
+    "phase": "三、消息过时、位姿误差与逻辑带宽",
+    "title": "接入接收侧逻辑消息门控",
+    "action": "对坐标变换和筛选后的FP32特征，按共享FIFO及截止判定是否参与融合；先验证无限速率。",
+    "source": "runs/039_logical_zero_smoke",
+    "effect": "10帧：AP70=0.919283，预测最大差0。此处统计的是解码后逻辑特征，不是压缩发送载荷。"
+  },
+  {
+    "number": 26,
+    "phase": "三、消息过时、位姿误差与逻辑带宽",
+    "title": "400Mbps逻辑带宽全测试集",
+    "action": "100ms周期/截止，共享整消息FIFO；晚期结果和需求仍理想。",
+    "source": "runs/040_logical_rate400_full/result.json",
+    "effect": "2170帧：AP50=0.959629；AP70=0.908156。10335条中5610条按时；该速率为敏感性条件，非设备容量。"
+  },
+  {
+    "number": 27,
+    "phase": "四、补偿方法探索（独立对照，不是新增环境损伤）",
+    "title": "实现恒速度晚期目标外推",
+    "action": "参考历史观测，在世界坐标匹配连续两次检测，将远端晚期候选平移到当前；不读GT速度/未来帧。先identity与零年龄校验。",
+    "source": "cv01/cv02/cv03",
+    "effect": "10帧延迟基线AP70=0.871678；恒速度外推AP70=0.880568。"
+  },
+  {
+    "number": 28,
+    "phase": "四、补偿方法探索（独立对照，不是新增环境损伤）",
+    "title": "恒速度全测试集及异常外推审查",
+    "action": "运行全测试集并分析late_cv_audit.jsonl的匹配覆盖率与位移，随后结束本项探索。",
+    "source": "runs/cv04_delay1_full/result.json",
+    "effect": "2170帧：AP50=0.949857；AP70=0.772550。相比完整融合延迟1帧AP70=0.606943，提高约16.5607个百分点；中期特征未补偿。"
+  },
+  {
+    "number": 29,
+    "phase": "四、补偿方法探索（独立对照，不是新增环境损伤）",
+    "title": "实现CPU几何ICP位姿修正",
+    "action": "使用本地和远端点集做二维配准；先清洁/噪声10帧试验，因重叠门限全部拒绝，打印重叠率定位原因。",
+    "source": "pose_icp01_clean_smoke；pose_icp02_noisy_smoke",
+    "effect": ""
+  },
+  {
+    "number": 30,
+    "phase": "四、补偿方法探索（独立对照，不是新增环境损伤）",
+    "title": "调整ICP重叠门限并重测",
+    "action": "重叠约0.18-0.22，降低接受门限后10/10接受；记录清洁位姿被扰动与噪声误差改善两种结果。",
+    "source": "pose_icp03_clean_overlap15；noisy_overlap15",
+    "effect": ""
+  },
+  {
+    "number": 31,
+    "phase": "四、补偿方法探索（独立对照，不是新增环境损伤）",
+    "title": "接入CoAlign无权图优化后端",
+    "action": "解决g2o依赖，固定官方源码哈希，通过合成几何验证；使用CoSDH独立检测，不是完整学习不确定性的CoAlign模型。",
+    "source": "check_coalign_backend.py；probe_pose_comparison.py",
+    "effect": ""
+  },
+  {
+    "number": 32,
+    "phase": "四、补偿方法探索（独立对照，不是新增环境损伤）",
+    "title": "ICP与CoAlign几何对照",
+    "action": "同样10帧输入比较none、ICP、CoAlign；噪声xy均值0.228m降至0.171/0.126m，清洁输入也被两者扰动。",
+    "source": "posecmp01_clean_smoke；posecmp02_noisy_smoke",
+    "effect": ""
+  },
+  {
+    "number": 33,
+    "phase": "四、补偿方法探索（独立对照，不是新增环境损伤）",
+    "title": "接入检测并先校验identity",
+    "action": "同一修正相对位姿用于中期与晚期变换；先确保identity修正预测完全一致，再比较两方法10帧AP。",
+    "source": "poseap01及poseap02",
+    "effect": "10帧：未修正AP70=0.862309；ICP=0.862166；CoAlign=0.912692。几何误差改善不保证检测AP改善。"
+  },
+  {
+    "number": 34,
+    "phase": "四、补偿方法探索（独立对照，不是新增环境损伤）",
+    "title": "位姿补偿全测试集",
+    "action": "σxy=0.2m、σyaw=0.2°、种子303，分别评估ICP与CoAlign并记录运行开销。",
+    "source": "poseap03_icp_xy_full；poseap03_coalign_unweighted_full",
+    "effect": "2170帧：未修正AP70=0.802654；ICP=0.888700；CoAlign=0.903170。此项属于补偿对照。"
+  },
+  {
+    "number": 35,
+    "phase": "五、增量通信与UDP实现",
+    "title": "实现有确认缓存的无损增量编码",
+    "action": "按发送者/接收者/尺度维护版本缓存，只发送FP16位表示发生变化的位置；无基准则发全量。",
+    "source": "incremental_codec.py；incremental_transport.py",
+    "effect": ""
+  },
+  {
+    "number": 36,
+    "phase": "五、增量通信与UDP实现",
+    "title": "增量编解码接入模型并验证10帧",
+    "action": "理想可靠消息条件下恢复全部latent，逐消息位一致、逐帧预测一致。",
+    "source": "runs/inc01_lossless_smoke/result.json",
+    "effect": "10帧：AP50=0.998622；AP70=0.919283。10帧预测最大差0；含ACK总字节比例0.702547。"
+  },
+  {
+    "number": 37,
+    "phase": "五、增量通信与UDP实现",
+    "title": "无损增量全测试集",
+    "action": "保持发送区域不变、比较全量与增量特征字节。",
+    "source": "runs/inc02_lossless_full/result.json",
+    "effect": "2170帧：AP50=0.963201；AP70=0.920548。含ACK总字节比例0.563839；全测试集未逐帧验证预测张量，AP与参考一致。"
+  },
+  {
+    "number": 38,
+    "phase": "五、增量通信与UDP实现",
+    "title": "加入需求区域选择和反馈计费",
+    "action": "接收方点密度需求位图反馈；反向warp支撑域与半径2解码邻域选发送端latent；不改变原供需算法。",
+    "source": "inc03_demand_smoke",
+    "effect": "10帧AP70=0.919283，预测最大差0；含需求反馈与ACK比例0.637154。"
+  },
+  {
+    "number": 39,
+    "phase": "五、增量通信与UDP实现",
+    "title": "需求选择加增量全测试集",
+    "action": "恢复被选latent位表示，需求解码区域误差为0；反馈和ACK纳入开销。",
+    "source": "runs/inc04_demand_full/result.json",
+    "effect": "2170帧：AP50=0.963201；AP70=0.920548。含反馈/ACK总字节比例0.472606。历史信息参与需求生成的建议明确暂缓。"
+  },
+  {
+    "number": 40,
+    "phase": "五、增量通信与UDP实现",
+    "title": "缓存故障与ACK擦除恢复",
+    "action": "补齐测试入口和缓存故障处理；人工丢弃首次ACK后重传同一消息，避免发送接收缓存失步。",
+    "source": "runs/inc05_ackloss_smoke/result.json",
+    "effect": "10帧：AP50=0.998622；AP70=0.919283。10帧预测最大差0；发生1次ACK丢失、1次重传，总字节比例约0.692148。"
+  },
+  {
+    "number": 41,
+    "phase": "五、增量通信与UDP实现",
+    "title": "实际localhost UDP与分片重组",
+    "action": "将特征消息和ACK经socket发送；最大UDP载荷1200字节，支持重组及完整性检查。",
+    "source": "runs/inc06_udp_smoke/result.json",
+    "effect": "10帧：AP50=0.998622；AP70=0.919283。10帧预测最大差0；1次ACK抑制后恢复。此时阻塞等待，不含业务截止或无线信道。"
+  },
+  {
+    "number": 42,
+    "phase": "五、增量通信与UDP实现",
+    "title": "导出真实特征快照",
+    "action": "为独立进程收发准备发送端快照，不通过共享特征数组隐式交换。",
+    "source": "runs/inc07_snapshot_export",
+    "effect": ""
+  },
+  {
+    "number": 43,
+    "phase": "五、增量通信与UDP实现",
+    "title": "验证两个独立进程UDP",
+    "action": "发送/接收各自缓存；丢弃一次ACK，验证重复消息与重传。讨论跨设备网络，但不将计划当成完成。",
+    "source": "udp_process_smoke.py；对话UDP_TWO_PROCESS_OK",
+    "effect": ""
+  },
+  {
+    "number": 44,
+    "phase": "五、增量通信与UDP实现",
+    "title": "模型接入独立UDP接收进程",
+    "action": "接收进程独立重组和维护缓存，特征通过IPC交回模型；路由建立仍走IPC且不计费。",
+    "source": "runs/inc08_udp_process_smoke/result.json",
+    "effect": "10帧：AP50=0.998622；AP70=0.919283。10帧预测最大差0；1次重传，AP保持参考。"
+  },
+  {
+    "number": 45,
+    "phase": "五、增量通信与UDP实现",
+    "title": "加入截止门控功能测试",
+    "action": "使用合成完成事件，将第一条特征设为迟到；迟到信息仍进协议缓存但不参与当前融合。",
+    "source": "runs/inc09_deadline_clean；inc09_deadline_late",
+    "effect": "10帧：迟到1条，使用29/30条远端尺度输入；AP70=0.918293。此时不是实测速率/时延。"
+  },
+  {
+    "number": 46,
+    "phase": "五、增量通信与UDP实现",
+    "title": "核算真实增量消息负载",
+    "action": "分析10335条成功消息的大小、分片量、每帧字节，与SEE-V2X的1000B/20ms业务进行量级参照。",
+    "source": "runs/inc10_workload_audit",
+    "effect": ""
+  },
+  {
+    "number": 47,
+    "phase": "五、增量通信与UDP实现",
+    "title": "相同需求下全量/增量预算重放",
+    "action": "33.014949Mbps、100ms周期/截止；按路线ACK依赖服务，晚消息继续发送。",
+    "source": "runs/inc11_budget_replay",
+    "effect": ""
+  },
+  {
+    "number": 48,
+    "phase": "五、增量通信与UDP实现",
+    "title": "分场景诊断FIFO积压",
+    "action": "检查全量按时1349/10335、增量3719/10335；场景负载峰值及最长等待；保留负结果，不立刻替换策略。",
+    "source": "runs/inc11_budget_diagnosis；incremental_experiment_record_2026-11-23.txt",
+    "effect": ""
+  },
+  {
+    "number": 49,
+    "phase": "五、增量通信与UDP实现",
+    "title": "归档并统一本地/服务器工作区",
+    "action": "整理证据、源码差异与上传下载路径，执行规范工作区哈希同步；4630文件匹配。数据集/权重/环境等明确排除。",
+    "source": "sync_workspace_20261123.py；对话CANONICAL_WORKSPACE_HASH_MATCH",
+    "effect": ""
+  },
+  {
+    "number": 50,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "完整接口内存编解码审计",
+    "action": "将位姿、会话、需求、供给logits、对齐、特征/ACK和晚期候选全部声明、编码、恢复并计费。",
+    "source": "releases/channel_interface_v1；interface01_complete_smoke（对话）",
+    "effect": "10帧AP70=0.919283；预测最大差0；121条消息全部校验。"
+  },
+  {
+    "number": 51,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "完整接口接入UDP",
+    "action": "把完整声明接口经UDP封装往返验证，区别于早期只传特征/ACK。",
+    "source": "runs/interface02_complete_udp_smoke/result.json",
+    "effect": "10帧：AP50=0.998622；AP70=0.919283。"
+  },
+  {
+    "number": 52,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "明确通用约束与PC5隔离",
+    "action": "曾讨论PC5设备部署，尚未选型；随后决定先做通用通信约束，PC5资料独立备份。",
+    "source": "对话：先完成通用约束联合评估",
+    "effect": ""
+  },
+  {
+    "number": 53,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "建立统一消息依赖事件管线",
+    "action": "先建立条件A和异步发送端流程：必须收到需求与对齐消息，才调用反向映射/邻域选择并产生响应。",
+    "source": "general_comm_pipeline_a1；sender_b1；flow_b2",
+    "effect": ""
+  },
+  {
+    "number": 54,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "真实模型无限资源联合验证",
+    "action": "接入实际模型消息生成、接收缓存与最终推理；用无限资源条件检查结果回归。",
+    "source": "runs/events03_real_model_unlimited/result.json",
+    "effect": "10帧：AP50=0.998622；AP70=0.919283。"
+  },
+  {
+    "number": 55,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "引入固定帧时钟",
+    "action": "由每帧生成时刻和截止时刻驱动，不因网络未结束而暂停采样；处理已有输出目录拒绝覆盖的问题。",
+    "source": "general_comm_frames_b4；events04_frameclock_unlimited",
+    "effect": ""
+  },
+  {
+    "number": 56,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "有限预算接入完整消息流",
+    "action": "先测试预算因子1及0.5，再全测试集；截止时取已到达且前置依赖齐全的输入。",
+    "source": "general_comm_budget_b5；events05/06及对话全量结果",
+    "effect": ""
+  },
+  {
+    "number": 57,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "诊断积压并检查较宽速率预算",
+    "action": "保持截止条件，先讨论速率与截止的作用，再采用参考负载×2=105.360928Mbps作为受控预算。",
+    "source": "general_comm_budget_b5；对话预算输出",
+    "effect": ""
+  },
+  {
+    "number": 58,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "加入额外单向消息延迟",
+    "action": "在有限速率基础上额外增加10ms到达延迟，包括反馈/ACK；不扩大排队研究主线。",
+    "source": "general_comm_delay_b6；events08（对话附件）",
+    "effect": ""
+  },
+  {
+    "number": 59,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "位姿误差接入统一接口",
+    "action": "同样σxy=0.2m、σyaw=0.2°、种子303，经统一消息接口影响坐标变换。",
+    "source": "general_comm_pose_b7；events09_pose02_smoke",
+    "effect": "10帧AP70=0.862309；相对参考-5.697411个百分点；特征30/30、晚期10/10均使用，恢复特征差0。"
+  },
+  {
+    "number": 60,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "统一接口首次特征消息擦除",
+    "action": "首条消息消耗逻辑预算后擦除，不调用接收端；先不重试，检查缓存依赖传播。",
+    "source": "general_comm_loss_b8；events10_single_loss_smoke",
+    "effect": "10帧AP70=0.881662；特征使用20/30、晚期10/10。丢失一条可能阻塞后续增量依赖，不是随机包丢失率。"
+  },
+  {
+    "number": 61,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "补齐控制/特征故障恢复",
+    "action": "实现超时、有限重试、控制确认、重复处理与缓存保底；用户要求先保证故障处理完整。",
+    "source": "general_comm_recovery_b9；reliable_flow_b10",
+    "effect": ""
+  },
+  {
+    "number": 62,
+    "phase": "六、完整通信接口与统一事件时钟",
+    "title": "模型恢复验收",
+    "action": "固定clean和feature_loss两例检查真实推理；重试恢复缓存与本帧截止判定分别验收。",
+    "source": "general_comm_acceptance_b11；events11_recovery_acceptance",
+    "effect": "10帧：clean AP70=0.919283，预测差0；feature_loss AP70=0.918293，重试1次，迟到排除1条特征。"
+  },
+  {
+    "number": 63,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C1 几何输入审计",
+    "action": "计算10帧10条链路距离49.58-49.78m；真实遮挡状态和物理采样间隔未知。",
+    "source": "归档 runs/channel01_geometry",
+    "effect": ""
+  },
+  {
+    "number": 64,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C2 条件路径损耗",
+    "action": "按urban、6GHz分别假设LOS/NLOS，计算条件路径损耗；不从距离推断真实遮挡。",
+    "source": "归档 runs/channel02_conditional_pathloss",
+    "effect": ""
+  },
+  {
+    "number": 65,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C3 条件链路预算",
+    "action": "20MHz、23dBm、NF9dB及显式天线简化；计算无干扰SNR，不等于测量链路。",
+    "source": "归档 runs/channel03_link_budget",
+    "effect": ""
+  },
+  {
+    "number": 66,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C4 码块错误曲线参照",
+    "action": "对选定MCS/码块查参考CBLER曲线；检查曲线外规则，尚未连接包交付。",
+    "source": "归档 runs/channel04_codeblock_reference",
+    "effect": ""
+  },
+  {
+    "number": 67,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C5 TB分段核验",
+    "action": "编译对照48种分段情形，检查基图/码块数；不是完整物理编解码器。",
+    "source": "归档 runs/channel05_tb_reference",
+    "effect": ""
+  },
+  {
+    "number": 68,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C6 资源量到TBS",
+    "action": "按条件净RE和MCS推导TBS，早期1040RE对应177B/437B；此时未扣后续SCI2开销。",
+    "source": "归档 runs/channel06_resource_tbs",
+    "effect": ""
+  },
+  {
+    "number": 69,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C7 加入SCI2资源开销",
+    "action": "按SCI2-A与选定参数扣除资源；10PRB条件下TBS更新为MCS10 161B、MCS20 421B。",
+    "source": "归档 runs/channel07_sci2_resources",
+    "effect": ""
+  },
+  {
+    "number": 70,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C8 UDP/IP与PDCP/RLC/MAC分装",
+    "action": "将应用分片按选定协议头/分段格式装入TB，区分应用字节、UDP载荷与含填充MAC字节。",
+    "source": "归档 runs/channel08_packet_tb",
+    "effect": ""
+  },
+  {
+    "number": 71,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C9 TB恢复与缓存功能验证",
+    "action": "检查TB/分片不完整时不提交应用消息，保持接收缓存和反馈行为可追溯。",
+    "source": "归档 runs/channel09_tb_recovery",
+    "effect": ""
+  },
+  {
+    "number": 72,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C10 TB错误事件接入",
+    "action": "按条件TBLER抽样，验证失败TB影响重组；不是直接指定最终应用消息丢包率。",
+    "source": "归档 runs/channel10_tb_channel",
+    "effect": ""
+  },
+  {
+    "number": 73,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C11 几何到交付链路联通",
+    "action": "LOS两MCS与NLOS MCS10成功；NLOS MCS20失败，仍处于参考曲线极端区域。",
+    "source": "归档 runs/channel11_geometry_delivery",
+    "effect": ""
+  },
+  {
+    "number": 74,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C12 检查曲线覆盖范围",
+    "action": "量化输入SNR偏离查表区间，记录0/1结果是曲线边界规则，不是设备可靠性保证。",
+    "source": "归档 runs/channel12_curve_coverage",
+    "effect": ""
+  },
+  {
+    "number": 75,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C13 审查功率口径",
+    "action": "区分整带宽功率、分配PRB功率和噪声带宽，保留旧预算用于配对检查。",
+    "source": "归档 runs/channel13_power_scope",
+    "effect": ""
+  },
+  {
+    "number": 76,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C14 固定网格与资源功率",
+    "action": "按固定参考实现确定55RB辅助网格、均匀PSD及10RB份额；不是整个20MHz都给一车。",
+    "source": "归档 runs/channel14_resource_power",
+    "effect": ""
+  },
+  {
+    "number": 77,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C15 更新分配资源链路预算",
+    "action": "10RB功率15.596373dBm、噪声-99.412162dBm；SNR相对旧口径仅+0.043648dB。",
+    "source": "归档 runs/channel15_allocated_budget",
+    "effect": ""
+  },
+  {
+    "number": 78,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C16 新旧预算配对交付检查",
+    "action": "固定试验事件，核对TBLER/交付/抽样是否变化；本次均未变化，不据此改检测算法。",
+    "source": "归档 runs/channel16_allocated_delivery",
+    "effect": ""
+  },
+  {
+    "number": 79,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C17 捕获真实模型消息字节",
+    "action": "从完整接口恢复验收捕获182条真实二进制消息、头部与哈希，替代只用估计字节。",
+    "source": "归档 runs/channel17_message_capture",
+    "effect": "10帧无损捕获AP70=0.919283；这是参考捕获运行，不是信道损伤后AP。"
+  },
+  {
+    "number": 80,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C18 真实消息字节经条件信道回放",
+    "action": "182条消息分装TB：成功条件182条完整，NLOS MCS20为0完整；此时离线字节回放。",
+    "source": "归档 runs/channel18_real_byte_replay",
+    "effect": ""
+  },
+  {
+    "number": 81,
+    "phase": "七、条件信道、资源分装和真实字节回放",
+    "title": "C19 实际特征增量恢复闭环",
+    "action": "30条真实特征进入缓存/ACK恢复；成功条件30条核验，NLOS MCS20三路线失败、后续27条跳过。",
+    "source": "归档 runs/channel19_closed_features",
+    "effect": ""
+  },
+  {
+    "number": 82,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "C20 仅特征接入条件信道联合检测",
+    "action": "实际特征字节经TB判定影响模型；晚期检测消息仍理想。",
+    "source": "归档 runs/channel20_model_features",
+    "effect": "10帧：LOS/MCS20 AP70=0.919283；NLOS/MCS20 AP70=0.881982；后者远端特征0/30、晚期10/10。"
+  },
+  {
+    "number": 83,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "C21 完整接口接入条件信道",
+    "action": "位姿、需求、供给、晚期等控制/数据均受TB交付影响，失败前置消息阻止特征生成。",
+    "source": "归档 runs/channel21_complete_channel",
+    "effect": "10帧：LOS/MCS20 AP70=0.919283；NLOS/MCS20 AP70=0.776469；后者特征0/30、晚期0/10。"
+  },
+  {
+    "number": 84,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "C22 建立预留资源时钟",
+    "action": "用0.5ms时隙及每时隙一个10PRB TB机会替代固定Mbps服务；共享FIFO、无真实Mode2竞争。",
+    "source": "runs/channel22_resource_clock",
+    "effect": ""
+  },
+  {
+    "number": 85,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "C23 资源时钟接入联合检测",
+    "action": "保持LOS/MCS20参考无损，按TB数量逐时隙服务；在检测截止时停止取输入，不把未来计划计为完成。",
+    "source": "归档 runs/channel23_model_slots",
+    "effect": "10帧AP70=0.776469；远端特征0/30、晚期0/10。没有译码失败也可能全部错过截止。"
+  },
+  {
+    "number": 86,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "C24 第一帧时间线归因",
+    "action": "检查首帧100ms截止；完整置信度图26.5-373ms服务，693TB、346.5ms，阻塞后续对齐和晚期候选。",
+    "source": "归档 runs/channel24_first_frame",
+    "effect": ""
+  },
+  {
+    "number": 87,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "C25 置信度无损压缩离线审计",
+    "action": "检查10条置信度消息位一致，原/压缩比例0.61209；首帧服务346.5ms降至212.5ms，仍超过100ms。独立探索，未改主基线。",
+    "source": "归档 runs/channel25_confidence_lossless",
+    "effect": ""
+  },
+  {
+    "number": 88,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "C26 固定基线因素复核",
+    "action": "统一参考、仅特征损伤、完整接口损伤、资源时钟四组权重/配置/GT，明确不同失败机制。",
+    "source": "归档 runs/channel26_factor_review",
+    "effect": "10帧AP70依次0.919283、0.881982、0.776469、0.776469。后两者同AP不表示同失败机制。"
+  },
+  {
+    "number": 89,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "信道参考阶段归档校验",
+    "action": "打包并校验远程实验与源码证据；修正PowerShell下载/校验的执行顺序，保留全部负结果。",
+    "source": "stage_closeout/channel_reference_2026-11-24",
+    "effect": ""
+  },
+  {
+    "number": 90,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "整理新增约束及参数依据报告",
+    "action": "明确标准公式、标准评估选项、参考实现与平台假设；列出原版未计入的消息、失败、截止及资源约束。",
+    "source": "reports/communication_constraints_2026-11-24",
+    "effect": ""
+  },
+  {
+    "number": 91,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "约定受控分支名称并隔离PC5工作",
+    "action": "将旧分支明确称为受控通信评估分支；后续独立PC5、SEE-V2X跨制式对照不纳入本清单。",
+    "source": "对话：分支命名与PC5独立目录",
+    "effect": ""
+  },
+  {
+    "number": 92,
+    "phase": "八、条件信道联合检测、有限时隙与收尾",
+    "title": "重新确定三层研究路线",
+    "action": "按用户要求先整理受控损伤失效边界，再用协议级仿真解释损伤，最后做匹配测量校准/半实物。只确定路线，未声称新增实验已完成。",
+    "source": "对话：01受控损伤、02系统仿真、03测量验证",
+    "effect": ""
+  }
+]

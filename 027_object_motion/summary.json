@@ -1,0 +1,77 @@
+{
+  "sampled_frame_pairs": 32,
+  "matched_in_range_object_pairs": 553,
+  "displacement_median_m": 0.4828434882825767,
+  "displacement_p90_m": 0.6695193051824478,
+  "displacement_max_m": 0.9817015557727774,
+  "gt_bev_iou_median": 0.8021269574569471,
+  "fraction_gt_bev_iou_below_07": 0.039783001808318265,
+  "frame_interval_seconds": null,
+  "scope": "Two adjacent pairs per scene; same object IDs merged across annotation sources, centers follow upstream location+center. Current XY range. World BEV boxes ignore pitch/roll. Not detector AP or full dataset estimate.",
+  "metadata_examples": [
+    {
+      "scene": "2021_08_18_19_48_05",
+      "key": "000070",
+      "agent": "1045",
+      "metadata": {
+        "ego_speed": 20.096290200682134
+      }
+    },
+    {
+      "scene": "2021_08_18_19_48_05",
+      "key": "000070",
+      "agent": "1054",
+      "metadata": {
+        "ego_speed": 19.678916139616774
+      }
+    },
+    {
+      "scene": "2021_08_18_19_48_05",
+      "key": "000088",
+      "agent": "1045",
+      "metadata": {
+        "ego_speed": 32.7622203537339
+      }
+    },
+    {
+      "scene": "2021_08_18_19_48_05",
+      "key": "000088",
+      "agent": "1054",
+      "metadata": {
+        "ego_speed": 32.60974875616251
+      }
+    },
+    {
+      "scene": "2021_08_20_21_10_24",
+      "key": "000071",
+      "agent": "1996",
+      "metadata": {
+        "ego_speed": 21.3762401970346
+      }
+    },
+    {
+      "scene": "2021_08_20_21_10_24",
+      "key": "000071",
+      "agent": "2005",
+      "metadata": {
+        "ego_speed": 20.69883968009675
+      }
+    },
+    {
+      "scene": "2021_08_20_21_10_24",
+      "key": "000071",
+      "agent": "2014",
+      "metadata": {
+        "ego_speed": 19.988090185861193
+      }
+    },
+    {
+      "scene": "2021_08_20_21_10_24",
+      "key": "000089",
+      "agent": "1996",
+      "metadata": {
+        "ego_speed": 32.54188890026869
+      }
+    }
+  ]
+}

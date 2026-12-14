@@ -1,0 +1,29 @@
+B11 real-model recovery acceptance entry, isolated from all prior releases
+
+Two cases sequentially: clean then one first-feature-update erasure. Each uses
+10 original frames,epoch26,factor2 fixed B4-derived service budget,100ms frame
+period/deadline,100ms retry timeout,max3 attempts. Settings are explicit bounded
+acceptance fixtures, not deployment recommendations. No pose or extra delay.
+
+Clean asserts per-frame boxes/scores/GT allclose1e-5 and all remote inputs usable.
+Both cases require all controls confirmed,all feature routes confirmed through
+version9,no outstanding/failed route or queued snapshots at final deadline,and
+last2 frames no missing scale inputs. Fault additionally requires exactly1
+erased message and actual retry. AP merely recorded, not an equality condition
+for fault. Recovery cannot revise previous frame detections.
+
+Actual localhost UDP carries controls,control ACKs,raw CI01 feature bytes and
+ACK/NACK. The centralized prototype dispatches each delivered job to its route
+callback; it is not a standalone multi-device session/routing service. Raw CI01
+feature scope differs from original CIF feature envelope. Added control ACKs
+must be charged. Do not infer compression improvement from cross-version bytes.
+Lost attempt uses simulated service but is not sent through socket; separately
+report erased logical workload vs actual completed UDP payload bytes. All jobs
+and event timelines retained. Timer events fire independently of detector calls.
+
+run_suite.py saves full per-case logs,prints concise summaries and warning counts,
+and aborts before fault case if clean fails. Result directories never overwritten.
+Source manifests checked by each model subprocess. Local acceptance invariant
+tests and B9/B10 tests passed; real CoSDH GPU runs pending remote. Original348
+protected files unchanged. No physical-channel,production,session-reconnect or
+full-test-set claims. Earlier Shapely warnings remain unresolved and logged.

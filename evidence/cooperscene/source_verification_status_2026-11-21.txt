@@ -1,0 +1,43 @@
+CooperScene communication trace source verification
+Checked: 2026-11-21
+
+Outcome: Not ready for evidence-backed communication replay.
+
+An existing public issue asks precisely the unresolved questions:
+https://github.com/UCR-CISL/CooperScene/issues/6
+Title: Clarification and lightweight export of per-link C-V2X throughput traces from MCAP
+Opened: 2026-10-17
+The inspected public issue page contains the request but no visible author response.
+It requests Vector3 field meanings/units, aggregation interval, Iperf provenance,
+separate latency/loss/jitter records, timestamp alignment and lightweight exports.
+An issue question is not evidence confirming any proposed interpretation.
+
+Verified locally:
+- Official visualization plots Vector3.x.
+- Sample per-topic log_time spacing is approximately 100 ms.
+- A bounded first-eight-chunk sample contains 60 measurements, 12 topics,
+  five samples per topic over approximately 0.457 seconds.
+
+Verified from paper Appendix B:
+https://arxiv.org/html/2606.31219v1
+- Cohda MK6 LTE-V2X Release 14, 20 MHz, automatic MCS, Eventflow,
+  20 dBm, retransmission enabled, priority 3.
+- Iperf2 UDP offered rate 5 Mbps, server reporting interval 100 ms.
+
+Still unverified:
+- Exact mapping and units of exported x/y/z.
+- Whether zeros are measured zero throughput or missing-data fill values.
+- Timestamp alignment, interpolation and validity windows of the export.
+- Access to per-packet radio transmission/arrival/loss events.
+- How observed throughput can be reused under different offered loads.
+
+Decision:
+Retain the samples as audit evidence. Stop enlarging this MCAP download merely
+to resolve undocumented semantics. Do not feed it into the CoSDH evaluator or
+label its values a validated available-capacity trace.
+No issue/comment/email was posted and no upstream CoSDH code was changed.
+
+Next independent work can examine a documented alternative trace source or
+define a standard-based scenario with all remaining modeling assumptions explicit.
+Do not silently replace missing field documentation with a constant rate or
+infer deployment pose-noise standard deviation from point-cloud ICP RMSE.

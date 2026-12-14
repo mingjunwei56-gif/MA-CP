@@ -1,0 +1,24 @@
+Replace Mbps service duration with actual serialized-message TB count and
+explicit reserved slot opportunities. Extends C21 complete receipt gate.
+TS38.211V16.2.0 section4.3.2 table4.3.2-1:mu1 ->2slots per1ms;
+section8.2.3.2 applies slot structure to sidelink. Thus30kHz normalCP
+slot duration0.5ms. Slot duration is standards-based; the allocation policy
+is a separate explicit conditional scheduler assumption.
+Policy: one shared bidirectional10PRB TB grant every slot, no parallel
+frequency allocations. Nonpreemptive whole-message FIFO retains resource
+until last TB, aligning new job to next eligible slot. This is NOT NR
+Mode2 sensing/reservation, real MAC contention or a deployment guarantee.
+C7 conditional TBS and C14 power assumptions retained unchanged.
+TB count derived from actual application bytes via UF01 and C8 headers/
+padding. One1172byte application fragment becomes1200byte UDP payload;
+a1200byte application message requires two UF01 datagrams.
+Reception/ACK generated only after all TBs and reassembly complete.
+Loss still consumes every planned TB slot, no early abandonment/HARQ.
+Message-level event at finish, no partial-progress TB delivery model.
+At detection cut, planned future TBs may not yet have been transmitted:
+service_events are PLANS, not an actual-completed TB ledger. Completed
+message gate counts only messages reaching their service end.
+No propagation/source compute/switching delay, resource-pool bitmap,
+control channel decoding/interference or PC5 calibration. Original100ms
+period/deadline remain assumed until explicitly replaced by evidence.
+CPU integration only in this step. No new AP or backlog investigation.

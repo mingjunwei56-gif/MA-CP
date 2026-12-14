@@ -1,0 +1,23 @@
+One10frame LOS/MCS20 real-model reserved-slot integration pilot.
+Derived C21 evaluator uses C22 SlotNetwork; oldMbps duration disabled and
+resolved_rate_mbps reported null. Legacy budget-factor argument retained
+only for replay parser compatibility, explicitly ignored in result.
+Frozen C14 resource/power profile and C22 grant policy required. Actual
+serialized application TB count determines last-TB completion event.
+One shared10PRB grant each0.5ms slot is conditional reservation, not a
+standard guarantee or observed sidelink MAC scheduler. No contention,
+resource-pool bitmap/HARQ/SCI error/propagation/switching/source compute.
+Original source period/deadline/retry100ms settings retained as assumptions.
+Retries may be queued before earlier attempt completes; existing bounded
+protocol preserved, no tuning/cancellation or retry-policy improvement.
+No queue sensitivity sweep, drain beyond final deadline or new scheduling.
+All declared messages gated by slot completion/TB reassembly/UDP receipt.
+Only received input view at original deadline reaches model. Lossless
+reference does not imply deadline availability or prediction equivalence.
+Timing checks validate receipt at exact finalTB time and nonoverlapping
+shared grants. In-progress service plans may reserve future TBs; planned
+counts are not completed transmission counts. Completed-message channel
+ledger counts only jobs whose finalTB completion event occurred.
+Original GT/config/checkpoint comparisons retained. No full-vs-incremental
+comparison, full-testAP or PC5 validation claimed by this small pilot.
+CPU protocol/clock view test passed, remote GPU evaluation pending.

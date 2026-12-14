@@ -1,0 +1,22 @@
+{
+  "status": "Evidence register; not an executable deployment profile",
+  "previous_runs_classification": "Controlled sensitivity or implementation-validation experiments, not standards-conformant deployment results",
+  "parameters": [
+    {"name": "feature_packet_loss", "values": [0.1, 0.3], "basis": "Research sensitivity settings", "deployment_validated": false},
+    {"name": "late_message_loss", "values": [0.3], "basis": "Research sensitivity setting; whole-message loss differs from feature packet loss", "deployment_validated": false},
+    {"name": "packet_payload_limit_bytes", "value": 1200, "basis": "Custom application serialization design; not a cited V2X standard", "deployment_validated": false},
+    {"name": "application_header_bytes", "value": 32, "basis": "Custom application serialization design; excludes UDP/IP, security and radio overhead", "deployment_validated": false},
+    {"name": "position_std_m", "value": 0.2, "basis": "Independent per-axis Gaussian sensitivity setting; not equivalent to measured localization RMSE", "deployment_validated": false},
+    {"name": "yaw_std_degrees", "value": 0.2, "basis": "Independent Gaussian sensitivity setting", "deployment_validated": false},
+    {"name": "generation_period_ms", "value": 100, "basis": "Current experiment assumption. ETSI TS 103 324 V2.1.1 Annex F recommends a 100 ms minimum CPM generation interval for vehicle ITS-S, not fixed-rate BEV transmission", "source": "https://www.etsi.org/deliver/etsi_ts/103300_103399/103324/02.01.01_60/ts_103324v020101p.pdf", "deployment_validated": false},
+    {"name": "deadline_ms", "value": 100, "basis": "Application experiment assumption; not derived from CPM generation interval", "deployment_validated": false},
+    {"name": "logical_rate_mbps", "value": 400, "basis": "Receiver-grid decoded FP32 load sensitivity setting, not an actual measured radio service rate", "deployment_validated": false},
+    {"name": "history_delay_frames", "value": 1, "basis": "One predecessor observation in the actual manifest. OpenCOOD documents LiDAR at 10 Hz, but local archive timing provenance still requires verification before assigning milliseconds", "source": "https://github.com/DerrickXuNu/OpenCOOD", "deployment_validated": false}
+  ],
+  "candidate_sources": [
+    {"role": "Application-specific latency and reliability requirements; select version and scenario before using values", "source": "https://www.etsi.org/deliver/etsi_ts/122100_122199/122186/18.00.01_60/ts_122186v180001p.pdf"},
+    {"role": "Standardized LTE/NR V2X evaluation methodology; requires explicit scenario and version selection", "source": "https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3209"},
+    {"role": "Candidate measured C-V2X traces. Project advertises throughput, latency, loss and jitter; actual trace schema, availability, measurement conditions and replay suitability not yet audited", "source": "https://cisl.ucr.edu/CooperScene/"}
+  ],
+  "next_gate": "Audit one measured trace or choose one fully specified standardized radio scenario. Establish rate units, measurement layer, offered load, time granularity, link identity, distance/context, reliability definition and dependencies. Do not combine unrelated marginals as a deployment model. Do not apply an additional queue delay to a trace already containing the same queueing component."
+}

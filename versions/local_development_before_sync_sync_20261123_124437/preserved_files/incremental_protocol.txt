@@ -1,0 +1,56 @@
+Lossless incremental transport baseline -- 2026-11-22
+
+Implemented: incremental_codec.py + test_incremental_codec.py.
+Integrated via incremental_transport.py and separate evaluate_incremental.py.
+Remote model inference and real-feature byte reduction are not yet verified.
+
+Scope: FP16 CxHxW features; bitwise comparison, not a semantic threshold.
+Each directed sender/receiver/scale cache uses its own key. Caller must also
+reset/include scene/session identity; a tensor slot is not a stable agent ID.
+No geometric warping or history prediction. Same-index numerical changes may
+remain dense when a static world is viewed from a moving sensor.
+
+Full message: positions with any nonzero uint16 bit pattern + full channel
+vectors. Negative zero is preserved. Missing full-mode positions are positive
+zero. Delta message: all bitwise changed positions + CURRENT full channel
+vectors, including updates to zero. No FP16 subtraction/addition roundoff.
+Choose delta only if its data message is smaller than the full-mode message;
+otherwise send full. Empty delta still advances an acknowledged version.
+
+Header CI01: 48 bytes, including mode, protocol, dimensions, route CRC32,
+base version, target version, number of positions and reconstructed CRC32.
+Per position: uint32 index + 2*C FP16 bytes.
+ACK CA01: 20 bytes. NACK CN01: 24 bytes.
+Sender and receiver caches are separate. Sender advances after validated ACK.
+Bad cache base triggers explicit NACK then full refresh. Statistics include
+the failed delta, NACK, refreshed full message and ACK.
+Receiver validates length, route, shape, ascending unique indices, version and
+checksum before committing cache state. CRC is an integrity check, not security.
+
+Assumptions: reliable synchronous whole-message delivery including ACK/NACK;
+no packet fragmentation, delay, queue, retransmission timeout or radio headers.
+This is an application-level cache protocol, not standards-compliant C-V2X.
+ACK loss/timeouts and asynchronous multi-message state machines are NOT modeled.
+
+Byte comparison:
+data_bytes compares the chosen successful message with full_reference_bytes
+using the SAME CI01 full encoding. total_application_bytes also includes ACK
+and any failed-delta/NACK recovery. Total can exceed stateless full transmission
+due to control overhead. Do not compare old CF02 byte figures as an identical
+protocol, or assume delta fallback guarantees lower total bidirectional traffic.
+
+Four local test cases passed: exact updates including signed zeros and deletion;
+independent links/scales, shape changes and receiver cache loss; rejection of
+bad base/replay/corruption/wrong route with atomic receiver state; 30-frame
+synthetic sequence and chosen-message byte-size bound.
+
+Adapter uses existing sender-local encoder latent boundary, resets per scene,
+uses actual agent IDs, and verifies FP16 bit patterns on every message.
+Optional --verify-incremental-predictions also compares original predictions
+with incremental predictions on the SAME preprocessed batch. Reference forwards
+do not advance caches. Local hook test validates slot reordering, independent
+scales, reference-forward exclusion, late-forward exclusion and scene resets.
+Next: verify actual remote model AP and real feature message sizes on 10 frames.
+This boundary remains BEFORE supply-demand selection; do not label its traffic
+selected on-air traffic. Demand-aware temporal selection is a later distinct step.
+Original CoSDH, existing evaluators and pose comparison are unchanged.

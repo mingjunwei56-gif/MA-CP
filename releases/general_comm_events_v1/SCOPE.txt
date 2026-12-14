@@ -1,0 +1,19 @@
+General communication event core v1 -- single implementation step
+
+Added: submit/advance/available separation; explicit generation and dependencies;
+ready/start/complete event times; shared bidirectional whole-message FIFO;
+receipt callback for actual ACK-dependent application state transitions;
+byte carrier plug-in, including existing complete-interface UDP carrier.
+
+Unlimited logical budget is the first validation condition. Finite-rate math is
+unit-tested as a scheduler primitive, NOT a completed finite-rate AP experiment.
+Logical time is not operating-system UDP wall time. Optional service budget is
+effective UDP-payload Mbps, not PHY bandwidth or calibrated radio capacity.
+Fragment headers are included in byte cost; IP/MAC overhead is not included.
+
+Not done: integration with the full CoSDH frame pipeline, source-side demand/
+feature generation callbacks, complete per-class dependency graph, deadline
+fusion policy, losses/retries, supersession, pose compensation, or AP.
+The scheduler only blocks transmission for dependencies; callers must also
+encode each feature against an actually confirmed base at encoding time.
+No GPU experiment or old source edits occur in this step. PC5 remains paused.

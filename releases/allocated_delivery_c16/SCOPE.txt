@@ -1,0 +1,12 @@
+Paired delivery verification closes bandwidth/power accounting audit.
+Inputs: authentic C15 allocated budgets and C11 original delivery trials.
+Revalidates C15 numbers using C14/C3 functions, original reference curves,
+original random seeds and exact trial reproduction before new delivery.
+Only flat SNR input changes. Independent per-link fixture sessions, same
+TBS and three-attempt policy; no actual temporal CoSDH replay or AP.
+Records TBLER, delivery and full-trial changes separately, including zero.
+No parameters tuned, previous result overwritten or frozen source modified.
+Reference curve out-of-grid0/1 conventions remain; not physical guarantees.
+No SCI failure/HARQ/fading/interference/MAC/physical timing/socket model.
+Simulator-specific resource policy, not calibrated PC5 device configuration.
+New source release and result synchronization/execution pending remotely.

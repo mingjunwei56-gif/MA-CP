@@ -1,0 +1,38 @@
+{
+  "status": "REAL_MODEL_FLOW_B3_EVIDENCE_AUDIT_PASSED",
+  "checks": {
+    "ten_exact_predictions": true,
+    "reference_AP_GT": true,
+    "reference_file_hash": true,
+    "all_121_messages": true,
+    "all_dependencies_received": true,
+    "ordered_times": true,
+    "all_scales_used": true,
+    "same_count_and_numeric_payload:receiver_pose": true,
+    "same_count_and_numeric_payload:sender_pose_alignment": true,
+    "same_count_and_numeric_payload:session_config": true,
+    "same_count_and_numeric_payload:demand_feedback": true,
+    "same_count_and_numeric_payload:supply_confidence_logits": true,
+    "same_count_and_numeric_payload:request_alignment_context": true,
+    "same_count_and_numeric_payload:feature_update": true,
+    "same_count_and_numeric_payload:feature_ack": true,
+    "same_count_and_numeric_payload:late_detection_candidates": true,
+    "application_sum": true,
+    "UDP_sum": true,
+    "datagram_sum": true,
+    "fragment_accounting": true,
+    "runtime_platform_sources": true,
+    "runtime_upstream_sources": true,
+    "pasted_equals_downloaded": true
+  },
+  "dependency_edges": 238,
+  "application_header_delta_vs_stage1": -1137,
+  "files_sha256": {
+    "eval_real_model_flow_unlimited.yaml": "fbb1bc6dc409a483b5a3290d82a8f9bacc7fb6f28f22a1f9ce70a4802f8a879b",
+    "event_timeline.jsonl": "78831b09818570a823eea509457e6cef728e645cb04638ede93de17b7fc2ea09",
+    "messages.jsonl": "3af3861270166ad5c3ee6d6108aeae6623d48f2181169f70fd10e4d65a7357cd",
+    "result.json": "d89dcf5259f57505e9875ba40b04b1a64f82e3733a24594630275417f696ef11",
+    "used_features.jsonl": "e2426946619d8c3c626ebee56941a4d9fe8847eebcd55b632c9641c63fb99403"
+  },
+  "scope": "Independent local audit of downloaded artifacts; no new experiment, finite-budget AP or physical-channel validation."
+}

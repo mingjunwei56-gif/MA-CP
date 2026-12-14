@@ -1,0 +1,11 @@
+Step52 connect TB receipt to live model feature path
+Release releases/model_channel_c20; expected runs/channel20_model_features.
+New isolated B11-derived evaluator, original recovery/bridge reused.
+TB carrier acts on feature_update/ACK/NACK after existing logical service,
+before actual UDP/callback. Only restored byte result reaches UDP input.
+Control and late-message path unchanged. Do not claim all-message radio.
+CPU integration test passed for TBLER0 and1: actual receiver/cache/ACK
+callbacks only on success;3attempt failure invokes no receiver or UDP.
+GPU pilot pending two bounded10frame MCS20 LOS/NLOS scenarios.
+Same prior logical clock/budget; MAC byte ledger is NOT PHY airtime model.
+No new bandwidth/pose/noise/deadline scan. Original code remains unchanged.

@@ -1,0 +1,17 @@
+每种方法训练1轮，三种方法一共3个训练轮次；每轮后仍完整验证。
+仅epochs从10改成1；数据、种子303、学习率、通信预算及模型结构保持不变。
+原始CoSDH及已有Phase1源码、配置、结果不修改；此次结果保存在新的train_one_epoch_时间目录。
+
+上传不会停止旧训练，也不会启动新训练。
+请先在原服务器训练终端按Ctrl+C，确认回到命令提示符，再启动新入口。
+旧脚本不支持批次级断点恢复；本入口会从头训练三种方法，不加载旧的部分训练权重。
+旧日志和权重继续保留，不能将旧训练耗时算作新入口已完成的进度。
+
+服务器conda环境cosdh下执行（单行）：
+python /data/weimingjun/Collab_Percep/CoSDH/cosdh_platform/research/conditional_codec_v1/one_epoch/run_one_epoch.py
+
+本地上传（单行PowerShell）：
+powershell -ExecutionPolicy Bypass -File "E:\MA-SemCom\cosdh\cosdh_platform\research\conditional_codec_v1\one_epoch\upload.ps1"
+
+仅训练轮次缩减，不能据此判断充分收敛后的最终性能。
+评估时也使用这个入口的--task evaluate及--trained-dir，以保证配置与新权重一致。

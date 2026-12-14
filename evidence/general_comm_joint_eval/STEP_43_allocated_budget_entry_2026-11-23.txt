@@ -1,0 +1,10 @@
+Step43: connect frozen C14 resource/power profile to budget entry
+Release releases/allocated_budget_c15; expected runs/channel15_allocated_budget.
+Two local tests passed: signal/noise conversion and unchanged originals,
+profile/assumption tamper rejection. Arithmetic fixture losses81.25/102.45dB
+are unit tests, not substituted OPV2V measurements/results.
+Real C3 link_budgets.jsonl absent locally; no complete result claimed.
+New output stores original budget, allocation budget and per-row delta.
+Expected delta under frozen profile+0.043648dB. No parameter tuning to
+obtain curve-transition successes. No delivery/AP/queue expansion.
+Remote source/profile upload and run are pending user execution.

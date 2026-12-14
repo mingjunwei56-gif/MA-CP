@@ -1,0 +1,16 @@
+{
+  "status": "ANCHOR_DIAGNOSIS_LOCAL_VALIDATION_OK",
+  "synthetic_evidence_tests_passed": 6,
+  "powershell_parser": "PASS",
+  "download_plan_only": "PASS",
+  "original_pilot_release_verification": "PASS:38 pinned files unchanged",
+  "real_server_evidence_downloaded": false,
+  "real_diagnosis_completed": false,
+  "new_model_executed": false,
+  "files_sha256": {
+    "analyze_existing.py": "14d86dfced4bbe5d61647d83726c2568b89dd24cfbdd738e769d2c193ae4bbbe",
+    "download_and_analyze.ps1": "4768aa4564c8ae05cb677873974544350ad9698c33d121e53f6ea6900b9e83b8",
+    "README.txt": "fff0c052a1c0022662693ead346cfb890409be807aaa97396d7b9e1f36387fc4",
+    "test_analysis.py": "9331dcdcf2295b94612859cbccb0230fb68e6720f5c09b36c95a76d89a79d79e"
+  }
+}

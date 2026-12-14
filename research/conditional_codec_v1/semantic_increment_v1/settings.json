@@ -1,0 +1,10 @@
+{
+  "epochs": 1,
+  "seed": 303,
+  "device": "cuda",
+  "learning_rate": 0.001,
+  "rate_weight": 0.05,
+  "policy_hidden": 16,
+  "initial_bias": 2.0,
+  "threshold": 0.5
+}
