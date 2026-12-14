@@ -1,7 +1,0 @@
-{
-  "status": "BASELINE_SOURCE_UNCHANGED",
-  "protected_files": 348,
-  "changed": [],
-  "missing": [],
-  "scope": "Local existing source/config snapshot only; excludes datasets, checkpoints, runs, reference evidence, dependencies, caches and archived development. No source edits performed."
-}
