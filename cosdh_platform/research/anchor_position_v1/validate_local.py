@@ -12,7 +12,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--local-source-run',type=Path,required=True);args=parser.parse_args()
     root=HERE.parents[2];logs=[]
     for command in ([sys.executable,'-m','unittest','discover','-s',str(HERE),'-p','test_positions.py','-v'],
-        [sys.executable,str(HERE/'run_positions.py'),'--task','plan'],[sys.executable,str(root/'pc5_deployment/guard_baseline.py')]):
+        [sys.executable,str(HERE/'run_positions.py'),'--task','plan'],[sys.executable,str(root/'baseline_guard/guard_baseline.py')]):
         r=subprocess.run(command,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace')
         logs.append(dict(command=command,exit_code=r.returncode,output=r.stdout))
         if r.returncode:print(r.stdout);raise SystemExit(r.returncode)

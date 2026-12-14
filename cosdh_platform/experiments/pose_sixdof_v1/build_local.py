@@ -27,7 +27,7 @@ def main():
         if p.suffix=='.py':ast.parse(p.read_text(encoding='utf-8'),filename=str(p))
     tests=check([sys.executable,str(HERE/'test_sixdof.py')])
     plan=check([sys.executable,str(HERE/'run.py'),'--stage','all','--plan-only'])
-    guard=check([sys.executable,str(ROOT/'pc5_deployment/guard_baseline.py')])
+    guard=check([sys.executable,str(ROOT/'baseline_guard/guard_baseline.py')])
     shell_status='NOT_RUN_NON_WINDOWS'
     if os.name=='nt':
         code="$parseTokens=$null; $parseErrors=$null; [System.Management.Automation.Language.Parser]::ParseFile('"+str(HERE/'upload.ps1')+"',[ref]$parseTokens,[ref]$parseErrors) | Out-Null; if ($parseErrors.Count) { $parseErrors | Out-String | Write-Output; exit 1 }; Write-Output 'POWERSHELL_PARSE_OK'"

@@ -17,7 +17,7 @@ def run(cmd):
 
 def main():
     logs=[run([sys.executable,'-m','unittest','discover','-s',str(HERE),'-p','test_shape.py','-v']),
-        run([sys.executable,str(ROOT/'pc5_deployment/guard_baseline.py')]),
+        run([sys.executable,str(ROOT/'baseline_guard/guard_baseline.py')]),
         run([sys.executable,str(HERE.parent/'patch_release.py')])]
     with tempfile.TemporaryDirectory(prefix='shape_analysis_cli_') as tmp:
         work=Path(tmp); capture=work/'capture';capture.mkdir();capture_fixture(capture)

@@ -18,7 +18,7 @@ def run(command):
 
 def main():
     logs = [run([sys.executable, '-m', 'unittest', 'discover', '-s', str(HERE), '-p', 'test_analysis.py', '-v']),
-            run([sys.executable, str(ROOT / 'pc5_deployment/guard_baseline.py')])]
+            run([sys.executable, str(ROOT / 'baseline_guard/guard_baseline.py')])]
     with tempfile.TemporaryDirectory(prefix='reliability_analysis_') as tmp:
         work = Path(tmp); source = work / 'source'; source.mkdir(); fixture(source)
         before = {p.name: sha(p) for p in source.iterdir()}

@@ -27,7 +27,7 @@ def main():
         return result.stdout
     tests=check([sys.executable,str(HERE/'test_feedback.py')]);check([sys.executable,str(HERE/'run.py'),'--stage','plan'])
     check([sys.executable,str(HERE/'evaluate_feedback.py'),'--task','plan'],verbose=False)
-    guard=check([sys.executable,str(ROOT/'pc5_deployment/guard_baseline.py')]);shell_status='NOT_RUN_NON_WINDOWS'
+    guard=check([sys.executable,str(ROOT/'baseline_guard/guard_baseline.py')]);shell_status='NOT_RUN_NON_WINDOWS'
     if os.name=='nt':
         code="$parseTokens=$null; $parseErrors=$null; [System.Management.Automation.Language.Parser]::ParseFile('"+str(HERE/'upload.ps1')+"',[ref]$parseTokens,[ref]$parseErrors) | Out-Null; if ($parseErrors.Count) { $parseErrors | Out-String | Write-Output; exit 1 }; Write-Output 'POWERSHELL_PARSE_OK'"
         check(['powershell','-NoProfile','-NonInteractive','-Command',code]);shell_status='POWERSHELL_PARSE_OK'

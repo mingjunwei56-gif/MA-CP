@@ -18,7 +18,7 @@ def main():
     commands=[
         [sys.executable,'-m','unittest','discover','-s',str(HERE),'-p','test_recorder.py','-v'],
         [sys.executable,str(HERE/'run_capture.py'),'--task','plan'],
-        [sys.executable,str(root/'pc5_deployment/guard_baseline.py')]]
+        [sys.executable,str(root/'baseline_guard/guard_baseline.py')]]
     for command in commands:
         result=subprocess.run(command,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace')
         logs.append(dict(command=command,exit_code=result.returncode,output=result.stdout))

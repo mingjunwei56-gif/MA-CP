@@ -15,7 +15,7 @@ def run(command):
 
 def main():
     records=[run([sys.executable,'-m','unittest','discover','-s',str(HERE),'-p','test_*.py','-v']),
-        run([sys.executable,str(ROOT/'pc5_deployment/guard_baseline.py')]),
+        run([sys.executable,str(ROOT/'baseline_guard/guard_baseline.py')]),
         run([sys.executable,str(HERE.parent/'anchor_reliability_data_v1/data_release.py')])]
     with tempfile.TemporaryDirectory(prefix='object_reference_preflight_') as tmp:
         ref=Path(tmp)/'reference';ref.mkdir();names=('observables.jsonl','labels.jsonl','observations.zip','evaluation_only.zip','feature_schema.json','plan.json','provenance.json')

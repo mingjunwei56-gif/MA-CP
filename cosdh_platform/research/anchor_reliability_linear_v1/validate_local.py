@@ -10,7 +10,7 @@ ROOT = HERE.parents[2]
 def main():
     logs = []
     for command in ([sys.executable, '-m', 'unittest', 'discover', '-s', str(HERE), '-p', 'test_linear.py', '-v'],
-                    [sys.executable, str(ROOT / 'pc5_deployment/guard_baseline.py')]):
+                    [sys.executable, str(ROOT / 'baseline_guard/guard_baseline.py')]):
         r = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
         logs.append(dict(command=command, returncode=r.returncode, output=r.stdout))
         if r.returncode: raise RuntimeError(r.stdout)

@@ -11,7 +11,7 @@ def main():
     commands=[
         [sys.executable,'-m','unittest','discover','-s',str(HERE),'-p','test_anchors.py','-v'],
         [sys.executable,str(HERE/'run_geometry.py'),'--task','plan'],
-        [sys.executable,str(ROOT/'pc5_deployment/guard_baseline.py')],
+        [sys.executable,str(ROOT/'baseline_guard/guard_baseline.py')],
     ]
     logs=[]
     for command in commands:

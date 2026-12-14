@@ -1,0 +1,1746 @@
+{
+  "created_date": "2026-11-23",
+  "scope": "Local existing source/config snapshot only; excludes datasets, checkpoints, runs, reference evidence, dependencies, caches and archived development. No source edits performed.",
+  "files": [
+    {
+      "path": "CoSDH-main/environment.yml",
+      "bytes": 247,
+      "sha256": "abb276d44f15c60498469d55a120542af45b6dab3fcf3a97bf025fe858a96187"
+    },
+    {
+      "path": "CoSDH-main/opencood/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/augmentor/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/augmentor/augment_utils.py",
+      "bytes": 2543,
+      "sha256": "2d3e4bd189a8fc1b65b966bc0c5f0159cdfe9f72b0783eb35017b22dcac9e06a"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/augmentor/data_augmentor.py",
+      "bytes": 3900,
+      "sha256": "7eaf0c1c7b8e3e97e04e40fe851d83afa35b9eea6eee9d2c925fc47697263ebf"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/post_processor/__init__.py",
+      "bytes": 1080,
+      "sha256": "dcd1a1f1bce24b82c13bdd779e6501cb3c6ef076746fe4355cf5b3d0b0d8f7c0"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/post_processor/base_postprocessor.py",
+      "bytes": 19745,
+      "sha256": "85ca77c392ee91747c90079c76088c5ef3d6292e0257d86b4acd86af3f8ae313"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/post_processor/bev_postprocessor.py",
+      "bytes": 16600,
+      "sha256": "cfe0cd0ed1740b5e7b5f5b8b9fb76f4005c105eb3f3e4c20c9c42875a8c1a287"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/post_processor/ciassd_postprocessor.py",
+      "bytes": 7041,
+      "sha256": "bd8e781e51d804125d5c61a0f53d98a932d303129a4a6a1b82d1c9d6f30b61b2"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/post_processor/fpvrcnn_postprocessor.py",
+      "bytes": 10377,
+      "sha256": "ab2ea6cfe056ceb4a9c288e0e786f76afb18fba6e3367f80161100b80e851845"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/post_processor/uncertainty_voxel_postprocessor.py",
+      "bytes": 11232,
+      "sha256": "6032c4bee8df06655f779cda38aa4b1f3bd02f7dbcae44c264e0bcc57bbdeae8"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/post_processor/voxel_postprocessor.py",
+      "bytes": 18545,
+      "sha256": "aac83aec7e3efd80f8c9a0e1f539038863e2d519ab45816dca265d53996666d9"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/pre_processor/__init__.py",
+      "bytes": 1248,
+      "sha256": "af9010778493626b590f56f4983c5301f1f1b49f2baa8767850d08b45b4c2ab1"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/pre_processor/base_preprocessor.py",
+      "bytes": 2207,
+      "sha256": "5ac3781540e9c9d8b09d5f330ddb9e5bf463d6954ee806ac6daffc6e6fd18342"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/pre_processor/bev_preprocessor.py",
+      "bytes": 3706,
+      "sha256": "ab4f5e30653c646584ba858ffcf998eb8fe944257dd94186d023bf2e46ad85e8"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/pre_processor/sp_voxel_preprocessor.py",
+      "bytes": 5825,
+      "sha256": "9c32141da4ffc412dc994715e5800a81fa047d019d73e2743abfb758b78486cb"
+    },
+    {
+      "path": "CoSDH-main/opencood/data_utils/pre_processor/voxel_preprocessor.py",
+      "bytes": 4928,
+      "sha256": "7a4c3315320d4c29f754056cbcfa99c519dfba2097a37bd057debf1b52a4129c"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_coalign.yaml",
+      "bytes": 3403,
+      "sha256": "040f6c82744187009a4e28a601152c82014052863db339418e27a9d9c6dc1f63"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_coalign_c.yaml",
+      "bytes": 3480,
+      "sha256": "a599c77d754b4cfa2657f12af84654bcd2eee529b46cdd4ec6951740edb31415"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_cosdh.yaml",
+      "bytes": 3676,
+      "sha256": "3e7c4ed379df464a16a5373acc518ffc38116242baa5d6bf62ad998871bc8288"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_disconet.yaml",
+      "bytes": 3503,
+      "sha256": "872fa678742bf2791c22f92d12bb82b5f65676de49aa51dea55d1d5261b69df8"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_disconet_c.yaml",
+      "bytes": 3525,
+      "sha256": "8e42abe62422129cc2a28456cfb478686f5678e3e8815b5561c8b81fb65b282e"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_early.yaml",
+      "bytes": 3485,
+      "sha256": "dbeda88cacfeca32677a6de829781142ff3043508f601650c81e9a15c99d1f4b"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_fcooper.yaml",
+      "bytes": 3379,
+      "sha256": "c634f9a54c5d5e295fbe00d8f7dc0660ad5b5110346573b8d097652705415baf"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_fcooper_c.yaml",
+      "bytes": 3401,
+      "sha256": "68e2f540fe9587568c3f5437c09924d84c6b624d5253afb038412e1d86b83226"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_late.yaml",
+      "bytes": 3461,
+      "sha256": "c6e5bc622fa688ce0dab95d5e1baf04628903c8924f0a816052075e50a1f288a"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_selfatt.yaml",
+      "bytes": 3219,
+      "sha256": "316ac90b4fcdee2d1b6e0113e04a2a1009524fc7eb22395cb5611e4dc8ce7dcf"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_selfatt_c.yaml",
+      "bytes": 3300,
+      "sha256": "2b27a15be825c58099f40ed9ff3ef1e760384890c1d07fe616a290f3d2698823"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_v2vnet.yaml",
+      "bytes": 3571,
+      "sha256": "9914d2f61ced8661f15b3059dfe6aced9671f24054e1b7b2bd36c5bb61f9fbf0"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_v2vnet_c.yaml",
+      "bytes": 3593,
+      "sha256": "b7b712b3002549908dd8a47a33169045b1495b915fe1f2de53d78f42286945a4"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_v2xvit.yaml",
+      "bytes": 4513,
+      "sha256": "1bc19c05010d6fb39beabb29ab616d4a257f98a23773ce79ff06a3bbed30fc74"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_v2xvit_c.yaml",
+      "bytes": 4535,
+      "sha256": "47aa876aadd28bb07d94052a24348c6083bc22dad3d6b32da005cb2db47bb719"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_when2com.yaml",
+      "bytes": 3512,
+      "sha256": "9390840431c02ad000055717a345780e97920600f51545da181fb6e1ba0ba280"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_when2com_c.yaml",
+      "bytes": 3534,
+      "sha256": "f08358406c44b793792b1b9365ac9864de80b906ab695905823eb09efdf2611c"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_where2comm.yaml",
+      "bytes": 3582,
+      "sha256": "5d483fa0be51a400055b7c20c61720c26b51d5183055dbecfbd79f425f05117a"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/dairv2x/lidar_only/pointpillar_where2comm_c.yaml",
+      "bytes": 3604,
+      "sha256": "a2cec375781e4a45d2c436a628b54b73b4f07d2ea97bb8a7a6167d07582bd402"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_coalign.yaml",
+      "bytes": 3300,
+      "sha256": "582bc64ac79299e64195deff9e4d78e09d773757c7a022d64da3507c637c3252"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_coalign_c.yaml",
+      "bytes": 3352,
+      "sha256": "5fdfaa0789ac61d992c6462e9e019a847bbf95fdad4d8e2593a39ef4df334858"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_cosdh.yaml",
+      "bytes": 3526,
+      "sha256": "09eb5688f28d5428c4da07d8cae84e511d80a2725a322b48fe497ccba461f01e"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_disconet.yaml",
+      "bytes": 3381,
+      "sha256": "982f92377aebff66c7d34fbfdc3798e900885e3ce4995a6734e0f2c3827294e4"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_disconet_c.yaml",
+      "bytes": 3403,
+      "sha256": "075e2afdb384b24f0b6b7f3ebd08c88ab50bc31b42851044e963104baedf4fe8"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_early.yaml",
+      "bytes": 3279,
+      "sha256": "b85243df8b8c302b6a9790d6cbfed20bb3380b9d915614eca55975321392ecea"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_fcooper.yaml",
+      "bytes": 3277,
+      "sha256": "987896d36f4afcc7e05be803f83c8b77c2ba41b918e84d855f07a59ff31264e5"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_fcooper_c.yaml",
+      "bytes": 3299,
+      "sha256": "1fb6a8d7cd9f37d6759f187c99f295e87c782a5a1b3a535e1a20b0821fbb8375"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_late.yaml",
+      "bytes": 3258,
+      "sha256": "004c290cb9fef61ca195c14b38e9965f010d392fd1defe6296be4f26f1dd58dc"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_selfatt.yaml",
+      "bytes": 3059,
+      "sha256": "f2186ef93d0fb0e0af7df0d3c53a1bd16d137d4a3d708a22e32550849b755794"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_selfatt_c.yaml",
+      "bytes": 3115,
+      "sha256": "eba49c5d9b1b2f5e9a7abf60f039d414cb054f106f61c2ab7c63328b263634b2"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_v2vnet.yaml",
+      "bytes": 3465,
+      "sha256": "ec29bf42e8925011899fee2c0b58279782c2d6479a3633eb4d0316e5247c2d01"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_v2vnet_c.yaml",
+      "bytes": 3488,
+      "sha256": "218f92772812368519c4c3cd91d26f70589801a8ebc733efd0e36525d9943caf"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_v2xvit.yaml",
+      "bytes": 4426,
+      "sha256": "a59024b2219cbf8e613b24f69d7553206e756978546801eeedcb6a84cf1e5c6e"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_v2xvit_c.yaml",
+      "bytes": 4426,
+      "sha256": "5c51462356d324075d4c0c84904f85016699c5369bf01c4e57b94c854f73b49b"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_when2com.yaml",
+      "bytes": 3433,
+      "sha256": "a52aac5271cc7ec6931a9e95b47386198178c6081078b1274c140337ecdbbdb1"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_when2com_c.yaml",
+      "bytes": 3455,
+      "sha256": "75c140f5e3a522d44654b8337db80798212b0f22680b9c01ef3d1c3ad47c20a4"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_where2comm.yaml",
+      "bytes": 3453,
+      "sha256": "9023973a704a8008d3b5d5aab05b0fe17d0945ca0fead553cbf9f458564c3320"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/opv2v/lidar_only/pointpillar_where2comm_c.yaml",
+      "bytes": 3474,
+      "sha256": "7f3b9d3951005a6c58385038f0121a61721030a5958003e6b7f65de45083cfb3"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_coalign.yaml",
+      "bytes": 3672,
+      "sha256": "8ca9189b8fa5b79d5ed162d56788e112d62222eda81b963c41e208464b1065bb"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_coalign_c.yaml",
+      "bytes": 3725,
+      "sha256": "f7bb92ce8c9b32651f62b2cdfca3d8174259c6b5f1f6ae8265c85304f9f6d4a6"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_cosdh.yaml",
+      "bytes": 3458,
+      "sha256": "f08db74eaef6d52c7fba758437031fe7bd25ff1139b0a2ede952d0bc3157e6fc"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_disconet.yaml",
+      "bytes": 3320,
+      "sha256": "e8d389456084e9b7d1cb54c5267c8e96b958b9aae533d3a06839ac05ff389d72"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_disconet_c.yaml",
+      "bytes": 3342,
+      "sha256": "58ef67c27c6652e1afbc022223631b84e1072d2563827de56dcc85b9e0a8ea99"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_early.yaml",
+      "bytes": 3339,
+      "sha256": "5b2ca4af4355f6fbb80ad0de44bbd6b320e187cd84b9be437b1c28842d45354f"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_fcooper.yaml",
+      "bytes": 3202,
+      "sha256": "5e8dbe378bdcc8ea74e2c11d96c1d4c43c1bd036835bedb2ec602f7c61b0e85e"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_fcooper_c.yaml",
+      "bytes": 3223,
+      "sha256": "77e07065a356b0858ea305409941abbaac7c89c035c130888caccfd96b46682e"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_late.yaml",
+      "bytes": 2974,
+      "sha256": "8769de44508fcfa02a75333a6c66ef3cfd9be35ef4ef77b5f5e7c77300d65bba"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_selfatt.yaml",
+      "bytes": 3073,
+      "sha256": "32ee4f9b0b166714a962e7a406bc456f4afe4504c5089c06306115238a07724f"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_selfatt_c.yaml",
+      "bytes": 3127,
+      "sha256": "969919aafee69e2dc091c078ec6b8c46840796d1a0f000da9cda05aaf68ca42f"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_v2vnet.yaml",
+      "bytes": 3417,
+      "sha256": "ece5f5bdd906762961cf85c8b0d22f5d579f4b40f6c5e41dad87095e6a3696c2"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_v2vnet_c.yaml",
+      "bytes": 3439,
+      "sha256": "d040fcfd8c9e86e620a5cd5ba014656fc9c948cec507ee8641d7ebc79f445f79"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_v2xvit.yaml",
+      "bytes": 4336,
+      "sha256": "10099878e7711af4ea43998b9564e4ee1b13b403b79b878623164c7b38e971ce"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_v2xvit_c.yaml",
+      "bytes": 4358,
+      "sha256": "925f88f7789b6de892557bb980c378615b83d24ed80f36dc18283c4c03b01c20"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_when2com.yaml",
+      "bytes": 3334,
+      "sha256": "1ddb59fb6de859d29f73cef66b93a715410af2085f44c6bdfe456728f54029d2"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_when2com_c.yaml",
+      "bytes": 3356,
+      "sha256": "493a5043c987ccbc7e9ac4cf14d84ba2eb1c986a8d7cbb3a7a7ae0aec13ca60a"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/v2xsim/lidar_only/pointpillar_where2comm.yaml",
+      "bytes": 3366,
+      "sha256": "d026e124688477e6efca6a591e1b73e03bfbc9b0ea7ff99e7288a4560c26cb14"
+    },
+    {
+      "path": "CoSDH-main/opencood/hypes_yaml/yaml_utils.py",
+      "bytes": 10969,
+      "sha256": "ebbc8582d928db387d6f85f1f1ff10ee4dd26402964162b4b1f5a470ed83ee42"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/ciassd_loss.py",
+      "bytes": 11387,
+      "sha256": "7318013c377fcdb33e506a02e2aa3153fb3fbc1c57b1d772708bb0f72b45af0c"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/fpvrcnn_loss.py",
+      "bytes": 8345,
+      "sha256": "6c1d528acdce4c220c9eb6e0e35a5d0714ec3b3b29f67f6cbe8e3544506d997e"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/pixor_loss.py",
+      "bytes": 3651,
+      "sha256": "a7fe0fa2350dda5371fcb97aa51d058488571d66d400964186ea62a7b6ef29aa"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/point_pillar_disconet_loss.py",
+      "bytes": 4524,
+      "sha256": "36c4e3974adb38008790e3457ff618d8f1db0c2424729416eac3228ec9529ce1"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/point_pillar_loss.py",
+      "bytes": 11418,
+      "sha256": "71960b2e03531c70d84939f62db9b2a6466530aa8f55e3899e1ae73b06f08de8"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/point_pillar_loss_supply_demand.py",
+      "bytes": 12905,
+      "sha256": "e20007413451f783a2b851c485491f7f2bd153da6a552743258112dc865756e3"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/point_pillar_mash_loss.py",
+      "bytes": 11957,
+      "sha256": "835f6ad8bfce27eba24f24788774ffc327cad682a1ff66b5a2bc6c4ed1b4ec1c"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/point_pillar_uncertainty_loss.py",
+      "bytes": 12694,
+      "sha256": "9bf576bc5b3cda909a6069a13ad5de62e7bfdc1f78d30140f064492fd448a3bb"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/point_pillar_v2v_robust_loss.py",
+      "bytes": 14763,
+      "sha256": "68bcde3d215a7ae2cbd232d053ea1988ac8994207d33553b0e35b9929d35e9e3"
+    },
+    {
+      "path": "CoSDH-main/opencood/loss/voxel_net_loss.py",
+      "bytes": 3243,
+      "sha256": "cc2b58647da771c21b6b8910bd7933c30348549084eba0b702b48ad301916d7a"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/ciassd.py",
+      "bytes": 2014,
+      "sha256": "e3a15593b22239aabdf54518704e702f7806a59f29b088cb20d7b3592fa5f921"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/comm_modules/where2comm.py",
+      "bytes": 5173,
+      "sha256": "e0fc6940e5f8f91a118aa8a0360ccfe716a989d4cd10c736a91b571478808384"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fpvrcnn.py",
+      "bytes": 3891,
+      "sha256": "48fb7fb1fba85f4c7daf57a8bffbdfa075b7aa5c11791a31111b3d1cc7afbac0"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/att_fuse.py",
+      "bytes": 8572,
+      "sha256": "424873831aaa1d659c2de53a8b84eac3fabc05e0e4f0e30c665563690c5f26f7"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/disco_fuse.py",
+      "bytes": 3882,
+      "sha256": "c23be645145a9a600bae0cc509e00438b5ef56b85143d3a5949ffa2abc956c9f"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/fuse_utils.py",
+      "bytes": 2039,
+      "sha256": "049e1b0a1ed355883c2c14c838d91490c38c4cdbc68da5f39dbc29973773a3d0"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/fusion_in_one.py",
+      "bytes": 20876,
+      "sha256": "037a8e53bc65f1a11d7efc2086268384b57df15dcab849faa6060a8ed7110d51"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/max_fuse.py",
+      "bytes": 7703,
+      "sha256": "454c6dbbb89093551bf72201890bd1d6d699c2ceb377c4153f96d4a791b41525"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/mean_fuse.py",
+      "bytes": 4116,
+      "sha256": "15fc31738ab8240d73de5f93c149137e04b67fbf04434791bc8cdd3b23f2d3d1"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/self_attn.py",
+      "bytes": 4088,
+      "sha256": "e0dfa08ab5b2b228469d36fc092f1fe5579fa0170af138e4bb48299be30f7567"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/v2v_fuse.py",
+      "bytes": 7127,
+      "sha256": "8c3650c94776ed9fae012fbbfb060fe5adee07ec689fd7d0b588e404fdf04eeb"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/when2com_fuse.py",
+      "bytes": 13361,
+      "sha256": "5bd877a5a0984693b2c3233d780bd69c544338537b88c116188934857197bc17"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fuse_modules/where2comm_attn.py",
+      "bytes": 14588,
+      "sha256": "271a11476f74f9670cf9bb893c4daf2f2e9a5791a9cda98af54a8c412571d19a"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/fvoxelrcnn.py",
+      "bytes": 3592,
+      "sha256": "6692ee05044b94cce11f9287805f884c53b622e97968f96003dccf7ebb4fa94a"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/lift_splat_shoot.py",
+      "bytes": 8982,
+      "sha256": "0ec856e08d08c0a3613d5716cdd457656440af97ebd9f4e8f1509b97a0152248"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/lift_splat_shoot_intermediate.py",
+      "bytes": 3266,
+      "sha256": "4a50f33380ec625072ed3d5775bca3db4a45473b9ad13ef5c39798729f3b6b7e"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/pixor.py",
+      "bytes": 9711,
+      "sha256": "b899d3e642ac83f750565545f905bd652203cbd1bf4107198bd147b5ee81ede3"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/pixor_intermediate.py",
+      "bytes": 3045,
+      "sha256": "eed41175bbd563e617aa8359e57cb204148c544fe9b8b6ec7d26065db2c5d186"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar.py",
+      "bytes": 3383,
+      "sha256": "24d5baabfbb4b04e82a3dbad283af11bd6a7b95648f9c360b63b5875747b3b2a"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_baseline.py",
+      "bytes": 6313,
+      "sha256": "3409b71fc5e7c6262350dc4184f199df415743b3797a19e7a4ba27c9255327af"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_baseline_multiscale.py",
+      "bytes": 6501,
+      "sha256": "74851e079ee3e5616409aa0874f08fc341aa1a11d58ce08c310ea57a4d4f64b6"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_coalign.py",
+      "bytes": 336,
+      "sha256": "a63eaa3cc46fb305b55dd435bb56117832eec34a4e5e80541b579c6e2a3fa9ee"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_comm_multiscale.py",
+      "bytes": 9489,
+      "sha256": "fa24ab38f7c30a4abb578c08d6be50ef4f5b33f8ea37de930de61fc048ab8f69"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_deform_transformer.py",
+      "bytes": 3385,
+      "sha256": "207998a3f7fcb3230a432d93177c8b4458276f2eb0cf48dfbce088f85c910620"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_disconet.py",
+      "bytes": 4804,
+      "sha256": "22323ac770daf2b175311f654fc58ad0bf9669d534d319d573711d7b40a21c34"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_disconet_teacher.py",
+      "bytes": 2889,
+      "sha256": "30ee7a04792ceded2b615fe89d6c6a78b234657d64f11113ad4f14841844b1e4"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_intermediate.py",
+      "bytes": 2632,
+      "sha256": "f1447dd90be92353a4a2d1d2c80126d547e39d9d8d78e1b23fa23fe399dbe75f"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_mash.py",
+      "bytes": 9209,
+      "sha256": "df8c2277994738b9c6ffb7a650817593b2bea6c4d69eb1911be9f086863de848"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_uncertainty.py",
+      "bytes": 2917,
+      "sha256": "16d936986ab753c86785a86ed3ad2dd01dd3afebe3503892593790b85546fef7"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_v2vnet_robust.py",
+      "bytes": 13427,
+      "sha256": "42e2b21ac1c0499a36418a22881cf86b349d0b2329e2ce092a1711657152727a"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/point_pillar_where2comm.py",
+      "bytes": 6021,
+      "sha256": "39ffce083e047c963ff194bd39be772f3764f4eef4f83f670e963af58664e814"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/second.py",
+      "bytes": 2243,
+      "sha256": "09dd52b36cf7b7c1a0d659ff2442c4ba9eaaa06500f7d66fd0a165e033e9b2bf"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/second_intermediate.py",
+      "bytes": 2341,
+      "sha256": "5df4aa6b7ad08f4ff2cea71cc7795f3e1aebdebaf7c936fe45e97c45f6b18072"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/second_ssfa.py",
+      "bytes": 2497,
+      "sha256": "8e4c7f4766855bd8466ca9ca8bddc4d2296d3fb16ec25f5636e43829a0c5eb34"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/second_ssfa_uncertainty.py",
+      "bytes": 3747,
+      "sha256": "93fea64903951a057fd8c5767e15059e1bddfb129f5e73d16e40dead95443327"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/att_bev_backbone.py",
+      "bytes": 7591,
+      "sha256": "e95d972dd9e0acd81b8c0762301a5bb99eb062cd02e90120daaaba04be3039a8"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/auto_encoder.py",
+      "bytes": 2194,
+      "sha256": "9cbadbeef24f4e81813a68e6ef87c626549d82f6d3e9799dbe580306a92b3bff"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/base_bev_backbone.py",
+      "bytes": 5327,
+      "sha256": "86adbc628216f9255444a7548e1c464e427880ef7b21800b6ffec0768a6e27dc"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/base_bev_backbone_resnet.py",
+      "bytes": 4986,
+      "sha256": "cad778c663285adf4447ac38a81174e2c550d3fb735972b921876c0a73964f0c"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/base_transformer.py",
+      "bytes": 3631,
+      "sha256": "b9da0596d47d239b0cf772e04f012dd2af932ad23972a9e193d1eaea060a41a4"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/box_align_v2.py",
+      "bytes": 16120,
+      "sha256": "009ba6fcb0fbc637957f00247d54c2953271c7e90bbc7ed17b8fb0702879a085"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/cia_ssd_utils.py",
+      "bytes": 4573,
+      "sha256": "c75db0439e0a3d1ceb47f23754be3e954d0f4a11292b51a9f3ca960294adf6dc"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/convgru.py",
+      "bytes": 7763,
+      "sha256": "3f0ec698dd527973e5e897a7b6e5efa312ffbb61958528161b21c5bd6045877e"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/dense_head.py",
+      "bytes": 958,
+      "sha256": "3064ead934bf150c02688c1e3f6e7693ed14eb30d54cff914b4feb8acd253703"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/detr_module.py",
+      "bytes": 5340,
+      "sha256": "ced077940fe06a709924ca6f1d3ad2a568e4af36398561c07bf5d212fe69e1fb"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/downsample_conv.py",
+      "bytes": 1643,
+      "sha256": "5e45bc70e1add5847e7809f50076b83028147a5d3540baa15c89a0ec4342726e"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/functions/__init__.py",
+      "bytes": 598,
+      "sha256": "e1a39c1cf23562b11d696d81f95cf8bef368c48149b681d1eadc7f6d188edd3a"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/functions/ms_deform_attn_func.py",
+      "bytes": 3298,
+      "sha256": "dd9906037ce7dc45b9ef6f39d4934bb4dddefc3e09049024496827714b6738bc"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/height_compression.py",
+      "bytes": 882,
+      "sha256": "db1fc2c7b05f45af887384ebeb2b21fce268ac3fe41c90575ac86534474bdab5"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/hmsa.py",
+      "bytes": 5673,
+      "sha256": "330d20b249c94cdf5f8f5731653e7ffaeb9e16bb86c355432c2e753ec39c47c1"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/lss_submodule.py",
+      "bytes": 17027,
+      "sha256": "76c4caff18f5145758955e77c6c8003dc31624c1c42b4d04734cc640a92a7a54"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/mash_utils.py",
+      "bytes": 4546,
+      "sha256": "8cf6e9c3397fe58dcd1b9606b19c5ff53c81401905549eda09f4ac1836fdd532"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/matcher.py",
+      "bytes": 8342,
+      "sha256": "96cf3f5d6c2870453820b1c2af940679ab1584095fe1b15984b17c41d26302e0"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/matcher_v2.py",
+      "bytes": 11264,
+      "sha256": "0c9e2d32aeadc2f4f4835ee380cd6e6de1733410d0d0025c0754bb160abe4ef3"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/mean_vfe.py",
+      "bytes": 1102,
+      "sha256": "f32cc3c59d93458a880eff13f2cd6c4ae13992e295fc0d6a2cf3a5977cb11816"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/ms_deform_attn.py",
+      "bytes": 6269,
+      "sha256": "04675ab29dc14bdfce57aaf00fe6effde19b9d9ae47a957ec771b200e71a731b"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/mswin.py",
+      "bytes": 4535,
+      "sha256": "eda35f2ac12bdc51d3c9a05fce548621ba567942921dd4b4340b20953d91a3e0"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/naive_compress.py",
+      "bytes": 2486,
+      "sha256": "432553b4886f4366f4939ea45391b1214ee092d627782f08ca461c2e94d0fe18"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/pillar_vfe.py",
+      "bytes": 5786,
+      "sha256": "cd6a3d93d51b909624a6fd7e2d36705986c66f9fe1ea363195c0b5e6783c138f"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/point_pillar_scatter.py",
+      "bytes": 5584,
+      "sha256": "ea3b5e8ed8461c6762c2daa3ffc7c407d20958ee043653cb0aa89d930fc2e797"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/pose_graph_optim.py",
+      "bytes": 5165,
+      "sha256": "590f215faaaf891f63d1c5983dd6ed137f189ace88929efb8131e155a00cdff1"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/refactor.py",
+      "bytes": 1635,
+      "sha256": "a34198dd6e8c3e2534f022bc40a481b8dd9070f0c95964de99b75060ab355ca3"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/resblock.py",
+      "bytes": 14292,
+      "sha256": "86489f5824ab995d8a278bbfd2f47bb28299b083a39d2111d27f3e9dd7812206"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/roi_head.py",
+      "bytes": 12782,
+      "sha256": "6df7d56975492468fe41bda658b01b1fdb72e10c0cde007ab996c687f4c7c649"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/sparse_backbone_3d.py",
+      "bytes": 5859,
+      "sha256": "4d8df5afe1800a0f055895da8f9906170d40a43720be06068632033a00ebd77c"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/split_attn.py",
+      "bytes": 1908,
+      "sha256": "63cd35f3513f00a256d7a0249d55377c9e84c62ca0e7e1ca40bf195a07fcc206"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/torch_transformation_utils.py",
+      "bytes": 13678,
+      "sha256": "56c6a37876f8171274a4cd995df463f14958b53b41fac7cc468cf9b962b3c606"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/v2v_robust_module.py",
+      "bytes": 14972,
+      "sha256": "b902535601305534c5044179d6a7e4a47afe46a8cbcc046cbe7d98bcec43488e"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/v2xvit_basic.py",
+      "bytes": 7988,
+      "sha256": "81ee71a393a1b44275631bd01261178ca4e52349886bb4ec26187f1f85004253"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/voxel_rcnn_head.py",
+      "bytes": 18060,
+      "sha256": "641fca0b1c32d07454efe1ba53b2fcb9d2eaac4b214dbfa21302bb07899a69a7"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/voxel_roi_pooling.py",
+      "bytes": 7877,
+      "sha256": "423cf88cbc834df10da0e7fffb02f940aa6569e192f1f851753625bfb684acdc"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/sub_modules/vsa.py",
+      "bytes": 11764,
+      "sha256": "53595e6fc10109dd37614ec2c82237496d30c62f2096595bab864c04df659951"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/voxel_net.py",
+      "bytes": 7330,
+      "sha256": "1e7a9bfe3f1f8597fe65c3a29c36a6b8b56ae2cb68c5db4a102b367f82b7ad1e"
+    },
+    {
+      "path": "CoSDH-main/opencood/models/voxel_net_intermediate.py",
+      "bytes": 6745,
+      "sha256": "fdfae51f4792e650d0c5414d47fea23decb23db44d2040bc7ea15084def9bee7"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/__init__.py",
+      "bytes": 63,
+      "sha256": "19ca84636cadb9368951dc003de157d7225c930a9fc6027c8f8f0eda4ae4f3a8"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/iou3d_nms/iou3d_nms_utils.py",
+      "bytes": 11579,
+      "sha256": "b5a4b51b51d36456ba71bd00a021eb26a411c1e3ff39114067d51a6152f3766b"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/iou3d_nms/src/iou3d_cpu.cpp",
+      "bytes": 8283,
+      "sha256": "2c2aff44c1c73eacc26f897fdc32263e898432a7f8f4fee2563991e32421d6ef"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/iou3d_nms/src/iou3d_cpu.h",
+      "bytes": 256,
+      "sha256": "2a0c9325ef7e61035adedb67a4629ac0792750a4cbc292acdca48ff4e1d8b526"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/iou3d_nms/src/iou3d_nms.cpp",
+      "bytes": 6456,
+      "sha256": "72face378aa8d84cac0cd174130de7f397bffdecbc7f586ebf6897e71f03faa3"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/iou3d_nms/src/iou3d_nms.h",
+      "bytes": 481,
+      "sha256": "47c624b567a16fc05b6afd81567a18dafc2238dfc3222e56b16b547ab8c41db1"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/iou3d_nms/src/iou3d_nms_api.cpp",
+      "bytes": 553,
+      "sha256": "879562461c15216c99736cfbc48f201295ea7d3a00a76e70ccddb0852dc617ed"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/iou3d_nms/src/iou3d_nms_kernel.cu",
+      "bytes": 16203,
+      "sha256": "6815b8ef6935a1e75bc0972635d9eb5dcc83c305dc6745fb9ce6018323d168a0"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/pointnet2_modules.py",
+      "bytes": 6676,
+      "sha256": "507f5278313f95838f124d53f3f4b101fda3253d2186cd0d4d806b565358a500"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/pointnet2_utils.py",
+      "bytes": 9744,
+      "sha256": "ebf87836d0fcbb563050cc5288548aed13c426b66c0af996afb1c099f99c1cf3"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/ball_query.cpp",
+      "bytes": 1255,
+      "sha256": "0025e0a42735c5b9bcdae6fac8c84d9bf0f25ccf93be83568c27cab8c632eb2a"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/ball_query_gpu.cu",
+      "bytes": 2178,
+      "sha256": "c8f4b27abd9ea23489764e441e5141ce18b4f572baf7ed900614fc6a2d56ed11"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/ball_query_gpu.h",
+      "bytes": 455,
+      "sha256": "d5f2d88e599d6c947e4b876323f8ad356509bfdaa78852af9f247d59738df43c"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/cuda_utils.h",
+      "bytes": 353,
+      "sha256": "7ace0019cea06178a57b275d3b1086b26cd5d0c83d646e8b8ae70c530e9e7bca"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/group_points.cpp",
+      "bytes": 1198,
+      "sha256": "e26a9d2302faeafd0bb5a3a4e2ec58787009af360d359c23d8e2ff6df8c56064"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/group_points_gpu.cu",
+      "bytes": 3406,
+      "sha256": "28c79c009da32c14e57d0e45345de92caffec7db31eefa853d971f148c4e2cbf"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/group_points_gpu.h",
+      "bytes": 794,
+      "sha256": "e75f1a0eb6c18ed28b780daa3c6d82c5fccbf70e79d574f71bd469d5fa22eeaf"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/interpolate.cpp",
+      "bytes": 1992,
+      "sha256": "d1da4fd620f2fdf8c03a83a77af903b442485f3549f38a883036ebd1c1cc68ea"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/interpolate_gpu.cu",
+      "bytes": 5405,
+      "sha256": "4e16680f4fdc95de527cb5093c42306b6eb67ae31c1cbd30b321c6ae62bc56d2"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/interpolate_gpu.h",
+      "bytes": 1111,
+      "sha256": "1d6c66ff03d32e3e7bc844f2599bb41c26bb8e2b97ebff60061f2ddf67d9f806"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/pointnet2_api.cpp",
+      "bytes": 1148,
+      "sha256": "1673a7041d21ee3c7f9979b2068a9b6055a99a284a6de640a0c2b1b81c112b95"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/sampling.cpp",
+      "bytes": 1523,
+      "sha256": "cb706d46fc6fe39d8d759fe3e9a2c9d5232993356cf4a36c0ffeea2aa1f7bdaf"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/sampling_gpu.cu",
+      "bytes": 7895,
+      "sha256": "5a898832473b159a35e12fa4c639435f37588ffc0a989229694da8d1568f76e5"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_batch/src/sampling_gpu.h",
+      "bytes": 982,
+      "sha256": "a116fef8b7ea61442c52ddc43282de2d7ccc5ba1fe4f432bdcbd1e1a07d7cf2f"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/pointnet2_modules.py",
+      "bytes": 5470,
+      "sha256": "aa37738190d824e22712abe2a133ed7c1f5597a01ce6361d8da29dcd3e1c2ef3"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/pointnet2_utils.py",
+      "bytes": 9507,
+      "sha256": "7b2895deb1ef0e0db726d56dcfef36e39dab407136e3594c232dccc91a1c510d"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/ball_query.cpp",
+      "bytes": 1562,
+      "sha256": "5414ad8a3380dc118168100177d1cdd2010e3b3c195a461b1e944daf14b08477"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/ball_query_gpu.cu",
+      "bytes": 3066,
+      "sha256": "c7fe0cccc944e59631640f2daa5be283b72fe5fc6def1525030de47d3fba8b76"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/ball_query_gpu.h",
+      "bytes": 769,
+      "sha256": "89b8977c40a607f9412e5e0ed5ea27ed3058ab423f9f5b75ae1fa8d50b1cdeed"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/cuda_utils.h",
+      "bytes": 162,
+      "sha256": "a7e0abefec2bc34cb42e21fd2a47b122fc4b0c024547c647ea6ae36ebd7cf670"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/group_points.cpp",
+      "bytes": 2485,
+      "sha256": "8526d9be90cdf2afc1965b3f3c8ab0ffc58f30ac0f28564dc6f8ff453a24286f"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/group_points_gpu.cu",
+      "bytes": 5691,
+      "sha256": "c2ede6fb15ca86cba3d9338eff9eb00d5e4d38fc734437afb3ac484216e10b11"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/group_points_gpu.h",
+      "bytes": 1222,
+      "sha256": "3c993cd12624bb574f2fa9b10c264990cd6dceabdd8c923b25f84a1e8b29610b"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/interpolate.cpp",
+      "bytes": 3916,
+      "sha256": "1984c2daec460642c68dbe3d38d8b79339fcc9b736aca17f7704546af5d4b886"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/interpolate_gpu.cu",
+      "bytes": 6466,
+      "sha256": "4120eeafd682d657e5c3f5885753dffa49de9305baabe50466dc24e04bef44e2"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/interpolate_gpu.h",
+      "bytes": 1192,
+      "sha256": "4b67350ea5b09e378cc0ef61f4cd84168dbcecc919586f00d1eb2b683e0130fb"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/pointnet2_api.cpp",
+      "bytes": 1074,
+      "sha256": "82c71ec12024e54205ee1b7c2b544a13944f53ef247cdfeca9c272c58c4888cc"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/sampling.cpp",
+      "bytes": 1046,
+      "sha256": "712ce3cbb8235206b278557a44a1d3b50949011d590591b2e347fed9e0328e6c"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/sampling_gpu.cu",
+      "bytes": 5391,
+      "sha256": "df4146aea67ebbf71015ae7de9b294263b33edb62fb2d4079ab7f63b6beab102"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/sampling_gpu.h",
+      "bytes": 400,
+      "sha256": "46eb78bea0fb2a9537873dcfb88be41cd33a3e97bee6ee6e88c8a862ec565005"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/vector_pool.cpp",
+      "bytes": 9220,
+      "sha256": "29462890c85dada963703c091672cd918a4b73fbf53311e399991b91ba6e6f80"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/vector_pool_gpu.cu",
+      "bytes": 20132,
+      "sha256": "6e6edb047de860a67e9e465ad428d992efd83833828a76f292aa7e0b52cdbb74"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/vector_pool_gpu.h",
+      "bytes": 3323,
+      "sha256": "814739fc3e38d2ec4f12bece5412a67108c113d92f64870fa34fd92a873909ff"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/voxel_query.cpp",
+      "bytes": 1507,
+      "sha256": "2dbdf63b167a162cc8ac8b41ef9fe1934cbe1ddcb59e3b4842bdf40df627cf12"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/voxel_query_gpu.cu",
+      "bytes": 4035,
+      "sha256": "7c84cef72ce721f40f5cbcbb97d4850776dbc2d25efc6d7845b489a7925d30d1"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/src/voxel_query_gpu.h",
+      "bytes": 699,
+      "sha256": "4d56f8546c49118851a32ffe66828d024f80271ad539287c75eaa2034dbb53db"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/voxel_pool_modules.py",
+      "bytes": 5740,
+      "sha256": "09d4cccfa3196e6408311baef109536738e4cd5f08555bef87c1bc2b9561d5e0"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/pointnet2/pointnet2_stack/voxel_query_utils.py",
+      "bytes": 4237,
+      "sha256": "198f822392fe1459ff7270cfc5f1b298c650cf46e680a3ef8138658f2d5a5743"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/roiaware_pool3d/roiaware_pool3d_utils.py",
+      "bytes": 4648,
+      "sha256": "269f006640040095424fd6b24a633f63341c6a3135572affc88a405b14b17b8a"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/roiaware_pool3d/src/roiaware_pool3d.cpp",
+      "bytes": 7272,
+      "sha256": "878257ec685dc4c16b7edf2fdfe82309ca26288ab390cbf441a983db35248389"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/roiaware_pool3d/src/roiaware_pool3d_kernel.cu",
+      "bytes": 14858,
+      "sha256": "d34013f84a0094dd9ae814e0cf1e5bceb7d808bfcc1248a1832f334a96a1808e"
+    },
+    {
+      "path": "CoSDH-main/opencood/pcdet_utils/setup.py",
+      "bytes": 2183,
+      "sha256": "15e8b964819c1f3a0433fc79f3a6373144022c67ba29fae401a1804873d8f880"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/comm_utils.py",
+      "bytes": 1468,
+      "sha256": "8e40288f14349d4ebcd93281ab8973d9bc479be03d9f701193b1af08bd0cab95"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/config_generate.py",
+      "bytes": 893,
+      "sha256": "1c06e45bc335ebeba11b07bd69673c80c17ebef80399885b6e4565e711d27d2f"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/debug_utils.py",
+      "bytes": 2649,
+      "sha256": "b4c324fe84e17a862097ef05da1a586125a122b5ba191e96a6a54e481d39342e"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/inference.py",
+      "bytes": 10123,
+      "sha256": "8ab9f9979aa43555f0ae19679f1e8b1615154c8d39b0f9bb6b60e2a4440d890b"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/inference_d.py",
+      "bytes": 12900,
+      "sha256": "b1a5793d6f77427175605dae168718fcc3b6f0dec091f40befd1f0e6525b6a1b"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/inference_tiny.py",
+      "bytes": 6585,
+      "sha256": "4ef0a2c579915becef8723e9a0c8137cb6deefbabd6b906be309d18fe38e9eca"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/inference_utils.py",
+      "bytes": 10192,
+      "sha256": "c53a42d5be4519817789c72ae83b5959fd0d1bef0b33f54eb8660e78bead72b8"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/inference_v2v4real.py",
+      "bytes": 14011,
+      "sha256": "860417e7c7f8fc8d30415fde3f7f95d415f289c9fe24226a0d910206e2421237"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/inference_w_noise.py",
+      "bytes": 10377,
+      "sha256": "bfe05eee19a059a135ae76887fee3fde09719f4b07d321db97c794c65b7d0fb4"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/multi_gpu_utils.py",
+      "bytes": 1602,
+      "sha256": "e6ecf5aa732e76b699093a8a2690889b68145c7506b9785621e98407c8b660ac"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/pose_graph_evaluate.py",
+      "bytes": 9492,
+      "sha256": "5b8568ac68c9d4bb36c3a52503324074bc9426c3fdcaa4d44a99db332f548a5c"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/pose_graph_pre_calc.py",
+      "bytes": 7964,
+      "sha256": "4812f5c4f181e19823f5685b3418a9c980111da55a21cedf038eda39448ddc43"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/timer.py",
+      "bytes": 4040,
+      "sha256": "1888c11561de5ffac4ab060b47ce37f96e0c60b1e0df850a2af123c5b6809bf9"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/train.py",
+      "bytes": 8235,
+      "sha256": "3d3c7a0a267f8ae37201cb480dbc1b763a06856163295c136a8b0849ddcb5a47"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/train_ddp.py",
+      "bytes": 9600,
+      "sha256": "9d53cdbe04fa02ea17795f626c91a0d149dbcc88d9a3823d4197a0793da1fb18"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/train_ddp_fixed_backbone.py",
+      "bytes": 11224,
+      "sha256": "6f47c2932a2b6811d1d2d5069ce322de43ac0d981441ef0f7772a87e9d6cb30e"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/train_tiny.py",
+      "bytes": 6163,
+      "sha256": "d3d5224d69995aee4331739be8795f778623e7b2ade40b7438202aa5663849f6"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/train_utils.py",
+      "bytes": 8461,
+      "sha256": "6ff2c4f343ea9de97d156f6f303177d68a23f4b29832b629764921270612f204"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/train_w_kd.py",
+      "bytes": 9387,
+      "sha256": "5efef3240e9d444e7bfce75e2490a49d459c714001a1236578ce014eeaefdda2"
+    },
+    {
+      "path": "CoSDH-main/opencood/tools/vis_utils.py",
+      "bytes": 3565,
+      "sha256": "cfaa8452083b492f6c6a0aefcc2fc2b73d28732ad23a4c5dce0fa01d145331b1"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/bessel_utils.py",
+      "bytes": 8139,
+      "sha256": "1f191017a1a1641876f5c2f223ca0388e88388c76e89286ed256fea3df60dd98"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/box_overlaps.pyx",
+      "bytes": 4553,
+      "sha256": "ff53e3d6b5d5c93b8a5afbb0bdbfd8f1b1a0162a0224a67ef55c4e7054ad4070"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/box_utils.py",
+      "bytes": 37726,
+      "sha256": "dffea0743086c4075064ca856ee6fa57884c713c93c72b8aaa9549d7f48c3790"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/camera_utils.py",
+      "bytes": 11847,
+      "sha256": "fe7b2744fcf6a8b76f8631fdba54eb601e498c71d04938b1d198dcfcbcf5522c"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/cleanup_utils.py",
+      "bytes": 551,
+      "sha256": "60f4125ad01ba5a3a56f5ec23f4fa100784246b4bad8f36e0c0af4b26bb48be8"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/common_utils.py",
+      "bytes": 8625,
+      "sha256": "cbb59b0a44b7524cb136296143187810a53fbd8c6fac9ab5f8b7c0b70f43e600"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/draco_compression.py",
+      "bytes": 2501,
+      "sha256": "ba3ee614d0ccaab4dfe97f2312590631a5bbe15d755f0e01b5f386a7ed6a2732"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/eval_utils.py",
+      "bytes": 5014,
+      "sha256": "7b0f1cbb55fea1b10e0d126eab7d5fb80aa3993e1b66e9bd496556f7346a67db"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/heter_utils.py",
+      "bytes": 1134,
+      "sha256": "7e3db6870ccdc0aab9bfee18f14519899f80b819c9a0d5f9a75c6df595ed9c9f"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/img2hdf5.py",
+      "bytes": 4028,
+      "sha256": "7801a016fdb5adac242813f178239fd1abd7ffa79793af59e87e626a3b336649"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/keypoint_utils.py",
+      "bytes": 13309,
+      "sha256": "70078bd3d855e5209e39b179bd71ab74b6d29912063283af4c04ebb028652dd8"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/max_consensus.py",
+      "bytes": 6894,
+      "sha256": "f0eee0e4a029745fdb1166b3a225c4010ffca4a06d02cd0ab8fd1cbb5a41d8dc"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/model_utils.py",
+      "bytes": 6654,
+      "sha256": "c3ffd7aea6bbc23cbe9414ba9ab6a3e497b8e2a21469c1cdc200ad2b0f16cf4b"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/pcd_utils.py",
+      "bytes": 5374,
+      "sha256": "37b368121c615d080ca7378c24abef31f4f3db1ffb41757639c6773329985616"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/pose_utils.py",
+      "bytes": 5077,
+      "sha256": "b1f6a1399d62d192370cfd529c6962750ee6a4a0ccdfbdab2554093919f9b479"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/setup.py",
+      "bytes": 215,
+      "sha256": "fade8f522dc201a390ac8f9b6603729f44a55361a1335fba8445faf4f59f415f"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/spconv_utils.py",
+      "bytes": 5817,
+      "sha256": "6a264b69ab88f015acb207c42ebacd613176f7483be03290bba36c6f593c0a81"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/subsampling_utils.py",
+      "bytes": 8990,
+      "sha256": "283ff87f94a0a1cd1128fd0b247af8db67a1263ff272e0a61e46daee7ff1f2df"
+    },
+    {
+      "path": "CoSDH-main/opencood/utils/transformation_utils.py",
+      "bytes": 16395,
+      "sha256": "f685770fc40f32bcf54fac0beb191dfd62b61d8a6304e7160fa775202a636b2d"
+    },
+    {
+      "path": "CoSDH-main/opencood/version.py",
+      "bytes": 79,
+      "sha256": "c5571fb673f4eca3201c4935b268643ae0471b5131a15ae32f60c08934275551"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/draw_box_align/draw_optimization.py",
+      "bytes": 3630,
+      "sha256": "211296027f4a1193169cf65f3a56660568588f949cbaccc3a10c5d65a0a7a0ff"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/draw_box_align/img2video.py",
+      "bytes": 1555,
+      "sha256": "16f180e74de25392cb535dff1e7be99895e5f5da6a54b1b4fbb49b8e5cca8717"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/draw_box_align/inference_for_video_vis.py",
+      "bytes": 10681,
+      "sha256": "a1e87c52de025225e3487edc89423d205ae1530544a23132bf0128182ad99500"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/draw_fancy/collaboration_view.py",
+      "bytes": 11448,
+      "sha256": "6691f9e58c2ac44e7784edf28089bfc0d05b825590a325c768cadaa9eee81523"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/draw_fancy/draw_fancy_dataset.py",
+      "bytes": 8953,
+      "sha256": "a49d0f034bac57b68319d6a108091fd2cab768c02041bfd64fffe48d05d758a1"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/draw_fancy/draw_fancy_datasetv2x.py",
+      "bytes": 4002,
+      "sha256": "77c819b71251edbf6238d629d31bfeedd2f54c27082c3efdf8415e24a04a4d1a"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/draw_fancy/img2video.py",
+      "bytes": 634,
+      "sha256": "b9881941b0f1ef44a1184f3e3fae72befdc1bfedd32e44df437fd572f306abce"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/draw_fancy/location_in_bev.py",
+      "bytes": 2632,
+      "sha256": "1ed44b1119eba31abec346fc30a2365ae6a17b9bd0f8ee90a12373c20871e7c5"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/draw_fancy/scene_overview.py",
+      "bytes": 4850,
+      "sha256": "8f4ac8905b820ec785baad8dd4d98d63111c2e2d09464d5e6f0a55cdc263d229"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/draw_fancy/single_view.py",
+      "bytes": 10669,
+      "sha256": "cd2ce7b7ebadd9c5767ad2652c91c3ddee6c0a0fef7304bf8bd3b86a2a0b7aaf"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/my_vis.py",
+      "bytes": 1505,
+      "sha256": "52d292aa9b347460c956821edf369b8cc58785dce1e8a79d94759b716b61bf6b"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/simple_plot3d/__init__.py",
+      "bytes": 68,
+      "sha256": "51da230b1af46f6e4c34436a608a1cca2e0dda46459dcf9666acce24137a0c45"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/simple_plot3d/canvas_3d.py",
+      "bytes": 16924,
+      "sha256": "731fe2b420e240a5ea8a6fbd41025b9d738fa581c3df1fb8a63b48caa35a5557"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/simple_plot3d/canvas_bev.py",
+      "bytes": 20914,
+      "sha256": "3521a5564159322b9c6b0a5b0d4f6e8504d3478ad776b15ec7312dc3e3de0dab"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/simple_vis.py",
+      "bytes": 7576,
+      "sha256": "b56da287e2139ea76de6f10e143611294ee5a0b4d8b0bdf95c09219b2b43c830"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/vis_data_sequence.py",
+      "bytes": 2790,
+      "sha256": "6bc9d29e751a169c1230dad714850b8e0e72d6844cb208459ece8f59da92ad97"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/vis_data_sequence_allcav.py",
+      "bytes": 4622,
+      "sha256": "e9fea7c9516f6b8a1f91788c5ad33e729812ffc44241717ae5591c23ff08520f"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/vis_data_sequence_dairv2x.py",
+      "bytes": 6937,
+      "sha256": "cac855e116e1f4b9867bffda4d0a1cd45f78956ed79b845e6ac06cd5a4ad858b"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/vis_data_sequence_opv2v.py",
+      "bytes": 6580,
+      "sha256": "645d8e809d48ede533bfb743d0be7a59b1494a4059f3808129603f04b1abf6f6"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/vis_data_sequence_v2xsim2.py",
+      "bytes": 2245,
+      "sha256": "d8f445884b4ede0b60824a02592bcfbd627b5b6d522d34055f9ac658e3b4de14"
+    },
+    {
+      "path": "CoSDH-main/opencood/visualization/vis_utils.py",
+      "bytes": 19982,
+      "sha256": "17a8c3f34465adf7833b1c3432fcc0f4cf5fa24d6cda56760395b8ad166a3e6d"
+    },
+    {
+      "path": "CoSDH-main/repro_ablate_scale2.py",
+      "bytes": 1772,
+      "sha256": "0eb28f4ac5042029f0f6e2ccf06650c529c8d946e9cc8f2fb168d31d02d20c3a"
+    },
+    {
+      "path": "CoSDH-main/repro_check_compressor.py",
+      "bytes": 1535,
+      "sha256": "4b1cb0e8abd4961038ec2cc1985d311ee4100604b8b6a5afaa6a33e10ffd2976"
+    },
+    {
+      "path": "CoSDH-main/repro_comm_probe.py",
+      "bytes": 6856,
+      "sha256": "1e968db3bf7f27ff72b18e0ca3529f388329f35df149345762e67c914f3d7e78"
+    },
+    {
+      "path": "CoSDH-main/repro_grad_probe.py",
+      "bytes": 3102,
+      "sha256": "ca1b8266acdbcd923d4908a86b09b07455401525d7e548d4a20fee4e0a2013ec"
+    },
+    {
+      "path": "CoSDH-main/repro_short_train.py",
+      "bytes": 7914,
+      "sha256": "8572db0385c460ffdbd6592e977e33f0fd693a7d9e40aa98ef48945c65bfcc9b"
+    },
+    {
+      "path": "CoSDH-main/repro_transport_roundtrip.py",
+      "bytes": 6481,
+      "sha256": "792defe3b611d3f4d8bfecd65f1db7a3182680241a3846e8569374cfe1db546c"
+    },
+    {
+      "path": "CoSDH-main/setup.py",
+      "bytes": 894,
+      "sha256": "ece8166f3a9f24443e305bbbfeefd491bc7fd6a06fd5b821d76f8a7a08eee11e"
+    },
+    {
+      "path": "cosdh_platform/027_object_motion/summary.json",
+      "bytes": 1911,
+      "sha256": "311fc290b2f11a52b52328e5232fa9e659f29074e3aca638693aa3507a8f027b"
+    },
+    {
+      "path": "cosdh_platform/analyze_budget_backlog.py",
+      "bytes": 4207,
+      "sha256": "377f842d2ec8147bf77b890f7471feac658718e1dabe862e3e54501457604647"
+    },
+    {
+      "path": "cosdh_platform/analyze_incremental_workload.py",
+      "bytes": 5005,
+      "sha256": "87ee0adc1b95d210855682715571be081fd416643b30e2ed2f12e08cc9b3d0ad"
+    },
+    {
+      "path": "cosdh_platform/archive_remote_incremental.py",
+      "bytes": 4842,
+      "sha256": "131969a6dcb12737e946fc48d1029b573922cfa5a660d25f5fd8e34b7d09d635"
+    },
+    {
+      "path": "cosdh_platform/build_manifest.py",
+      "bytes": 3567,
+      "sha256": "fc11b99db246cb11e6ad2932f6245585d33f9d2fba35c0de4ba71090ca1ab920"
+    },
+    {
+      "path": "cosdh_platform/check_coalign_backend.py",
+      "bytes": 2083,
+      "sha256": "ffba3ab2ba9cba459c8066793b001bd5f494be0474505489113c2fa8e8eb1d0d"
+    },
+    {
+      "path": "cosdh_platform/check_history_geometry.py",
+      "bytes": 4370,
+      "sha256": "f4c0dcafbbae7349888ea683bd335fae9070977dd32b607cab98aa74a8dbcf57"
+    },
+    {
+      "path": "cosdh_platform/check_object_motion.py",
+      "bytes": 4589,
+      "sha256": "3065cba784ef4e790b19a4ce7609adaf6b74e74179023ba2dce190e00f81570a"
+    },
+    {
+      "path": "cosdh_platform/constant_velocity.py",
+      "bytes": 2425,
+      "sha256": "2c941c6f1f88fc4217f92228e0624c736efbbfffbc98f04f9db66915afc49abe"
+    },
+    {
+      "path": "cosdh_platform/deadline_delivery.py",
+      "bytes": 3468,
+      "sha256": "e22643c06bd13cdf91b53e22120501d0f0bd5acf002cbd83dca924f2e88ef7c3"
+    },
+    {
+      "path": "cosdh_platform/deadline_fusion.py",
+      "bytes": 1086,
+      "sha256": "400a455fb8703f5ef0b737c09e8f7fa2042b0f79753ef90732bda80c45122e21"
+    },
+    {
+      "path": "cosdh_platform/demand_incremental_transport.py",
+      "bytes": 9599,
+      "sha256": "01cb53fe9d84aab5ed57ede2451cadce47cebec6d92c99a7a4b23b30ec4fbd83"
+    },
+    {
+      "path": "cosdh_platform/evaluate.py",
+      "bytes": 18709,
+      "sha256": "a5326596365a221f5144ffd6be2b83e46f5c1c95d7d737b7dc79083ba3203668"
+    },
+    {
+      "path": "cosdh_platform/evaluate_cv.py",
+      "bytes": 21280,
+      "sha256": "e6a0f0f1debb4003fb787ea0b66b4dd433c4aff1e6b76990e22bc6072360fe41"
+    },
+    {
+      "path": "cosdh_platform/evaluate_demand_incremental.py",
+      "bytes": 29434,
+      "sha256": "cd2c305de8d494800f9f550aa26ff542dc61fae466626a27ea784e31a372faea"
+    },
+    {
+      "path": "cosdh_platform/evaluate_incremental.py",
+      "bytes": 23175,
+      "sha256": "80094128ffad4827fc4529c99cee828e425f7112f38aeae33faa0857f6698593"
+    },
+    {
+      "path": "cosdh_platform/evaluate_pose.py",
+      "bytes": 23758,
+      "sha256": "29eaa7ae9bbc5388328ef8c683f33d7bbea4df628bffe9887dd35ccc079989cd"
+    },
+    {
+      "path": "cosdh_platform/feature_transport.py",
+      "bytes": 2439,
+      "sha256": "b4c07a3449fb7f4384b20157dfcbc6beeac939401b29f42acc71ab3e5c9b1de9"
+    },
+    {
+      "path": "cosdh_platform/history_dataset.py",
+      "bytes": 2600,
+      "sha256": "1e839e64043f4bf1b475c3b8415267c880063a631ed974852a9541c23c0ef10e"
+    },
+    {
+      "path": "cosdh_platform/incremental_codec.py",
+      "bytes": 5400,
+      "sha256": "54d199e384014549b4fb1abff55184bd1f4f19c3a478fd6174784bcb99df7c7a"
+    },
+    {
+      "path": "cosdh_platform/incremental_transport.py",
+      "bytes": 3202,
+      "sha256": "2cb8dc174ac15fde0ad1a71a1c13f0fc2e67de4e588befeb0cc040a934c384f9"
+    },
+    {
+      "path": "cosdh_platform/late_cv.py",
+      "bytes": 5782,
+      "sha256": "d341cd497e1a83875af0b4a6e75af92258eb55bfc8813918a364087e07190fd7"
+    },
+    {
+      "path": "cosdh_platform/late_transport.py",
+      "bytes": 1593,
+      "sha256": "72a56662b808c1ff679a45202b1caf3b75f6177f8b4bdeedceb4d7ed5800a3c7"
+    },
+    {
+      "path": "cosdh_platform/legacy_probes/repro_ablate_scale2.py",
+      "bytes": 1772,
+      "sha256": "0eb28f4ac5042029f0f6e2ccf06650c529c8d946e9cc8f2fb168d31d02d20c3a"
+    },
+    {
+      "path": "cosdh_platform/legacy_probes/repro_check_compressor.py",
+      "bytes": 1535,
+      "sha256": "4b1cb0e8abd4961038ec2cc1985d311ee4100604b8b6a5afaa6a33e10ffd2976"
+    },
+    {
+      "path": "cosdh_platform/legacy_probes/repro_comm_probe.py",
+      "bytes": 6856,
+      "sha256": "1e968db3bf7f27ff72b18e0ca3529f388329f35df149345762e67c914f3d7e78"
+    },
+    {
+      "path": "cosdh_platform/legacy_probes/repro_grad_probe.py",
+      "bytes": 3102,
+      "sha256": "ca1b8266acdbcd923d4908a86b09b07455401525d7e548d4a20fee4e0a2013ec"
+    },
+    {
+      "path": "cosdh_platform/legacy_probes/repro_short_train.py",
+      "bytes": 7914,
+      "sha256": "8572db0385c460ffdbd6592e977e33f0fd693a7d9e40aa98ef48945c65bfcc9b"
+    },
+    {
+      "path": "cosdh_platform/legacy_probes/repro_transport_roundtrip.py",
+      "bytes": 6481,
+      "sha256": "792defe3b611d3f4d8bfecd65f1db7a3182680241a3846e8569374cfe1db546c"
+    },
+    {
+      "path": "cosdh_platform/logical_transport.py",
+      "bytes": 2777,
+      "sha256": "1417409066edd4a75fbca9f9e60cacde0ac690aac77f01cfbafe33756e82e2cb"
+    },
+    {
+      "path": "cosdh_platform/opv2v_test_manifest.json",
+      "bytes": 6377,
+      "sha256": "0d3aed58875d7caef91f4291a9005cd1026c836ee14eeb1e6527e24add0b49ef"
+    },
+    {
+      "path": "cosdh_platform/packet_codec.py",
+      "bytes": 1962,
+      "sha256": "f89405ea8ab24e0bf1858b8938ee06ce5e52f1dea2a51f1fc7b437650c2312a9"
+    },
+    {
+      "path": "cosdh_platform/pose_correction.py",
+      "bytes": 6335,
+      "sha256": "53ce36fe7cc8e017bf031f6ab0d2a9d57b205494f56abbe1071702aed2b48164"
+    },
+    {
+      "path": "cosdh_platform/pose_dataset.py",
+      "bytes": 3149,
+      "sha256": "5919ebb2b40848be2c560712e9b05216c346223fcb53bb2f815fd241a707ed7b"
+    },
+    {
+      "path": "cosdh_platform/pose_icp.py",
+      "bytes": 4793,
+      "sha256": "b6c1dce636595adc5e5b8b570ffa7d1cb2b2a66578c4eb51c5fe5dad4a0fbbd0"
+    },
+    {
+      "path": "cosdh_platform/probe_pose_comparison.py",
+      "bytes": 10434,
+      "sha256": "b288eefd37e5d7de9cd94d3698f52b6dd1192adec7e87881bd29bac6511a653d"
+    },
+    {
+      "path": "cosdh_platform/probe_pose_icp.py",
+      "bytes": 7687,
+      "sha256": "8dee8212ce302390c7f643956c674646e6d5a57fee74850898ebd010002aa4fb"
+    },
+    {
+      "path": "cosdh_platform/queue_simulator.py",
+      "bytes": 2472,
+      "sha256": "a75cc36da302f20fc5761eab9183c1461c83a03140dac732054856670c94634b"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_udp_v1/evaluate_udp_interface.py",
+      "bytes": 7550,
+      "sha256": "e6812694c3c49836608959ee1610c7854e76be0b91e6c7a8b97f40895a57f3dc"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_udp_v1/release_manifest.json",
+      "bytes": 1896,
+      "sha256": "dea28fec6c8d5367757ada028cb350583c0601937298013b01443a446412b93a"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_udp_v1/test_udp_wire.py",
+      "bytes": 3023,
+      "sha256": "efe492c6e906ba74f5f8cf49c854c151217da61b13512d0cd6e3d9df6ca59c62"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_udp_v1/udp_interface.py",
+      "bytes": 713,
+      "sha256": "8e965edf8fb437dd41faaea683738013bf4f8f3802d47aa935da1dd3edef5b06"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_udp_v1/udp_wire.py",
+      "bytes": 6149,
+      "sha256": "a79fb1bb5ae01ad1805e0b7df97251b1395e9a805ba2fb202038fcb47acdaaea"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_udp_v1/verify_udp_release.py",
+      "bytes": 1007,
+      "sha256": "8f91c569315700ab67d26161244e67b23b813e6b9544e5acd02416b79c3c81e1"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_v1/evaluate_interface.py",
+      "bytes": 6893,
+      "sha256": "bb3a8583e900d5be549c08731cd4cd7f4159c4297c14345072d576ab1e5a4da7"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_v1/interface.py",
+      "bytes": 9518,
+      "sha256": "a40eb1ffe466273bbbc535245c65885f31c1eefcf378be996106cfd5d7b72f31"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_v1/release_manifest.json",
+      "bytes": 1072,
+      "sha256": "a53e26445cd3d8c396ddcb1da37754b54507a1701789a441a8e228eb11d86c81"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_v1/test_interface.py",
+      "bytes": 3121,
+      "sha256": "a33749065bfaab8a3db882c122a62ddbb46fea49d6a8e101431234b4f8f94717"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_v1/test_wire.py",
+      "bytes": 1126,
+      "sha256": "fcd2e924927253b3c248de45d588a8c4cc28ffd6150ff40f1c27aeb6772daa0b"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_v1/verify_release.py",
+      "bytes": 905,
+      "sha256": "e03a0c916e63d5038a009e0252e9e193a31e382922cfaa0c8e21793c08cd48d1"
+    },
+    {
+      "path": "cosdh_platform/releases/channel_interface_v1/wire.py",
+      "bytes": 4272,
+      "sha256": "80b74db7c71988d5c131bedbb6f01a2053bd3da68f90788add9fd71fd7c34681"
+    },
+    {
+      "path": "cosdh_platform/reliable_incremental.py",
+      "bytes": 5131,
+      "sha256": "71bbd188120a63d1b5bdfa16e1d22f7929e83d14d45ccf21e68b87b16e9a9629"
+    },
+    {
+      "path": "cosdh_platform/replay_incremental_budget.py",
+      "bytes": 7088,
+      "sha256": "44fb1fb7fd783d3d8285171cd687fef9f662276e64b70be6f873964fe5b33c40"
+    },
+    {
+      "path": "cosdh_platform/run_queue_trace.py",
+      "bytes": 2937,
+      "sha256": "3055519d03f8acfdefb2b576da9882eada21b8d1a7248fe59c8745be14ffce45"
+    },
+    {
+      "path": "cosdh_platform/sync_workspace_20261123.py",
+      "bytes": 7445,
+      "sha256": "290dff98a06e47ae57c96e12543a2080adf8b6548aadd073be9e937050193e26"
+    },
+    {
+      "path": "cosdh_platform/test_late_cv.py",
+      "bytes": 5394,
+      "sha256": "9965aa6f4a75651811412e2650a07e03bed9c9eae23278e556297970708ff32f"
+    },
+    {
+      "path": "cosdh_platform/test_pose_correction.py",
+      "bytes": 2949,
+      "sha256": "b84f2c61bef6cbdb16fb8aed9a21ba7fe4dac4a1f8ce0582f8531a111a2bf72e"
+    },
+    {
+      "path": "cosdh_platform/udp_fragments.py",
+      "bytes": 2097,
+      "sha256": "7944061e6d708e43763ce946523dc939b6cc75e3aad53fb15a68d443aae828ce"
+    },
+    {
+      "path": "cosdh_platform/udp_incremental_session.py",
+      "bytes": 4495,
+      "sha256": "665fd705d41b402383c0ac2a65b50d42b0ea7287e5d6f14192f17e9feb364158"
+    },
+    {
+      "path": "cosdh_platform/udp_peer.py",
+      "bytes": 5502,
+      "sha256": "a866cf0d1ab7520210c0017c5eda0bcef9730f23bb0ed24337f0395ec9d38e69"
+    },
+    {
+      "path": "cosdh_platform/udp_process_session.py",
+      "bytes": 5540,
+      "sha256": "2eabe29e58b3bed94dfe0fa208ec5be6412a597abe497d29ceff4974c103d635"
+    },
+    {
+      "path": "cosdh_platform/udp_process_smoke.py",
+      "bytes": 6796,
+      "sha256": "c32f496ae429ffccb4d11d02662ed4aca101ac5dee363dcaf6df04f2af03581b"
+    }
+  ]
+}

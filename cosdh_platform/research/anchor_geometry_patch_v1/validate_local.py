@@ -11,7 +11,7 @@ from patch_release import HERE, ROOT, verify, sha
 def main():
     logs = []
     for cmd in ([sys.executable, '-m', 'unittest', 'discover', '-s', str(HERE), '-p', 'test_patches.py', '-v'],
-                [sys.executable, str(ROOT / 'pc5_deployment/guard_baseline.py')],
+                [sys.executable, str(ROOT / 'baseline_guard/guard_baseline.py')],
                 [sys.executable, str(HERE.parent / 'anchor_reliability_data_v1/data_release.py')]):
         r = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
         logs.append(dict(command=cmd, returncode=r.returncode, output=r.stdout))

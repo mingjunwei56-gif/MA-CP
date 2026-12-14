@@ -13,7 +13,7 @@ from test_data import fixture
 def main():
     logs=[]
     for command in ([sys.executable,'-m','unittest','discover','-s',str(HERE),'-p','test_data.py','-v'],
-        [sys.executable,str(ROOT/'pc5_deployment/guard_baseline.py')]):
+        [sys.executable,str(ROOT/'baseline_guard/guard_baseline.py')]):
         r=subprocess.run(command,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace')
         logs.append(dict(command=command,exit_code=r.returncode,output=r.stdout))
         if r.returncode:print(r.stdout);raise SystemExit(r.returncode)
